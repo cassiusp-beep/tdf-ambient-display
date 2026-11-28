@@ -1,0 +1,14 @@
+.pio/
+.vscode/.browse*
+.vscode/c_cpp_properties.json
+.vscode/launch.json
+include/secrets.h
+.env
+.DS_Store
+*.3dm.rhl
+*.3dmbak
+
+# Raw phone video (a cleaned .mp4 copy is kept)
+*.mov
+# Local Claude settings
+.claude/settings.local.json

@@ -1,0 +1,186 @@
+# Project 2 process log
+
+A running, dated log of the Ambient Display concept, CAD and electronics work. The journal only creates entries on class nights, and there was no class Thu Nov 26, so this file holds the work until W7 E1 (Tue Dec 1, electronics) and W7 E2 (Thu Dec 3, fabrication and prototype demo) exist. Write it as it happens, then turn it into those entries.
+
+**Which section feeds which entry**
+
+- **W7 E2 (fabrication, Thu Dec 3):** Concept, Mechanism decision, Design correction, Fusion setup, Coupon 1 and the one-line rig, Full 4x4 box (including the Animations GIFs), Shopping list.
+- **W7 E1 (electronics, Tue Dec 1):** Motor and electronics, and Firmware and wiring (speed tiers, A4988 STEP/DIR). Add real wiring photos and serial or motor results on the day.
+- Never add a photo, measurement or result that does not exist yet. TODO lines below say what is missing.
+
+Key dates: off campus until Tue Dec 2 (remote printing only), prototype demo Thu Dec 3 [C24], showcase Tue Dec 8 [C25], documentation due Tue Dec 15.
+
+---
+
+## Fri Nov 27, 2026
+
+### Concept (W7 E2)
+
+I want to make a mechanical "stadium wave". It comes from a YouTube Short of a stadium wave made from one motor and gears instead of actuators.
+
+- A 4x4 grid of square pins ("extruded boxes that bobble up or down") moves in a fixed sine wave, in a 9 x 9 in box.
+- The wave's **speed** is the ambient data, in three tiers: slow, okay, FAST, like a turbine.
+- The pins will get a colour-gradient wrap that shows their height.
+- Data source: not chosen yet. It will be growth or popularity flavoured, and campus density or traffic is the first idea.
+
+Choices I made:
+
+- Three speed tiers, not continuous speed.
+- A 4x4 diagonal wave.
+- Fusion for CAD, so I can model and simulate the gears myself, with gears colour-coded for assembly.
+- I am genuinely scared of camshafts, since they failed on me last time. The turntable dragon jammed from stacked tolerances (LESSONS.md). That fear shaped everything below.
+
+### Mechanism decision (W7 E2, DECISIONS 004)
+
+A diagonal wave would normally need 4 geared row camshafts. Instead, the pins on each anti-diagonal move together, and every anti-diagonal's centre lies on the main diagonal. So one camshaft corner to corner works.
+
+- One shaft, **7 round eccentric cams**.
+- Each cam lifts one bar carrying that line's pins: 1, 2, 3, 4, 3, 2, 1 pins.
+- A round eccentric gives exact sine motion, and gravity returns the pins, so no springs.
+- Details and parameters: `cad/WAVE_DESIGN.md`.
+
+### Design correction before modelling (W7 E2, DECISIONS 008)
+
+A geometry check found that 44 mm square pins in square holes would rack, and their corners would overhang the neighbouring line's bar by about 2 mm.
+
+- Each pin is now a hollow square cap (the look is unchanged) with a **Ø12 round stem** guided by two plates.
+- The cap passes through the top plate with 1 mm cosmetic clearance.
+- All fit clearance lives in the plates, so a bad fit means reprinting two plates, not 16 pins.
+
+### Motor and electronics (W7 E1, DECISIONS 006 and 007)
+
+- First plan: a 28BYJ-48. The Jacobs store did not carry it, and Adafruit's version is the 1/16-geared one with about a quarter of the torque.
+- So I bought a **NEMA-17 (12 V 350 mA), an A4988 driver, a 12 V 1 A adapter and an inline barrel jack** from the Jacobs store ($29.45).
+- A 100 uF 25 V capacitor kit came from Amazon. The 100 uF 16 V slot is a trap and must not be used at 12 V.
+- The class kit (C15, slide 19) already had a 5 V 2 A adapter, a DC motor, an L298 and a servo. I rejected the kit DC motor because it was weak on the dragon.
+- Firmware and wiring: see the next section.
+- TODO (Cassius): on Dec 1 or 2, photograph the wiring (A4988, capacitor, 12 V jack, Feather) and record real results.
+
+### Firmware and wiring (W7 E1)
+
+Written Nov 27. **Nothing has run on hardware yet.** The builds compile (3 configurations, 0 warnings), and that is all I can claim.
+
+- **Driver code:** NEMA-17 through the A4988 with FastAccelStepper 0.33.14. It makes the step pulses with the ESP32's RMT hardware, so Wi-Fi cannot stall them.
+- **Three tiers:** camshaft 2, 6 and 20 rpm, which is 213, 640 and 2133 steps/s at 1/16 microstepping through the 2:1 gears, ramped at 800 steps/s2.
+- **Hysteresis:** the tier thresholds are 0.33 and 0.67, plus or minus 0.03, so the wave does not flicker between tiers.
+- **Boot:** I chose for it to run slow from boot until the first data arrives.
+- **Stand-in data:** weather temperature drives the tiers for now.
+- **Test env:** `pio run -e motortest` for the motor alone.
+- **Review:** reviewer verdict PASS WITH FIXES, and all fixes are in the wiring guide `WIRING.md`:
+  - a required 10k pull-up from EN to 3V
+  - a recommended 10k pull-down on STEP
+  - both A4988 GNDs connected
+  - set the current limit before the motor is connected (Vref 0.19 V for an R068 board, 0.28 V for R100)
+  - check the coil pairs read about 34 ohm
+  - follow the power-on order
+- TODO (Tue Dec 2, Cassius): wire it, set Vref, run `motortest`, then record real step rates, whether the motor stalls at FAST, and what the serial log says. Add a wiring photo and a clip.
+
+### Fusion setup (W7 E2, DECISIONS 005)
+
+Autodesk's local Fusion MCP server is connected to Claude Code (Preferences > General > API), so Claude can model in my open Fusion design. I still model and run simulations by hand.
+
+### Coupon 1 and the one-line test rig (W7 E2)
+
+Built in Fusion by the fabricator (Claude), with me reviewing.
+
+- **Parameters:** 59 user parameters, fit values first, colour code on all parts.
+- **Coupon 1:** labelled test holes for the stem (0.2 / 0.3 / 0.4), the 608 seat (+0.05 / +0.10 / +0.20), the 8 mm bore (.10 / .15 / .25), the M3 insert (3.9 / 4.0 / 4.1) and a skirt window, plus a test ring and a test stem.
+- **Rig:** the middle line only: shaft, cam 3, bar 3 and its 4 pins (green), bearing blocks, guide plates, top plate, base and posts.
+- **Checks:** 233 healthy timeline items. An interference sweep from 0 to 330 deg found **no collisions**. Cam to bar is tangent, stem clearance is 0.30, cap to window is 1.00, and the pin tops travel 135.03 to 159.97 mm (a 25 mm stroke). Changing `fit_pin` changed only the guide plates.
+- **Print estimate:** about 19 h.
+- **Risk found:** the shaft could slide about 25 mm along its axis, so I am adding printed clamp collars.
+
+Renders (what is visible in each):
+
+![Isometric render of the one-line rig: four green square caps in a row on a grey top plate, two more grey guide plates below, green stems, a green bar over a green cam, and a grey block with a steel shaft on the base](../cad/renders/rig_iso.png)
+
+![Front view along the shaft: four green caps above the grey plates, green stems running down to a green bar, a bearing block with the shaft in front of a green cam, base at the bottom](../cad/renders/rig_front_along_shaft.png)
+
+![Top view of the rig: four green squares turned 45 degrees in a line on the grey top plate, shaft ends sticking out left and right](../cad/renders/rig_top.png)
+
+![Top view of coupon 1: a grey plate with labelled holes (608 seat +.05, +.10, +.20; STEM 0.2, 0.3, 0.4; BORE .10, .15, .25; M3 3.9, 4.0, 4.1; a large SKIRT window), plus a loose round test stem and a hollow square test ring](../cad/renders/coupon_1_top.png)
+
+These are CAD renders, not photos of printed parts.
+
+### Full 4x4 box (W7 E2)
+
+Built in Fusion as "Wave Box" (saved, plus `cad/wave_box.f3d`). The fabricator (Claude) modelled it and ran the checks.
+
+- **Parts:** 16 pins coloured by diagonal line (red to violet). One Ø8 x 278 shaft in two 608 blocks with printed clamp collars. 7 identical cams. Bars 1 to 5, plus 32 mm stub bars for the corner lines 0 and 6. D-flat stems for anti-rotation. A NEMA-17 directly under the shaft.
+- **Gears:** real involute gears, 60T on the shaft and 30T on the motor (module 1.5, 0.12 mm backlash), placed inboard between cams 3 and 4.
+- **Size:** the box is 228.6 mm square and 234 mm tall.
+
+**A bug the first sweep hid.** The first sweep's shaft did not turn, because Fusion had grounded the shaft. Those rows were thrown out and the sweep was rerun. I would not have trusted the first table.
+
+**Gear mesh.** 36 positions through the joints, 0 interference, minimum tooth gap 0.056 mm. The backlash is real: +/-0.15 deg of free play, which is 0.118 mm at the pitch circle against 0.12 designed.
+
+**Full sweep.** Camshaft 0 to 360 deg in 15 deg steps with the motor at 2x, all 47 parts. No interference, and measured equals expected to 0.000 mm.
+
+Pin rise in mm (0 is the lowest a pin sits, 25 the top of the stroke):
+
+| cam deg | L0 | L1 | L2 | L3 | L4 | L5 | L6 |
+|---|---|---|---|---|---|---|---|
+| 0 | 25.0 | 20.3 | 9.7 | 1.2 | 1.2 | 9.7 | 20.3 |
+| 90 | 12.5 | 2.7 | 0.3 | 7.1 | 17.9 | 24.7 | 22.3 |
+| 180 | 0.0 | 4.7 | 15.3 | 23.8 | 23.8 | 15.3 | 4.7 |
+| 270 | 12.5 | 22.3 | 24.7 | 17.9 | 7.1 | 0.3 | 2.7 |
+
+**Torque.** Moving mass is 192 g at 30% fill. The worst case is 0.40 N cm at the motor, a 50x margin (15x even if printed solid). Friction, not torque, is the risk.
+
+**Motion Study note.** A Motion Study made by hand turns the gears and cams but not the bars, because motion links are linear, not sine. So the 8 frames below (45 deg steps) are the visual proof of the wave, not a Motion Study video.
+
+**Prints.** Coupon first (1.5 h), then the full box at about 56 h. Files are in `cad/print/`, with `PRINT_NOTES.md`.
+
+Renders (CAD, not photos):
+
+![Isometric render of the full box: a 4 x 4 grid of square caps on the grey top plate coloured red, orange, yellow, green, blue, indigo and violet by diagonal line, with the cams, shaft, bearing blocks, a large black gear and a small light gear on a black motor visible below](../cad/renders/box_iso.png)
+
+![Close-up of the gears: a large black gear on the shaft between the green and blue cams, a small light gear on the black motor body with a grey bracket](../cad/renders/gears_closeup.png)
+
+![Top view of the full box](../cad/renders/box_top.png)
+
+![Section along the shaft](../cad/renders/box_section_along_shaft.png)
+
+Wave frames, `../cad/renders/box_wave_00.png` to `box_wave_07.png` (45 deg steps):
+
+![Wave frame 0](../cad/renders/box_wave_00.png) ![Wave frame 2](../cad/renders/box_wave_02.png) ![Wave frame 4](../cad/renders/box_wave_04.png) ![Wave frame 6](../cad/renders/box_wave_06.png)
+
+#### Animations
+
+These GIFs are renders of simulated positions, each position checked for collisions. They are not video of the real object.
+
+![Iso view of the full box, 36 frames, camshaft 0 to 350 deg in 10 deg steps. Every frame is driven through the Fusion joints: the camshaft joint, the motor following through the 2:1 gear link, and each bar slider set from its cam. The coloured pins rise and fall in a diagonal wave across the grid.](../cad/renders/wave_smooth.gif)
+
+![Close-up of the gears, 36 frames, motor 0 to 350 deg with the camshaft at half speed, counter-rotating. The white 30T pinion on the NEMA-17 drives the black 60T shaft gear between the yellow and blue cams. Walls, plates, pins and the near bearing block are hidden for this view.](../cad/renders/gears_mesh.gif)
+
+![The earlier 8-frame version of the wave, 45 deg steps](../cad/renders/box_wave.gif)
+
+Data: `cad/sim/wave_sweep.csv`, `gear_mesh.csv`, `gear_backlash_probe.csv`, `torque.json`.
+
+- TODO (Cassius): look at the top, section and wave-frame renders and replace the generic alt text with what you see.
+- TODO (Cassius): a Fusion screen recording of the gears and cams turning (the Motion Study).
+
+### Shopping list from the model
+
+I order after reviewing the CAD:
+
+- 2 x 608 bearings
+- one 500 mm length of 8 mm smooth rod
+- M3 x 5.7 heat-set inserts (pack of 50 to 100)
+- an M3 screw assortment (6, 8, 10, 16 mm plus M3 x 6 set screws)
+
+### Next
+
+- Review the CAD, then place the order and send prints remotely before Tue Dec 2.
+- Tue Dec 2 (the one build day): measure coupon 1, assemble one line by hand, then all 7, then on the motor.
+- Thu Dec 3: prototype demo.
+
+---
+
+## Media to capture (TODO for Cassius)
+
+- [ ] Photo of the printed coupon 1 with calipers, showing the measured fit
+- [ ] Video of the one-line rig turned by hand
+- [ ] Real video of the box running at the three speeds (slow, okay, FAST)
+- [ ] Fusion screen recording of the Motion Study
+- [ ] Photo of the A4988 wiring with the capacitor (for W7 E1)
