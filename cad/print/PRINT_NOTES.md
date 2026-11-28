@@ -50,7 +50,7 @@ Everything to print is in this folder, already in print pose: lay each file flat
 
 | File | Copies | Orientation | Time |
 |---|---|---|---|
-| `pin_x16.stl` | 16 | cap down, peg up | 13 h (two plates of 8) |
+| `pin_x16.stl` | 16 | cap down (closed 42.6 box, open end up), peg up; double-D stem | 13 h (two plates of 8) |
 | `cam_0_x1.stl` .. `cam_5_x1.stl` | 1 each | disc down, hub and dog teeth up | |
 | `cam_6_x1.stl` | 1 | label face down, sockets up | |
 | (all 7 cams together) | | | 4.5 h |
@@ -62,7 +62,7 @@ Everything to print is in this folder, already in print pose: lay each file flat
 | `motor_mount_x1.stl` | 1 | plate down | 0.7 h |
 | `breadboard_tray_x1.stl` | 1 | upside down (pegs up) | 0.5 h |
 | `plate_column_lower_x4.stl`, `plate_column_upper_x4.stl` | 4 + 4 | lying on the side | 0.5 h |
-| `box_base_x1.stl` | 1 | upside down (recesses up), 0.28 mm | 2.8 h |
+| `box_base_x1.stl` | 1 | **right side up** (rabbet and wire groove up; the underside tab recesses are short bridges), 0.28 mm | 2.8 h |
 | `box_wall_n_s_x2.stl` | 2 | outer face down, hooks in plane, 0.28 mm | 4.2 h |
 | `box_wall_e_port_x1.stl`, `box_wall_w_x1.stl` | 1 + 1 | outer face down, 0.28 mm | 4.2 h |
 | `guide_plate_lower_D_holes_x1.stl`, `guide_plate_upper_x1.stl` | 1 + 1 | flat, 0.2 mm | 7 h |

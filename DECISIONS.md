@@ -84,7 +84,16 @@ Settled choices. Do not reopen one without new evidence. Each entry: what, alter
   - 7 distinct cam parts.
   - Snaps and press fits in PLA have to be tuned on the coupon.
   - Dog-tooth play (about ±1.1 deg per joint) adds up to at most about ±4 deg at the ends of the stack, which is about ±0.9 mm of pin height on a 25 mm stroke.
-  - The pin caps shrink from 44 to 42.7 mm (`pin_cap_w`). The windows stay 47 (3.0 mm webs), so a turned and offset cap stays clear in the worst case (2.05 against 2.15).
+  - The pin caps shrink from 44 to 42.6 mm (`pin_cap_w`), and the stems get a second, opposite D-flat (double D, ±2.7 deg). The windows stay 47 (3.0 mm webs), so a turned and offset cap stays clear in the worst case (2.08 against 2.2).
+  - CAD review fixes (Nov 28):
+    - dog teeth joined into their parts
+    - top-plate hooks moved flush with the wall's outer face (support-free), with open notches in the plate and 0.3 latch allowance
+    - base recesses 2.8 for 0.3 latch allowance
+    - closed pin caps
+    - end play 0.8
+    - `fit_pinion` 0.05
+    - plates centred 0.5 from the walls
+    - the base prints right side up
 - **Familiar or new:** new.
 
 ## 010 Data source: iNaturalist observations per minute, worldwide (Nov 27, 2026)

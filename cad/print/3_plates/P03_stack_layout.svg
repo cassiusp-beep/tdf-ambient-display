@@ -8,15 +8,15 @@
 <rect x="369.0" y="433.0" width="100.0" height="100.0" fill="#9fc5e8" stroke="#1c4587"/>
 <text x="372.0" y="446.0">cam_3</text>
 <rect x="369.0" y="323.0" width="100.0" height="100.0" fill="#9fc5e8" stroke="#1c4587"/>
-<text x="372.0" y="336.0">cam_1</text>
+<text x="372.0" y="336.0">cam_4</text>
 <rect x="259.0" y="323.0" width="100.0" height="100.0" fill="#9fc5e8" stroke="#1c4587"/>
-<text x="262.0" y="336.0">cam_0</text>
+<text x="262.0" y="336.0">cam_1</text>
 <rect x="63.0" y="237.0" width="100.0" height="100.0" fill="#9fc5e8" stroke="#1c4587"/>
 <text x="66.0" y="250.0">cam_2</text>
 <rect x="369.0" y="213.0" width="100.0" height="100.0" fill="#9fc5e8" stroke="#1c4587"/>
-<text x="372.0" y="226.0">cam_4</text>
+<text x="372.0" y="226.0">cam_5</text>
 <rect x="63.0" y="103.0" width="100.0" height="100.0" fill="#9fc5e8" stroke="#1c4587"/>
-<text x="66.0" y="116.0">cam_5</text>
+<text x="66.0" y="116.0">cam_0</text>
 <rect x="173.0" y="107.0" width="95.7" height="96.0" fill="#9fc5e8" stroke="#1c4587"/>
 <text x="176.0" y="120.0">gear_pinion_30T</text>
 <rect x="63.0" y="41.0" width="52.0" height="52.0" fill="#9fc5e8" stroke="#1c4587"/>

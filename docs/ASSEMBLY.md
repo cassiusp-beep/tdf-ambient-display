@@ -133,47 +133,46 @@ The stack is: **end spacer, cam 0, cam 1, cam 2, cam 3, gear 60T, cam 4, cam 5, 
 
 Photograph the stack laid out in order before step 3 (like `shaft_stack_exploded.png`), and the assembled stack.
 
-## 4. Stack onto the base
+## 4. Motor, mount and pinion (first, so the gear drops into mesh)
 
-1. Set the stack on the base: the blocks' snap tabs go over their 2 pairs of slots on the NW to SE diagonal, motor-mount slots on the SE half.
+1. Bolt the NEMA-17 to the mount plate with the 4 x M3 x 8 through the **slots**. Slide the motor to the **bottom** of its slots and snug the screws.
+2. Press the **30T pinion** onto the motor shaft: the D in its bore matches the shaft's flat, hub toward the motor. Push it on until its teeth line up with where the 60T teeth will be (it's a light press fit; no set screw).
+3. Click the mount's two snap tabs into their slots SE of centre, motor body pointing SE. Both tabs must click.
+
+## 5. Stack onto the base
+
+1. Lower the stack with both blocks onto the base: the blocks' snap tabs go over their 2 pairs of slots on the NW to SE diagonal. **The 60T gear drops into mesh with the pinion on the way down**, which is why the motor sits low.
 2. Press each block straight down until **both of its tabs click** under the base. **If a tab won't click, don't hammer it**: check that it's square to its slot.
-3. Spin the gear: the stack turns freely.
-4. **To remove a block later:** squeeze its two barbs toward each other from under the base (through the recesses) and lift.
-
-## 5. Motor, mount and pinion
-
-1. Bolt the NEMA-17 to the mount plate with the 4 x M3 x 8 through the **slots**, loosely.
-2. Press the **30T pinion** onto the motor shaft: the D in its bore matches the shaft's flat, hub toward the motor. Push it on until its teeth line up with the 60T teeth (it's a light press fit; no set screw).
-3. Click the mount's two snap tabs into their slots SE of centre, motor body pointing SE.
-4. **Set the mesh:**
+3. **Set the mesh:**
    - Turn the stack to find the tightest point of the mesh.
    - Pinch a strip of printer paper between the teeth there.
-   - Push the motor up against the gear (the slots allow ±1.5 mm) and tighten the 4 screws.
+   - Loosen the 4 motor screws, push the motor up against the gear, and retighten.
    - Pull the paper out.
-   - Turn through 2 full stack turns: smooth all round, with a tiny bit of free play you can feel.
+   - Turn through 2 full stack turns: smooth, with a tiny bit of free play you can feel.
+   - **Reaching the screws:** use a long 2.5 mm ball-end hex key from the NW side, along the shaft. The upper screw heads sit 54 mm from the shaft axis, outside the 60T gear (radius 46.5); the lower ones are lower still.
+4. **To remove a block or the mount later:** squeeze its two barbs toward each other from under the base (through the recesses) and lift.
 
-## 6. Walls
+## 6. Walls (all four, before the plates)
 
 1. Drop the **E** (port) and **W** walls into the base rabbet, ledges facing in.
-2. Lower the **N** and **S** walls into the rabbet so their inner end grooves slide down over the E/W walls' tongues.
-3. **For the line-3 test, leave the E/W walls out** so you can reach in from the sides. The N/S ledges carry the plates. Slide E/W in from above later.
+2. Lower the **N** and **S** walls into the rabbet so their inner end grooves slide down over the E/W walls' tongues. The four walls hold each other up; the N/S walls fall outward without E/W in, and the E/W ledges carry the plate edges.
 
-## 7. Electronics tray (can wait until step 10)
+## 7. Electronics tray (before the plates)
 
 1. Drop the breadboard tray onto its 4 pegs in the NE corner. Its wire notch faces the motor.
 2. Lay the 4 motor wires in the groove in the base, from behind the motor to the tray notch. **Keep them in the groove, clear of the gear and pinion.**
 3. Plug the Feather in with its **USB-C facing the service port**. The 12 V inline jack lead passes through the port next to it.
 4. **Safety:** the USB-C cable powers the board (the "USB-C BOARD" label). The barrel jack is **12 V for the motor driver only** ("12V MOTOR"). Never plug a 12 V brick into anything on the board side, and keep the kit's 5 V barrel adapter out of this box.
+5. Breadboard wires stay pluggable from above with the shell and top plate off.
 
-## 8. Line-3 test (cam 3, bar 3, the 4 green pins)
+## 8. Line-3 test (cam 3, bar 3, the 4 green pins), walls in
 
 1. Grease the rim of cam 3 lightly. Wipe PTFE on the 4 green stems.
-2. Lay **Bar_3** across the stack on top of cam 3, peg holes up. Its one **round** hole (the snug one) goes under **Pin_1_2**; the others are slots.
-3. Drop the **lower guide plate** (D-holes) onto the lower ledges.
-4. Set a **lower column** on each of its 4 peg holes (middle of each edge).
-5. Lay the **upper guide plate** on the columns' top pegs and the upper ledges. Then set an **upper column** on each.
-6. Feed each green pin down through the upper plate, then the lower plate. **Turn the pin so its stem flat matches the D-hole** (all 16 face the same way, toward the E wall). Let its peg drop into Bar_3: reach in from the open E or W side and shift the bar so the pegs find their holes.
-7. Turn the gear by hand:
+2. Turn the gear until cam 3's high point is up. Lay **Bar_3** across the stack on top of cam 3, peg holes up, along the green diagonal. Its one **round** hole (the snug one) goes under **Pin_1_2**; the others are slots.
+3. Drop the **lower guide plate** (double-D holes) onto the lower ledges.
+4. Feed **Pin_1_2** down through its lower-plate hole. **Turn the pin so its two stem flats match the double-D hole** (all 16 sit the same way). Lower it until its peg tip touches the bar, then wiggle the pin gently: the bar slides on the cam until the peg drops into the round hole. Then drop the other three green pins; their pegs fall into the slots (±0.6 float).
+5. Set a **lower column** on each of the 4 peg holes in the lower plate (middle of each edge). Lift the pins slightly, lower the **upper guide plate** over the stems onto the columns' top pegs and the upper ledges, and set an **upper column** on each.
+6. Turn the gear by hand:
    - **Pass:** smooth for **10 minutes**, all 4 pins rising and falling together over 25 mm, and **no hesitation on the down stroke** (gravity returns them).
    - **Fail:** a pin hangs or lags, or the motion feels lumpy (see section 13).
 
@@ -181,7 +180,7 @@ Film this: one slow turn from the side.
 
 ## 9. The other 6 lines
 
-1. Lift the green pins out, then the upper columns, upper plate, lower columns and lower plate.
+1. Lift out the upper columns, upper plate, lower columns, the green pins and the lower plate.
 2. Lay every bar on its cam, peg holes up, the round hole under the pin nearest the bar centre:
 
 | Bar | Cam | Round hole under |
@@ -194,16 +193,15 @@ Film this: one slow turn from the side.
 | Bar_5 (indigo) | cam 5 | Pin_2_3 |
 | Bar_6 (violet stub) | cam 6 | Pin_3_3 |
 
-3. Refit the lower plate, lower columns, upper plate and upper columns.
-4. Drop in all 16 pins, flats to the D-holes, colour over colour. Guide each peg into its bar.
+3. Refit the lower plate. Drop in all 16 pins through it, flats to the double-D holes, colour over colour, snug-hole pin of each bar first (wiggle until its peg drops in).
+4. Fit the lower columns, the upper plate and the upper columns.
 5. Grease every cam rim and turn by hand for 10 minutes. The crest should roll smoothly corner to corner. **A line peaking at the wrong time means a cam joint isn't seated** (step 3.3).
 
 ## 10. Top plate and electronics
 
-1. Slide the E and W walls in from above.
-2. Lower the **top plate** onto the walls and upper columns, each cap in its window. The 4 hooks on the N/S walls pass through its slots: press down at each hook until it **clicks**.
-3. **To remove it:** push each hook's barb outward with a fingernail from above (shell off), then lift.
-4. Fit the electronics (step 7) and wire per **[WIRING.md](WIRING.md)**. Set the A4988 current limit before connecting the motor, and fit the 100 uF capacitor at the driver.
+1. Lower the **top plate** onto the walls and upper columns, each cap in its window. The 4 hooks on the N/S walls pass through its slots: press down at each hook until it **clicks**.
+2. **To remove it:** push each hook's barb outward with a fingernail from above (shell off), then lift.
+3. Wire per **[WIRING.md](WIRING.md)**. Set the A4988 current limit before connecting the motor, and fit the 100 uF capacitor at the driver.
 
 ## 11. Shell (optional, cosmetic; comes off by hand for debugging)
 
@@ -225,9 +223,9 @@ Film this: one slow turn from the side.
 |---|---|---|
 | A pin hangs on the down stroke | Tight stem hole, D-flat rubbing, peg catching in its bar | PTFE; check that the peg sits in the right (slotted) hole; tell Claude (`fit_pin` / `fit_dflat`) |
 | A pin twists and its cap rubs the window | D-flat not in the D-hole | Re-seat the pin |
-| A line peaks at the wrong time | A cam joint not fully seated (teeth on top of teeth) | Take the stack out (step 4.4) and re-seat it |
+| A line peaks at the wrong time | A cam joint not fully seated (teeth on top of teeth) | Take the stack out (step 5.4) and re-seat it |
 | The stack clicks once per turn | A dog joint not flush, or an end cap rubbing | Re-seat it; check the end play |
-| Gear clicks or grinds | Mesh too tight | Redo the paper-strip mesh (step 5.4) |
+| Gear clicks or grinds | Mesh too tight | Redo the paper-strip mesh (step 5.3) |
 | Gear skips | Mesh too loose | Same, with the motor pushed up firmly |
 | A block or mount tab won't click | Elephant's foot on the tab, or the wrong undercut | Trim the barb edge lightly; check `snap_undercut` on the coupon |
 | Top plate lifts at a corner | A hook not clicked | Press over that hook |
@@ -239,7 +237,7 @@ Film this: one slow turn from the side.
 |---|---|---|
 | 0 | Coupon with calipers; your chosen fits on paper | |
 | 3 | Stack parts laid out in order; dog teeth close up; assembled stack | 5 s: a cam dropping onto its neighbour |
-| 4 to 5 | Blocks clicked in; gear mesh with the paper strip | 5 s: snap tab click |
+| 4 to 5 | Mount and blocks clicked in; gear mesh with the paper strip | 5 s: snap tab click |
 | 8 | Line 3 assembled | **One slow turn, from the side** |
 | 9 | All 16 pins from above at 3 or 4 angles | **Full wave by hand, iso angle** |
 | 10 to 11 | Top plate on; shell on and shell off side by side | 5 s: lifting a shell panel off |

@@ -19,17 +19,17 @@ Nothing else.
 | Joint | Design | Key parameters (defaults before coupon tuning) |
 |---|---|---|
 | Cam stack on the rod | Cams 0 to 6, the 60T gear and 2 end spacers slip on the round rod. Each cam's hub (25.36 long; cam 3's reaches the gear, the gear's reaches cam 4, cam 6 has none) ends in 3 tapered dog teeth that fit sockets in the next part's face. The teeth sit at 0, 110 and 235 deg, so a pair meshes only one way. Cam k's number is engraved on its face | `fit_bore` 0.15, `dog_h` 3, `dog_r_in`/`dog_r_out` 5/10.5, `dog_w` 30 deg, `dog_backlash` 0.15, `dog_taper` 8 deg, `dog_depth_extra` 0.4, `hub_long` = cam_spacing - cam_t |
-| Axial stack | The stack runs from one 608 inner race to the other: end spacer, cams and gear, end spacer. Total end play is 0.3. Each bearing sits against the block lip, held by a printed end cap pressed into the seat mouth (the seat is 2 deeper for it). The closed cap also captures the rod end | `end_play` 0.3, `spacer_od` 12, `seat_extra` 2, `cap_flange_d` 26, `fit_bearing` 0.10 |
+| Axial stack | The stack runs from one 608 inner race to the other: end spacer, cams and gear, end spacer. Total end play is **0.8** (spacers 7.53 each). Each bearing sits against the block lip, held by a printed end cap pressed into the seat mouth (the seat is 2 deeper for it). The closed cap also captures the rod end | `end_play` 0.8, `spacer_od` 12, `seat_extra` 2, `cap_flange_d` 26, `fit_bearing` 0.10 |
 | Pin to bar | A Ø6 x 6 peg on each stem drops into its bar. One snug hole per bar (at the stem nearest the bar centre); the others are slots ±0.6 along and ±0.35 across | `peg_d` 6, `peg_l` 6, `fit_peg` 0.15, `peg_float` 0.6, `peg_float_x` 0.35 |
-| Pin anti-rotation | D-flat on each stem (1 deep, 40 long) in a D-hole in the lower guide plate only | `dflat_depth` 1, `fit_dflat` 0.15 (limits turn to about 2.6 deg) |
+| Pin anti-rotation | **Double-D**: two opposite flats on each stem (1 deep, 40 long) in double-D holes in the lower guide plate only. The stem can't sit off a flat any more, so the turn is limited to ±2.7 deg | `dflat_depth` 1, `fit_dflat` 0.15 |
 | Stems in plates | Round holes in both guide plates | `fit_pin` 0.4 |
 | Plate registration | 4 lower and 4 upper spacer columns (8 x 4.6, at the middle of each edge) with Ø3 pegs into both plates. Lower plate, columns, upper plate, columns and top plate form one datum chain. Plate edges are 0.5 clear of the walls | `col_*`, `fit_col_peg` 0.1, `fit_post` 0.5 (now the plate-to-wall gap) |
-| Caps in windows | Cosmetic. The cap is smaller than the window pitch size: windows stay 47 (`pin_w` + 2 `fit_skirt`, webs exactly 3.0) and the cap is `pin_cap_w` 42.7, so the effective skirt is 2.15 per side. Chain 4 worst case: turn 2.6 deg (D-flat 0.15) adds 0.95, stem float 0.45, top-plate registration 0.65, total 2.05 against 2.15 (0.10 margin) | `pin_cap_w` 42.7, `fit_skirt` 1.5 (window), `fit_dflat` 0.15 |
-| Bearing blocks and motor mount to base | Two cantilever snap tabs each, down through slots in the base. The barbs catch in 2.5 mm recesses under the base; release from below. Both blocks register to the base slots | `tab_t` 2.4 (mount 2.0), `tab_root` 12, `snap_undercut` 0.6, `fit_slot` 0.15, `base_recess` 2.5 |
+| Caps in windows | Cosmetic, a closed box: the cavity is a cut around the stem, so every side wall is solid; it prints cap-down with the open end up, so there's no internal ceiling. Windows stay 47 (`pin_w` + 2 `fit_skirt`, webs exactly 3.0) and the cap is `pin_cap_w` **42.6**, so the effective skirt is 2.2 per side | `pin_cap_w` 42.6, `fit_skirt` 1.5 (window), `fit_dflat` 0.15 |
+| Bearing blocks and motor mount to base | Two cantilever snap tabs each, down through slots in the base. The barbs catch at 2.5 above the base bottom; the underside recesses are **2.8** deep, so there's 0.3 of latch allowance (base web 3.2). Release from below. Both blocks register to the base slots. The mount tab stays 3.0 wide (the mount plate is only 5 thick) | `tab_t` 2.4 (mount 2.0), `tab_root` 12, `snap_undercut` 0.6, `fit_slot` 0.15, `base_recess` 2.5, `latch_allow` 0.3 |
 | Walls | Sit 2 deep in a base rabbet (0.3 clear). The E/W walls end 0.3 short of the N/S walls, with full-height tongues (2 x 2) in N/S grooves (0.3 clear) | `rabbet_d` 2, `tongue_t` 2, `tongue_l` 2, `fit_frame` 0.3 |
-| Top plate | Snaps onto 4 hooks rising from the N/S walls. The beam is 1.6 x 8, the catch 14 from the root, and the barb sits in a recess in the top plate, under the shell lip. Release: push each barb outward from above | `hook_t` 1.6, `hook_w` 8, `hook_root_z` 114, `hook_u` 50, `snap_undercut` 0.6 |
+| Top plate | Snaps onto 4 hooks rising from the N/S walls. The beam is 1.6 x 8 and **flush with the wall's outer face**, so it prints on the bed with no supports. The barb is on its inner face, catch 14 from the root. The top plate has an open notch at its edge for each hook (beam + 0.15 inside, open outside, so the beam can flex outward), and the barb recess floor is 0.3 below the catch (latch allowance). It all sits under the shell lip. Release: push each barb outward from above | `hook_t` 1.6, `hook_w` 8, `hook_root_z` 114, `hook_u` 50, `snap_undercut` 0.6, `latch_allow` 0.3 |
 | Shell panels | Each panel hangs on its top lip over the top plate edge. 2 snap tongues per panel (12 x 22, U-slot in the panel) have barbs that click into 1 mm pockets in the wall's outer face. A finger notch at each tongue tip pulls it out to lift the panel off | `tongue_w` 12, `tongue_len` 22, `shell_snap_off` 60, `snap_undercut` 0.6 |
-| Motor | 4 x M3 x 8 into the motor, through slots 3.4 x 6.4 in the mount plate (pilot hole 23 x 26). It slides ±1.5 along the centre distance to set the mesh with a paper strip | `motor_adj` 1.5, `gear_backlash` **0.25**, pinion D-bore `fit_pinion` 0, `motor_shaft_flat` 4.5 |
+| Motor | 4 x M3 x 8 into the motor, through slots 3.4 x 6.4 in the mount plate (pilot hole 23 x 26). It slides ±1.5 along the centre distance to set the mesh with a paper strip | `motor_adj` 1.5, `gear_backlash` **0.25**, pinion D-bore `fit_pinion` 0.05, `motor_shaft_flat` 4.5 |
 | Electronics bay | Under the parent `Electronics`, in the NE corner on the base (see below) | |
 
 **Snap strain** (PLA limit about 3 to 4%), using strain = 1.5 t y / L^2:
@@ -42,6 +42,18 @@ Nothing else.
 | Shell tongues (t 3, L 22) | 0.56% |
 
 Every beam lies in its part's print plane, so layers run along the beam.
+
+**Tolerance table** (print ±0.15 on positions, ±0.1 on holes):
+
+| Chain | Worst case | Allowance | Margin |
+|---|---|---|---|
+| 1 Gear centre distance (after the paper-strip set) | Gear bore play 0.15 + runout 0.1 = 0.25 | Jam at 0.25 / (2 tan 20°) = 0.34 | 0.09 |
+| 2 Bar to stems | 0.6 along, 0.45 across | Float ±0.6 along, 0.5 across | 0, 0.05 |
+| 4 Cap corner in its window | Double D turns ±2.7° on a 21.3 half-width cap, adding 0.98; stem float 0.45; registration 0.65; total 2.08 | Effective skirt 2.2 | 0.12 |
+| 5 Plate to plate (stems in 2 plates) | 0.65 | 2 x (0.4 − 0.05) = 0.7 | 0.05 |
+| 5 Frame | Wall ends, tongues and rabbet 0.3; plates 0.5 from the walls on all four sides, centred | ≥ 0.3 | OK |
+| 6 Shaft and bearings | Blocks register to the base slots, ±0.6 between them (0.14°); end play 0.8 | 608 allows about 0.17° | OK, but roll the rod to check it's straight |
+| Snaps | Latch allowance 0.3 at every catch (top plate, blocks, mount); the shell tongues have 0.4 of pocket clearance | | OK |
 
 **Electronics bay** (box frame, NE corner, behind the E wall):
 - **Tray:** a breadboard tray (`Breadboard_Tray`, printed) drops onto 4 pegs in the base, so it lifts out for rewiring.
