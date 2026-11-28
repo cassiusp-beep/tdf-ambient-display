@@ -36,7 +36,7 @@ ESP32 + web API, displayed through light, water or movement, museum quality. Wor
 - [x] M3 socket screw kit ordered Nov 27 (M3x6 to 30, hex key, washers). Motor uses 4 x M3x8 + flat washers; screw length = plate thickness + 3 to 4 mm, never deeper (NEMA-17 holes are about 4.5 mm)
 - [x] Capacitor kit ordered Nov 27 (ALLECIN). Use the **100 uF 25 V** slot (bottom row, first), NOT the 100 uF 16 V one. Do not power the A4988 without it
 - [x] Modelled everything in Fusion (Nov 27): coupon, full 4x4 box, gears; simulation PASSED (no collisions over a full turn, gears mesh with backlash, 50x torque margin). Fusion "Wave Box" + `cad/wave_box.f3d`
-- [ ] **HOLD ALL PRINTING (Nov 27 evening):** redesigning to fully printed joinery (no inserts, nuts, set screws or magnets; a cam stack locked by printed teeth on a round rod). Print only from the regenerated `cad/print/` once the redesign passes review
+- [x] **Printed-joinery redesign passed independent review (Nov 28).** All 18 plates in `cad/print/3_plates/` are cleared to print (see PLATES.md). Fits are tuned by coupon 1 on Dec 2; if off, reprint only the guide plates (P09, P10)
 - [ ] **Tue Dec 2**: measure coupon 1 (reprint only the two plates if the fit is off), assemble one wave line by hand, then all 7, then on the motor
 - [x] Firmware (done Nov 27, reviewed PASS): A4988 STEP/DIR speed tiers (start: slow 2 rpm, okay 6 rpm, FAST 20 rpm at the shaft), non-blocking; set the A4988 current limit to about 0.35 A first
 - [x] Data source picked Nov 27: **iNaturalist observations per minute, worldwide** (DECISIONS 010)

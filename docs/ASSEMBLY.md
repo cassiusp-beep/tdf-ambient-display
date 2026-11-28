@@ -142,6 +142,7 @@ Photograph the stack laid out in order before step 3 (like `shaft_stack_exploded
 1. Lower the stack with both blocks onto the base: the blocks' snap tabs go over their 2 pairs of slots on the NW to SE diagonal. Press each block straight down until **both of its tabs click** under the base. **If a tab won't click, don't hammer it**: check that it's square to its slot.
 2. **Set the motor height with the mesh gauge** (the small grey strip with a curved saddle at each end and a finger tab, from P05):
    - Slide the gauge sideways into the gap between the 60T gear and the motor mount, saddles up and down: the big saddle goes under the gear's hub, the small one over the bare motor shaft.
+   - First turn the motor shaft by hand so its **D-flat faces down or sideways**, away from the gauge's small saddle. If the flat faces the saddle, the motor ends up 0.5 mm too high.
    - Let the stack hang on the rod under its own weight, and push the motor up by hand until the gauge is just pinched. **Don't lift the stack.**
    - Tighten the 4 motor screws with a 2.5 mm hex key: the heads are uncovered because the pinion isn't on yet.
    - Slide the gauge out. It sets the gears 0.3 mm further apart than nominal, so they can't jam even with every part at its worst.
@@ -168,7 +169,7 @@ Photograph the stack laid out in order before step 3 (like `shaft_stack_exploded
 2. Turn the gear until cam 3's high point is up. Lay **Bar_3** across the stack on top of cam 3, peg holes up, along the green diagonal. Its one **round** hole (the snug one) goes under **Pin_1_2**; the others are slots.
 3. Drop the **lower guide plate** (double-D holes) onto the lower ledges.
 4. Set a **lower column** on each of the 4 peg holes in the lower plate (middle of each edge). Lower the **upper guide plate** onto the columns' top pegs (it rests only on the columns now; the walls have no upper ledges), then set an **upper column** on each.
-5. Feed **Pin_1_2** down through the upper plate, then the lower plate. **Turn the pin so its two stem flats match the double-D hole** in the lower plate (all 16 sit the same way). Lower it until its peg tip touches the bar, then wiggle the pin gently: the bar slides on the cam until the peg drops into the round hole. Then drop the other three green pins; their pegs fall into the slots (±0.6 float).
+5. Feed **Pin_1_2** down through the upper plate, then the lower plate. **Turn the pin so its two stem flats match the double-D hole** in the lower plate (all 16 sit the same way). Lower it onto the bar and let go: the peg's cone tip lands in the hole's entry chamfer, and the pin's weight slides the bar into line until the peg drops in. Wiggle the pin gently if it hangs. Then drop the other three green pins; their pegs fall into the slots (±0.6 float). **Fallback:** if a peg won't find its hole, shine a light down an empty stem hole to see the bar, and nudge the bar with a 2.5 mm hex key through that hole.
 6. Turn the gear by hand:
    - **Pass:** smooth for **10 minutes**, all 4 pins rising and falling together over 25 mm, and **no hesitation on the down stroke** (gravity returns them).
    - **Fail:** a pin hangs or lags, or the motion feels lumpy (see section 13).
@@ -191,7 +192,7 @@ Film this: one slow turn from the side.
 | Bar_6 (violet stub) | cam 6 | Pin_3_3 |
 
 3. Refit the lower plate, the lower columns, the upper plate and the upper columns.
-4. Drop in all 16 pins through both plates, flats to the double-D holes, colour over colour, snug-hole pin of each bar first (wiggle until its peg drops in).
+4. Drop in all 16 pins through both plates, flats to the double-D holes, colour over colour, snug-hole pin of each bar first. The cone tip self-centres the bar under the pin's weight; wiggle if needed. Fallback: light down an empty hole and nudge the bar with a 2.5 mm hex key.
 5. Grease every cam rim and turn by hand for 10 minutes. The crest should roll smoothly corner to corner. **A line peaking at the wrong time means a cam joint isn't seated** (step 3.3).
 
 ## 10. Top plate and electronics

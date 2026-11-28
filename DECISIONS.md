@@ -97,6 +97,7 @@ Settled choices. Do not reopen one without new evidence. Each entry: what, alter
   - Second review (Nov 28):
     - upper wall ledges removed, so both guide plates drop in from the top (insertion checked clear at 10 heights)
     - the motor height is set before the pinion goes on, with a printed mesh gauge (centre distance +0.3 bias); the paper-strip method didn't work because the pinion covers the motor screws
+  - Final review (Nov 28): cone-tipped pegs (1.5 x 45°, Ø3 tip, 6 straight), 1 mm chamfers on the bar holes and a 0.8 lead-in on the stem ends, so the pins self-align blind once the lower plate is in
 - **Familiar or new:** new.
 
 ## 010 Data source: iNaturalist observations per minute, worldwide (Nov 27, 2026)
