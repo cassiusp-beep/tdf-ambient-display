@@ -1,0 +1,36 @@
+{
+ "30pct_fill_0.372gcc": {
+  "line_mass_g": [
+   10.8,
+   23.7,
+   36.6,
+   49.4,
+   36.6,
+   23.7,
+   10.8
+  ],
+  "total_moving_g": 191.6,
+  "worst_shaft_torque_Ncm": 0.797,
+  "at_cam_deg": 115.7,
+  "worst_motor_torque_Ncm": 0.399,
+  "margin_vs_20Ncm": 50.2,
+  "no_cancel_sum_Ncm_shaft": 2.35
+ },
+ "solid_1.24gcc": {
+  "line_mass_g": [
+   36.1,
+   79.0,
+   121.9,
+   164.8,
+   121.9,
+   79.0,
+   36.1
+  ],
+  "total_moving_g": 638.7,
+  "worst_shaft_torque_Ncm": 2.657,
+  "at_cam_deg": 115.7,
+  "worst_motor_torque_Ncm": 1.329,
+  "margin_vs_20Ncm": 15.1,
+  "no_cancel_sum_Ncm_shaft": 7.832
+ }
+}
