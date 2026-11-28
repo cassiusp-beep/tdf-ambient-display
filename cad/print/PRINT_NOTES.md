@@ -38,8 +38,12 @@ Print the line-3 subset first (marked **L3**). That's enough for the Dec 2 one-l
 | `guide_plate_upper_x1.stl` | 1 | 1 | Flat, round holes | 3.5 h |
 | `top_plate_x1.stl` | 1 | 1 | Flat, 228.6 square. 4 mm webs between the windows: 3 walls, 20% infill | 2 h |
 | `box_base_x1.stl` | 1 | 1 | Flat, counterbores facing up | 4 h |
-| `box_wall_n_s_x2.stl` | 2 | 2 | Flat, ledges up | 6 h |
-| `box_wall_e_w_x2.stl` | 2 | 2 | Flat, ledges up | 6 h |
+| `box_wall_n_s_x2.stl` | 2 | 2 | Flat, ledges up (2 magnet pockets on the outer face, open to the bed) | 6 h |
+| `box_wall_e_port_x1.stl` | 1 | 1 | Flat, ledges up. Has the service port (40 x 16, USB-C cable and 12 V inline jack) and 5 vent slots | 3 h |
+| `box_wall_w_x1.stl` | 1 | 1 | Flat, ledges up | 3 h |
+| `shell_n_s_x2.stl` | 2 | | **Removable shell.** Outer (show) face down, lip rib up. 0.28 mm, 3 walls, 100% | 5.6 h |
+| `shell_e_port_x1.stl` | 1 | | Shell E panel with the port and vents, as above | 2.7 h |
+| `shell_w_x1.stl` | 1 | | Shell W panel, as above | 2.7 h |
 | `box_post_x4.stl` | 4 | 4 | Lying flat. A 10 mm square post 222 long is too slender to print standing | 2.5 h |
 | `bearing_block_x2.stl` | 2 | 2 | Outer face down (seat opening on the bed; the Ø14 lip bridges 4 mm). The block is L-shaped, so the inboard face isn't flat | 3 h |
 | `collar_x2.stl` | 2 | 2 | Big face down, raised Ø11 face up. 100% infill | 0.4 h |
@@ -49,7 +53,7 @@ Print the line-3 subset first (marked **L3**). That's enough for the Dec 2 one-l
 
 Totals (rough):
 - **L3 subset:** about 38 h. The four walls (12 h) carry the ledges the guide plates sit on.
-- **Full set:** about 56 h. The four walls (12 h) are the big item. For a quick line-3 test, print two opposite walls first: the plates span between their ledges, and the other pair can follow.
+- **Full set:** about 56 h, plus about 11 h for the optional shell panels. The four walls (12 h) are the big item. For a quick line-3 test, print two opposite walls first: the plates span between their ledges, and the other pair can follow.
 - No part needs rotating 45 deg: the largest parts (228.6 base, top plate and walls) fit a 256 bed square-on.
 
 ## Hardware per box
@@ -60,3 +64,4 @@ Totals (rough):
 - **M3 x 8 socket head:** 14. That's 10 from below the base into the blocks, posts and motor mount, plus 4 for the motor.
 - **M3 x 10 socket head:** 4 (top plate to posts).
 - **M3 x 6 set screws:** 11 (7 cams, 2 collars, 2 gears).
+- **6 x 3 mm disc magnets:** 16 for the shell (2 per box wall, 2 per shell panel). Press-fit, no glue; **check polarity** so each panel pair attracts.

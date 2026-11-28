@@ -115,6 +115,22 @@ Full box, gears and fixes (added Nov 27, all in Fusion):
 
 Lines 0 and 6 have a 32 mm stub bar (`Bar_0`, `Bar_6`) so the cam contact point (which moves ±12.5 sideways) always lands on a flat. All bar screw holes are countersunk from below so the cam rides a flush surface (M3 x 16 countersunk screws). Cam 6's hub faces inboard so it clears the bearing block. The full-box frame is also the Dec 2 line-3 test frame; the separate rig frame is not printed.
 
+Removable shell (added Nov 27):
+
+| Name | Value | Meaning |
+|---|---|---|
+| `shell_t` | 3 | Shell panel thickness |
+| `shell_clear` | 0.5 | Gap between the shell and the box walls |
+| `shell_lip`, `shell_lip_t` | 5.5, 2 | Top lip that hangs each panel on the top plate edge (stops short of the M3 heads) |
+| `shell_floor_gap` | 1 | Panel bottom edge above the table |
+| `magnet_d`, `magnet_depth_wall`, `magnet_depth_shell`, `magnet_z`, `magnet_off` | 6.2, 3.2, 2.5, -85, 70 | 6 x 3 mm magnet pockets: 2 per wall (outer face) and 2 per panel (inner face), facing each other |
+| `port_w`, `port_h`, `port_v`, `port_z` | 40, 16, 60, -90 | Service port through the E wall and E panel (USB-C cable to the Feather, 12 V inline jack) |
+| `vent_w`, `vent_h`, `vent_z`, `vent_pitch` | 3, 25, -65, 8 | 5 vent slots above the port, for the A4988 |
+
+The shell is four flat panels (`Shell_N`, `Shell_S`, `Shell_E`, `Shell_W`) under one parent component `Shell` in `Wave_Box`, colour `WAVE_shell` (warm white). Each panel **hangs from the top plate edge by its top lip** and is held against the wall at the bottom by 2 magnets, so it **lifts straight up and off without tools**, one panel at a time. N/S panels cover the corners; E/W panels fit between them. The top plate and pins stay visible; the lip frames the top plate. The panels are separate (no joinery needed); each fits a 256 bed. With the shell on, the full 0 to 360 deg sweep has no interference (`cad/sim/sweep_shell.csv`), and the lip is 11.8 mm clear of the nearest cap. Electronics bay: on the base in the NE corner, behind the E-wall port.
+
+**Toggle in Fusion:** expand `Wave_Box` in the browser and click the eye icon on `Shell` (one click hides or shows all four panels). No named views or configurations were made: named views only store the camera, not visibility.
+
 Rig and part details: `bar_end` 10 (bar beyond outer stems), `cam_hub_d` 22 and `cam_hub_l` 8 (set-screw hub on the cam), `shaft_l` 140, `block_x` 45, `block_t` 14, `block_w` 44, `block_top` 20, `z_base` -45, `base_t` 8, `base_l` 280, `base_w` 110, `base_chamfer` 20, `rig_plate_l` 290, `rig_plate_w` 76, `rig_chamfer` 12, `rig_post_x` 25, `rig_post_y` 130, `post_w1` / `post_w2` / `post_w3` 18 / 14 / 10 (stepped posts: the lower guide plate rests on the 18 shoulder, the upper on the 14 shoulder, the top plate on the 10 top).
 
 Derived z-stack (shaft axis z = 0): the cam top moves 12.5 to 37.5, so the bar bottom moves 12.5 to 37.5 and the bar top 24.5 to 49.5. Pin tops move from z_top + 5 = 135 to 160; the stem runs about 110.5 below the pin top to the bar. At full height the cap skirt bottom is at 125, still inside the top plate, so the stem never shows. Pins on one line are `pin_pitch` x sqrt(2) = 70.71 apart and stay rotated 45° to the shaft.
