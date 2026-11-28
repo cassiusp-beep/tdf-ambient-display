@@ -1,85 +1,84 @@
-// Weather data. See data.h. Fields follow Roopa Ramanujam's tutorial (current_weather.temperature
-// and current_weather.windspeed), parsed with ArduinoJson instead of Arduino_JSON.
+// Growth data. See data.h. Parsed with ArduinoJson and a filter, so only total_results is kept.
 #include "data.h"
 #include <ArduinoJson.h>
 
 namespace {
 
-// Berkeley range: about 40 F on a cold winter morning to 85 F on a hot day.
-const float kTempColdF = 40.0f;
-const float kTempWarmF = 85.0f;
-const float kWindCalmMph = 0.0f;
-const float kWindStrongMph = 30.0f;  // same top end as the tutorial's blink mapping
-const uint32_t kStaleAfterMs = 180000;  // about 3 missed refreshes; one failed fetch is not stale
+// Tier thresholds in observations per minute, worldwide (DECISIONS 010, starting values: tune
+// them on the real feed). Evidence, 15 min windows, noon to 3:30 pm Pacific: Tue Nov 17 rose from
+// about 90 at noon to 130 to 137; Tue Nov 24 from about 70 to 100 to 120 to 130 by 3 pm; Wed Nov 25
+// from about 80 to 110 to 120 to 142. So a weekday afternoon reads slow or okay early and FAST by
+// about 3 pm.
+const float kOkayFromPerMin = 100.0f;      // below this is slow
+const float kFastFromPerMin = 120.0f;      // from this up is FAST
+const float kTierHysteresisPerMin = 2.0f;  // how far past a boundary the rate must go to change tier
 
-// Tier boundaries on the 0..1 value: below kOkayFrom is slow, from kFastFrom up is FAST.
-const float kOkayFrom = 0.33f;
-const float kFastFrom = 0.67f;
-const float kTierHysteresis = 0.03f;  // how far past a boundary the value must go to change tier
+// Display range for dataRate01(): 80..140 per minute puts the tier boundaries at 1/3 and 2/3.
+const float kRateLowPerMin = 80.0f;
+const float kRateHighPerMin = 140.0f;
+
+const uint32_t kStaleAfterMs = 180000;  // about 3 missed refreshes; one failed fetch is not stale
 
 SpeedTier currentTier = TIER_SLOW;
 bool tierSet = false;  // the first value maps with plain thresholds, no hysteresis
 
 bool hasValue = false;
-float tempF = 0.0f;
-float windMph = 0.0f;
+uint32_t total = 0;
+float ratePerMin = 0.0f;
 uint32_t lastGoodMs = 0;
-
-float map01(float v, float lo, float hi) {
-  return constrain((v - lo) / (hi - lo), 0.0f, 1.0f);
-}
 
 }  // namespace
 
 bool dataParse(const String& body, uint32_t nowMs) {
-  // Keep only the two fields we use, so the document stays small.
+  // Keep only the one field we use, so the document stays small.
   JsonDocument filter;
-  filter["current_weather"]["temperature"] = true;
-  filter["current_weather"]["windspeed"] = true;
+  filter["total_results"] = true;
 
   JsonDocument doc;
-  DeserializationError err = deserializeJson(doc, body, DeserializationOption::Filter(filter));
-  JsonVariant temp = doc["current_weather"]["temperature"];
-  JsonVariant wind = doc["current_weather"]["windspeed"];
-  if (err || !temp.is<float>() || !wind.is<float>()) {
-    Serial.printf("[AD] parse failed: %s\n", err ? err.c_str() : "fields missing");
+  DeserializationError err =
+      deserializeJson(doc, body.c_str(), body.length(), DeserializationOption::Filter(filter));
+  JsonVariant count = doc["total_results"];
+  // is<uint32_t>() is false for a missing field, a string, a float or a negative number.
+  if (err || !count.is<uint32_t>()) {
+    Serial.printf("[AD] parse failed: %s\n", err ? err.c_str() : "total_results missing or not a count");
     dataMarkFailed();
     return false;
   }
 
-  tempF = temp.as<float>();
-  windMph = wind.as<float>();
+  total = count.as<uint32_t>();
+  ratePerMin = total / kRateWindowMin;
   lastGoodMs = nowMs;
   hasValue = true;
-  Serial.printf("[AD] temp %.1f F, wind %.1f mph -> temp01 %.2f, wind01 %.2f\n",
-                tempF, windMph, dataTemp01(), dataWind01());
   return true;
 }
 
 void dataMarkFailed() {
   // Logged only: staleness comes from the age of the last good value, so a single failed fetch
-  // does not change the light.
+  // does not change the light or the wave.
   if (hasValue) {
-    Serial.printf("[AD] keeping last good values (%.1f F, %.1f mph)\n", tempF, windMph);
+    Serial.printf("[AD] keeping last good rate (%.1f obs/min)\n", ratePerMin);
   }
 }
 
 bool dataHasValue() { return hasValue; }
-float dataTemp01() { return map01(tempF, kTempColdF, kTempWarmF); }
-float dataWind01() { return map01(windMph, kWindCalmMph, kWindStrongMph); }
+float dataRatePerMin() { return ratePerMin; }
+uint32_t dataTotal() { return total; }
+float dataRate01() {
+  return constrain((ratePerMin - kRateLowPerMin) / (kRateHighPerMin - kRateLowPerMin), 0.0f, 1.0f);
+}
 
 bool dataIsStale(uint32_t nowMs) {
   return hasValue && nowMs - lastGoodMs > kStaleAfterMs;
 }
 
-SpeedTier dataTierFor(float v01) {
+SpeedTier dataTierFor(float rate) {
   // Lower boundary of each tier above slow: index 0 is slow -> okay, index 1 is okay -> FAST.
-  const float upAt[] = {kOkayFrom, kFastFrom};
-  const float h = tierSet ? kTierHysteresis : 0.0f;
+  const float upAt[] = {kOkayFromPerMin, kFastFromPerMin};
+  const float h = tierSet ? kTierHysteresisPerMin : 0.0f;
   int t = currentTier;
-  // Step up while the value is clearly above the next boundary, down while clearly below this one.
-  while (t < TIER_FAST && v01 >= upAt[t] + h) t++;
-  while (t > TIER_SLOW && v01 < upAt[t - 1] - h) t--;
+  // Step up while the rate is clearly above the next boundary, down while clearly below this one.
+  while (t < TIER_FAST && rate >= upAt[t] + h) t++;
+  while (t > TIER_SLOW && rate < upAt[t - 1] - h) t--;
   currentTier = (SpeedTier)t;
   tierSet = true;
   return currentTier;

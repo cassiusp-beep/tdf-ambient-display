@@ -64,7 +64,7 @@ Written Nov 27. **Nothing has run on hardware yet.** The builds compile (3 confi
 - **Three tiers:** camshaft 2, 6 and 20 rpm, which is 213, 640 and 2133 steps/s at 1/16 microstepping through the 2:1 gears, ramped at 800 steps/s2.
 - **Hysteresis:** the tier thresholds are 0.33 and 0.67, plus or minus 0.03, so the wave does not flicker between tiers.
 - **Boot:** I chose for it to run slow from boot until the first data arrives.
-- **Stand-in data:** weather temperature drives the tiers for now.
+- **Stand-in data:** weather temperature drove the tiers at first; replaced the same day by iNaturalist (next section).
 - **Test env:** `pio run -e motortest` for the motor alone.
 - **Review:** reviewer verdict PASS WITH FIXES, and all fixes are in the wiring guide `WIRING.md`:
   - a required 10k pull-up from EN to 3V
@@ -74,6 +74,30 @@ Written Nov 27. **Nothing has run on hardware yet.** The builds compile (3 confi
   - check the coil pairs read about 34 ohm
   - follow the power-on order
 - TODO (Tue Dec 2, Cassius): wire it, set Vref, run `motortest`, then record real step rates, whether the motor stalls at FAST, and what the serial log says. Add a wiring photo and a clip.
+
+### Data source (W7 E1, DECISIONS 010)
+
+Written Nov 27. The weather stand-in is gone. The wave now follows how many nature observations people upload to iNaturalist per minute, worldwide.
+
+- **Request:** once a minute, `https://api.inaturalist.org/v1/observations?per_page=0&created_d1=<UTC now minus 32 min>&created_d2=<UTC now minus 2 min>`. The 2 min offset skips iNaturalist's indexing lag (reviewer spot check, Nov 28). It needs no key, and the reply is only the count (about 60 bytes): `{"total_results":3563,...}`. The rate is that count divided by 30.
+- **Clock:** the board needs UTC time to build the window. It uses NTP; if NTP is blocked (possible on campus networks), it sets the clock from the `Date` header of an iNaturalist reply after 30 s (added Nov 28 after review).
+- **Why https:** plain http answers 301 and redirects to https. The board uses an encrypted connection without checking the certificate. That is fine here because it sends nothing secret.
+- **Clock:** the URL needs the current UTC time, so the board gets the time from NTP after Wi-Fi joins. Until the clock is set and the first count arrives, the wave runs slow, as before.
+- **Tiers:** slow below 100 per minute, okay 100 to 120, FAST above 120, with a 2 per minute margin so the wave does not flicker at a boundary.
+- **NeoPixel preview:** the onboard light shows the same tiers in colour before the motor arrives. Slow is blue-teal, okay is leaf green and FAST is amber-orange. The breath quickens with the tier: 6 s, 3 s and 1 s.
+- **Serial proof for the demo video:** every good fetch prints one line, for example `[AD] iNat: 118.8 obs/min (3563 in 30 min) -> okay, heap ...`.
+
+Evidence for the thresholds: historical counts in 15 min windows, noon to 3:30 pm Pacific (from DECISIONS 010).
+
+| Day | Around noon (per min) | By about 3 pm (per min) |
+| --- | --- | --- |
+| Tue Nov 17 | about 90 | 130 to 137 |
+| Tue Nov 24 | about 70 to 100 | 120 to 130 |
+| Wed Nov 25 | about 80 to 110 | 120 to 142 |
+
+All three afternoons rise through the showcase hours (12:00 to 3:30 pm). A visitor would likely see slow or okay early and FAST by about 3 pm.
+
+One live check from my laptop (Fri Nov 27, 9:28 pm Pacific): 3563 observations in the last 30 min, which is 118.8 per minute (okay). Nothing has run on the board yet. TODO (Tue Dec 2, Cassius): flash it on Berkeley-IoT, confirm the https fetch works there, and save a serial log.
 
 ### Fusion setup (W7 E2, DECISIONS 005)
 

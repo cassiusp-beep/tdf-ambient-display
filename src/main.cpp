@@ -1,10 +1,11 @@
 // Ambient Display: live data sets the speed of a mechanical wave (NEMA-17 stepper turning a
-// camshaft), and the onboard NeoPixel doubles as a status light.
-// Network and NeoPixel code is a port of Roopa Ramanujam's ESP32 web API tutorial
-// (github.com/roopa-ramanujam/ESP32-web-api-example), split into net (Wi-Fi, HTTP), data (parse,
-// map to 0..1 and to a speed tier), display (NeoPixel) and motion (stepper).
-// NeoPixel: color = temperature (cool blue to warm orange), breathing speed = wind.
-// Wave: temperature picks the tier for now, a stand-in until the real data source is chosen.
+// camshaft), and the onboard NeoPixel previews the same tiers in colour.
+// Data (DECISIONS 010): iNaturalist observations uploaded worldwide per minute, counted over the
+// last 30 min. slow below about 100 per minute, okay 100 to 120, FAST above 120.
+// The net / data / display structure and the HTTP fetch pattern are a port of Roopa Ramanujam's
+// ESP32 web API tutorial (github.com/roopa-ramanujam/ESP32-web-api-example), split into net
+// (Wi-Fi, clock, HTTPS), data (parse, map to 0..1 and to a speed tier), display (NeoPixel) and
+// motion (stepper).
 // The wave runs at the slow tier from boot until the first good fetch (the human's choice, so it
 // never sits still); stale data keeps the last tier running.
 #include <Arduino.h>
@@ -35,9 +36,13 @@ void startLoopWatchdog() {
   Serial.printf("[AD] watchdog: loop task, %lu s\n", (unsigned long)(kLoopWdtMs / 1000));
 }
 
-// Called after each good fetch: move to the tier the new value maps to, if it changed.
+// Called after each good fetch: log the reading (the demo's proof the API works), then move to
+// the tier the new rate maps to, if it changed.
 void updateWaveSpeed() {
-  SpeedTier tier = dataTierFor(dataTemp01());
+  SpeedTier tier = dataTierFor(dataRatePerMin());
+  Serial.printf("[AD] iNat: %.1f obs/min (%lu in %.0f min) -> %s, heap %lu\n", dataRatePerMin(),
+                (unsigned long)dataTotal(), kRateWindowMin, tierName(tier),
+                (unsigned long)ESP.getFreeHeap());
   if (motorStarted && tier == motorTier) return;
   motorTier = tier;
   motorStarted = true;
@@ -48,7 +53,7 @@ void updateWaveSpeed() {
 void setup() {
   Serial.begin(115200);
   motionBegin();   // driver off before anything else
-  Serial.println("\n[AD] Ambient Display: Open-Meteo weather at Jacobs Hall drives the wave");
+  Serial.println("\n[AD] Ambient Display: iNaturalist observations per minute (worldwide) drive the wave");
   // 1 = power on, 3 = any ESP.restart() (here: a hung fetch), 4 or 6 = task watchdog (frozen
   // loop), 5 = interrupt watchdog, 9 = brownout.
   Serial.printf("[AD] reset reason %d\n", (int)esp_reset_reason());
@@ -76,5 +81,5 @@ void loop() {
   }
 
   motionUpdate();
-  displayUpdate(now, dataHasValue(), dataTemp01(), dataWind01(), dataIsStale(now));
+  displayUpdate(now, dataHasValue(), motorTier, dataRate01(), dataIsStale(now));
 }
