@@ -42,6 +42,8 @@ float phase = 0.0f;  // breath phase in cycles; advanced by elapsed time so spee
 uint32_t lastFrameMs = 0;
 float dataMix = 0.0f;   // 0 = waiting look, 1 = data look; moves linearly toward its target
 float staleMix = 0.0f;  // 0 = fresh look, 1 = stale look; moves linearly toward its target
+float shownTemp01 = 0.0f;  // temperature the color shows; eases toward each new value
+bool tempSet = false;      // the first value is taken as is (dataMix already eases it in)
 
 // Move a 0..1 mix toward its target by at most step.
 void approach(float& mix, float target, float step) {
@@ -81,6 +83,7 @@ void displayBegin() {
   pixel.begin();
   pixel.setBrightness(255);  // brightness is scaled in show() instead, which keeps more color detail
   show(kWaitColor, kWaitLevel * kBreathFloor);
+  lastFrameMs = millis();  // so the first frame's dt does not jump the breath phase
 }
 
 void displayUpdate(uint32_t nowMs, bool hasValue, float temp01, float wind01, bool stale) {
@@ -93,10 +96,16 @@ void displayUpdate(uint32_t nowMs, bool hasValue, float temp01, float wind01, bo
   approach(staleMix, (hasValue && stale) ? 1.0f : 0.0f, step);
   float d = ease(dataMix);
   float s = ease(staleMix);
+  if (hasValue) {
+    float target = constrain(temp01, 0.0f, 1.0f);
+    if (!tempSet) shownTemp01 = target;
+    tempSet = true;
+    approach(shownTemp01, target, step);  // at most the full range in kMixMs, so the color glides
+  }
 
   // Data look: temperature color and wind breath, washed out, dimmed and slowed by s.
   float rgb[3];
-  gradient(temp01, rgb);
+  gradient(shownTemp01, rgb);
   float grey = (rgb[0] + rgb[1] + rgb[2]) / 3.0f;
   for (int c = 0; c < 3; c++) rgb[c] += (grey - rgb[c]) * kStaleDesaturate * s;
   float freshMs = kBreathCalmMs + (kBreathWindyMs - kBreathCalmMs) * constrain(wind01, 0.0f, 1.0f);

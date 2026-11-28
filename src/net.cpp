@@ -18,12 +18,13 @@ const uint32_t kHttpTimeoutMs = 4000;        // give up on a slow server after 4
 const uint32_t kReconnectIntervalMs = 15000; // nudge Wi-Fi this often while it is down
 const uint32_t kFetchTaskStack = 8192;
 
-// Hung-fetch watchdog. HTTPClient's timeouts restart on every byte, so a server that trickles
-// data (or a half-open socket) can hold a fetch forever and no new data ever arrives. A normal
-// failure returns well inside this limit: DNS gives up after about 30 s at worst (lwIP: up to 3
-// servers, 4 tries each), then connect, headers and body each time out after kHttpTimeoutMs.
-// So a fetch still running after 60 s is a real hang, not a Wi-Fi or API outage.
-const uint32_t kFetchHungMs = 60000;
+// Hung-fetch watchdog. A silent socket hits the kHttpTimeoutMs read timeout, but HTTPClient's
+// timeouts restart on every byte, so a server that trickles data, or a block lower down in lwIP,
+// can hold a fetch forever and no new data ever arrives. A normal failure can still take close
+// to 60 s: DNS about 21 s per lookup (about 42 s when IPv6 is tried first), connect 4 s, the
+// request write up to 10 s, then headers and body 4 s each. 120 s leaves about a 2x margin, so
+// it only fires on a real hang, never on a Wi-Fi or API outage.
+const uint32_t kFetchHungMs = 120000;
 
 // Networks to try, in order. The second pair is optional (off campus: home or phone hotspot).
 // WiFi.begin() returns at once, so switching networks never stalls the display loop.
@@ -81,13 +82,15 @@ void fetchTask(void*) {
       fetching = false;
       uint32_t took = millis() - now;
       if (code == HTTP_CODE_OK) {
-        Serial.printf("[AD] fetch: HTTP %d, %u bytes, %lu ms, heap %lu (low %lu)\n", code, body.length(),
-                      (unsigned long)took, (unsigned long)ESP.getFreeHeap(), (unsigned long)ESP.getMinFreeHeap());
+        Serial.printf("[AD] fetch: HTTP %d, %u bytes, %lu ms, heap %lu (low %lu)\n", code,
+                      body.length(), (unsigned long)took, (unsigned long)ESP.getFreeHeap(),
+                      (unsigned long)ESP.getMinFreeHeap());
       } else {
         Serial.printf("[AD] fetch failed: HTTP %d (%s), %lu ms\n", code,
                       code < 0 ? HTTPClient::errorToString(code).c_str() : "server error",
                       (unsigned long)took);
-        Serial.printf("[AD] heap %lu (low %lu)\n", (unsigned long)ESP.getFreeHeap(), (unsigned long)ESP.getMinFreeHeap());
+        Serial.printf("[AD] heap %lu (low %lu)\n", (unsigned long)ESP.getFreeHeap(),
+                      (unsigned long)ESP.getMinFreeHeap());
       }
 
       xSemaphoreTake(resultLock, portMAX_DELAY);

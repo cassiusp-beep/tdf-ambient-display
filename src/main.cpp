@@ -49,7 +49,8 @@ void setup() {
   Serial.begin(115200);
   motionBegin();   // driver off before anything else
   Serial.println("\n[AD] Ambient Display: Open-Meteo weather at Jacobs Hall drives the wave");
-  // 1 = power on, 3 = restart after a hung fetch, 4 or 6 = watchdog (frozen loop), 9 = brownout.
+  // 1 = power on, 3 = any ESP.restart() (here: a hung fetch), 4 or 6 = task watchdog (frozen
+  // loop), 5 = interrupt watchdog, 9 = brownout.
   Serial.printf("[AD] reset reason %d\n", (int)esp_reset_reason());
   displayBegin();  // light comes up first, in the waiting state
   netBegin();
