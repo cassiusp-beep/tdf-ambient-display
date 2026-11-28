@@ -1,0 +1,146 @@
+import sys, os, struct, zipfile, math
+sys.path.insert(0, os.path.dirname(__file__))
+from stlio import read_stl, bbox
+
+SRC = sys.argv[1]            # cad/print
+OUT = os.path.join(SRC, "3_plates")
+BED, MARGIN, GAP = 256.0, 3.0, 5.0
+USE = BED - 2 * MARGIN
+
+# (plate name, purpose, [(file, copies)]) in print order
+PLATES = [
+ ("P01_coupon",        "Print first. Fit tests (measure on Dec 2).", [("1_coupon/coupon_1_x1.stl",1)]),
+ ("P02_pins_A",        "L3 test: 8 pins (4 needed for line 3). Cap down. 4 walls, Z-seam rear.", [("2_box/pin_x16.stl",8)]),
+ ("P03_bars_posts",    "L3 test: all 7 bars, 4 posts, 2 collars (collars 100% infill).", [("2_box/bar_3_x1.stl",1),("2_box/bar_2_and_4_x2.stl",2),("2_box/bar_1_and_5_x2.stl",2),("2_box/bar_0_and_6_stub_x2.stl",2),("2_box/box_post_x4.stl",4),("2_box/collar_x2.stl",2)]),
+ ("P04_cams_blocks",   "L3 test: 7 cams (4 walls, 40% infill), 2 bearing blocks, motor mount.", [("2_box/cam_x7.stl",7),("2_box/bearing_block_x2.stl",2),("2_box/motor_mount_x1.stl",1)]),
+ ("P05_box_base",      "L3 test: frame base, counterbores up.", [("2_box/box_base_x1.stl",1)]),
+ ("P06_wall_NS_1",     "L3 test: wall (print the two N/S walls first; the plates span their ledges).", [("2_box/box_wall_n_s_x2.stl",1)]),
+ ("P07_wall_NS_2",     "L3 test: second N/S wall.", [("2_box/box_wall_n_s_x2.stl",1)]),
+ ("P08_guide_lower",   "L3 test: lower guide plate with D-holes (reprint if fit_pin changes).", [("2_box/guide_plate_lower_D_holes_x1.stl",1)]),
+ ("P09_guide_upper",   "L3 test: upper guide plate (reprint if fit_pin changes).", [("2_box/guide_plate_upper_x1.stl",1)]),
+ ("P10_top_plate",     "L3 test: top plate, 3 walls 20% infill.", [("2_box/top_plate_x1.stl",1)]),
+ ("P11_pins_B",        "Full box: the other 8 pins.", [("2_box/pin_x16.stl",8)]),
+ ("P12_gears",         "Full box: 60T + 30T gears, hub up, 0.12 mm layers, 4 walls 40%.", [("2_box/gear_shaft_60T_x1.stl",1),("2_box/gear_pinion_30T_x1.stl",1)]),
+ ("P13_wall_EW_1",     "Full box: E/W wall.", [("2_box/box_wall_e_w_x2.stl",1)]),
+ ("P14_wall_EW_2",     "Full box: second E/W wall.", [("2_box/box_wall_e_w_x2.stl",1)]),
+]
+
+cache = {}
+def part(f):
+    if f not in cache:
+        t = read_stl(os.path.join(SRC, f)); b = bbox(t)
+        t = [tuple((p[0]-b[0], p[1]-b[1], p[2]-b[2]) for p in tri) for tri in t]
+        cache[f] = (t, b[3]-b[0], b[4]-b[1], b[5]-b[2])
+    return cache[f]
+
+def rot90(tris, w):  # rotate about Z by 90 deg, keep in +quadrant: (x,y)->(h - y... ) use (x,y)->(-y,x) then shift by w? (new x = -y + h)
+    return [tuple((-p[1], p[0], p[2]) for p in tri) for tri in tris]
+
+class MaxRects:
+    def __init__(s, W, H): s.free = [(0, 0, W, H)]
+    def insert(s, w, h):
+        best = None
+        for (fx, fy, fw, fh) in s.free:
+            for (rw, rh, r) in ((w, h, False), (h, w, True)):
+                if rw <= fw + 1e-6 and rh <= fh + 1e-6:
+                    score = (min(fw - rw, fh - rh), max(fw - rw, fh - rh))
+                    if best is None or score < best[0]: best = (score, fx, fy, rw, rh, r)
+        if not best: return None
+        _, x, y, rw, rh, r = best
+        new = []
+        for (fx, fy, fw, fh) in s.free:
+            if x >= fx + fw or x + rw <= fx or y >= fy + fh or y + rh <= fy:
+                new.append((fx, fy, fw, fh)); continue
+            if x > fx: new.append((fx, fy, x - fx, fh))
+            if x + rw < fx + fw: new.append((x + rw, fy, fx + fw - x - rw, fh))
+            if y > fy: new.append((fx, fy, fw, y - fy))
+            if y + rh < fy + fh: new.append((fx, y + rh, fw, fy + fh - y - rh))
+        s.free = [a for a in new if not any(a != b and a[0] >= b[0] and a[1] >= b[1] and a[0]+a[2] <= b[0]+b[2] and a[1]+a[3] <= b[1]+b[3] for b in new)]
+        return x, y, r
+
+def write_stl(path, objs):
+    tris = [t for o in objs for t in o["tris"]]
+    with open(path, "wb") as f:
+        f.write(b"wave box plate".ljust(80, b" ")); f.write(struct.pack("<I", len(tris)))
+        for t in tris:
+            f.write(struct.pack("<3f", 0, 0, 0))
+            for p in t: f.write(struct.pack("<3f", *p))
+            f.write(b"\0\0")
+
+def write_3mf(path, objs):
+    res, items = [], []
+    for i, o in enumerate(objs, 1):
+        idx, verts, tri_idx = {}, [], []
+        for t in o["tris"]:
+            ids = []
+            for p in t:
+                k = (round(p[0], 4), round(p[1], 4), round(p[2], 4))
+                if k not in idx: idx[k] = len(verts); verts.append(k)
+                ids.append(idx[k])
+            if len(set(ids)) == 3: tri_idx.append(ids)
+        v = "".join(f'<vertex x="{a:.4f}" y="{b:.4f}" z="{c:.4f}"/>' for a, b, c in verts)
+        tr = "".join(f'<triangle v1="{a}" v2="{b}" v3="{c}"/>' for a, b, c in tri_idx)
+        res.append(f'<object id="{i}" name="{o["name"]}" type="model"><mesh><vertices>{v}</vertices><triangles>{tr}</triangles></mesh></object>')
+        items.append(f'<item objectid="{i}"/>')
+    model = ('<?xml version="1.0" encoding="UTF-8"?><model unit="millimeter" xml:lang="en-US" '
+             'xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02"><resources>'
+             + "".join(res) + "</resources><build>" + "".join(items) + "</build></model>")
+    with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
+        z.writestr("[Content_Types].xml", '<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="model" ContentType="application/vnd.ms-package.3dmanufacturing-3dmodel+xml"/></Types>')
+        z.writestr("_rels/.rels", '<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Target="/3D/3dmodel.model" Id="rel0" Type="http://schemas.microsoft.com/3dmanufacturing/2013/3dmodel"/></Relationships>')
+        z.writestr("3D/3dmodel.model", model)
+
+def write_svg(path, title, rects):
+    s = 2.0; W = BED * s
+    out = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W+20}" height="{W+50}" font-family="Helvetica" font-size="11">',
+           f'<text x="10" y="18" font-size="14">{title} (256 x 256 bed, top view)</text>',
+           f'<rect x="10" y="30" width="{W}" height="{W}" fill="#f4f4f4" stroke="#333"/>']
+    for (x, y, w, h, name) in rects:
+        X, Y = 10 + x * s, 30 + (BED - y - h) * s
+        out.append(f'<rect x="{X:.1f}" y="{Y:.1f}" width="{w*s:.1f}" height="{h*s:.1f}" fill="#9fc5e8" stroke="#1c4587"/>')
+        out.append(f'<text x="{X+3:.1f}" y="{Y+13:.1f}">{name}</text>')
+    out.append("</svg>"); open(path, "w").write("\n".join(out))
+
+os.makedirs(OUT, exist_ok=True)
+summary = []
+for name, purpose, items in PLATES:
+    pieces = []
+    for f, n in items:
+        t, w, h, z = part(f)
+        if z > BED: raise SystemExit(f"{f} too tall: {z}")
+        base = os.path.basename(f).rsplit("_x", 1)[0]
+        for k in range(n): pieces.append((f, base + (f"_{k+1}" if n > 1 else ""), w, h, z))
+    pieces.sort(key=lambda p: -(max(p[2], p[3]) * 1000 + p[2] * p[3]))
+    single = len(pieces) == 1
+    W = H = (BED if single else USE + GAP)   # GAP padding trick: pad each piece by GAP
+    mr = MaxRects(W, H); placed = []
+    for f, nm, w, h, z in pieces:
+        pw, ph = (w, h) if single else (w + GAP, h + GAP)
+        r = mr.insert(pw, ph)
+        if r is None: raise SystemExit(f"{name}: {nm} ({w:.1f} x {h:.1f}) does not fit")
+        x, y, rot = r; placed.append((f, nm, x, y, rot, w, h, z))
+    # centre the layout on the bed
+    maxx = max(p[2] + (p[6] if p[4] else p[5]) for p in placed); maxy = max(p[3] + (p[5] if p[4] else p[6]) for p in placed)
+    ox, oy = (BED - maxx) / 2, (BED - maxy) / 2
+    objs, rects, zmax = [], [], 0
+    for f, nm, x, y, rot, w, h, z in placed:
+        t = part(f)[0]
+        if rot:
+            t = [tuple((-p[1] + h, p[0], p[2]) for p in tri) for tri in t]; ww, hh = h, w
+        else: ww, hh = w, h
+        t = [tuple((p[0] + x + ox, p[1] + y + oy, p[2]) for p in tri) for tri in t]
+        b = bbox(t)
+        assert b[0] >= -0.01 and b[1] >= -0.01 and b[3] <= BED + 0.01 and b[4] <= BED + 0.01, (name, nm, b)
+        objs.append({"name": nm, "tris": t}); rects.append((x + ox, y + oy, ww, hh, nm)); zmax = max(zmax, z)
+    # overlap check (with gap) between placed footprints
+    for i in range(len(rects)):
+        for j in range(i + 1, len(rects)):
+            a, c = rects[i], rects[j]
+            if not (a[0] + a[2] + GAP - 0.01 <= c[0] or c[0] + c[2] + GAP - 0.01 <= a[0] or a[1] + a[3] + GAP - 0.01 <= c[1] or c[1] + c[3] + GAP - 0.01 <= a[1]):
+                raise SystemExit(f"{name}: overlap {a[4]} / {c[4]}")
+    write_stl(os.path.join(OUT, name + ".stl"), objs)
+    write_3mf(os.path.join(OUT, name + ".3mf"), objs)
+    write_svg(os.path.join(OUT, name + "_layout.svg"), name, rects)
+    summary.append((name, purpose, len(objs), maxx, maxy, zmax, ", ".join(sorted({o["name"].rsplit("_",1)[0] if o["name"][-1].isdigit() and "_" in o["name"] else o["name"] for o in objs}))))
+for s in summary: print(f"{s[0]:18s} parts={s[2]:2d} footprint={s[3]:6.1f}x{s[4]:6.1f} height={s[5]:6.1f} | {s[6]}")
+import json; json.dump(summary, open(os.path.join(OUT, "_summary.json"), "w"))
