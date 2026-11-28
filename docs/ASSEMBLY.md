@@ -48,7 +48,7 @@ Colours: cam k, bar k and the pins of line k (row + column = k) share a colour. 
 | Bars: 3 (4 holes), 2 and 4 (3 holes), 1 and 5 (2 holes), 0 and 6 (32 mm stubs) | 1 + 2 + 2 + 2 | P04 |
 | Plate columns: lower (35 long with pegs) and upper (34 long) | 4 + 4 | P04 |
 | Breadboard tray | 1 | P04 |
-| Bearing blocks (2 snap tabs underneath) and motor mount (2 snap tabs) | 2 + 1 | P05 |
+| Bearing blocks (2 snap tabs underneath), motor mount (2 snap tabs) and the mesh gauge | 2 + 1 + 1 | P05 |
 | Box base | 1 | P06 |
 | Long N/S walls (2 hooks on top of each) | 2 | P07, P08 |
 | Short walls: E (port and vents) and W | 1 + 1 | P13, P14 |
@@ -69,7 +69,6 @@ Colours: cam k, bar k and the pins of line k (row + column = k) share a colour. 
 - 2.5 mm hex key (motor screws)
 - Bench vise or a big C-clamp with a socket about 21 mm across (presses on a bearing's outer race)
 - Multimeter (for WIRING.md)
-- A strip of printer paper (gear mesh)
 - A fingernail or a thin plastic spudger (releases snaps)
 - Soldering iron: electronics only
 
@@ -129,33 +128,31 @@ The stack is: **end spacer, cam 0, cam 1, cam 2, cam 3, gear 60T, cam 4, cam 5, 
    - Every joint is flush.
    - The cams' high points spiral around the rod in even steps.
    - The whole stack turns as one when you turn the gear.
-7. Push the blocks toward each other until everything is snug (the design leaves 0.3 mm of total end play). Press an **end cap** into each block's seat mouth (ring first, flange outside) until the flange sits on the block face. The closed cap also stops the rod from sliding out.
+7. Push the blocks toward each other until everything is snug (the design leaves 0.8 mm of total end play). Press an **end cap** into each block's seat mouth (ring first, flange outside) until the flange sits on the block face. The closed cap also stops the rod from sliding out.
 
 Photograph the stack laid out in order before step 3 (like `shaft_stack_exploded.png`), and the assembled stack.
 
-## 4. Motor, mount and pinion (first, so the gear drops into mesh)
+## 4. Motor and mount (no pinion yet)
 
-1. Bolt the NEMA-17 to the mount plate with the 4 x M3 x 8 through the **slots**. Slide the motor to the **bottom** of its slots and snug the screws.
-2. Press the **30T pinion** onto the motor shaft: the D in its bore matches the shaft's flat, hub toward the motor. Push it on until its teeth line up with where the 60T teeth will be (it's a light press fit; no set screw).
-3. Click the mount's two snap tabs into their slots SE of centre, motor body pointing SE. Both tabs must click.
+1. Bolt the NEMA-17 to the mount plate with the 4 x M3 x 8 through the **slots**, loosely, with the motor at the **bottom** of its slots. **Leave the pinion off** for now: once it's on, it covers the screw heads.
+2. Click the mount's two snap tabs into their slots SE of centre, motor body pointing SE. Both tabs must click.
 
-## 5. Stack onto the base
+## 5. Stack onto the base, then set the gear centre distance with the mesh gauge
 
-1. Lower the stack with both blocks onto the base: the blocks' snap tabs go over their 2 pairs of slots on the NW to SE diagonal. **The 60T gear drops into mesh with the pinion on the way down**, which is why the motor sits low.
-2. Press each block straight down until **both of its tabs click** under the base. **If a tab won't click, don't hammer it**: check that it's square to its slot.
-3. **Set the mesh:**
-   - Turn the stack to find the tightest point of the mesh.
-   - Pinch a strip of printer paper between the teeth there.
-   - Loosen the 4 motor screws, push the motor up against the gear, and retighten.
-   - Pull the paper out.
-   - Turn through 2 full stack turns: smooth, with a tiny bit of free play you can feel.
-   - **Reaching the screws:** use a long 2.5 mm ball-end hex key from the NW side, along the shaft. The upper screw heads sit 54 mm from the shaft axis, outside the 60T gear (radius 46.5); the lower ones are lower still.
-4. **To remove a block or the mount later:** squeeze its two barbs toward each other from under the base (through the recesses) and lift.
+1. Lower the stack with both blocks onto the base: the blocks' snap tabs go over their 2 pairs of slots on the NW to SE diagonal. Press each block straight down until **both of its tabs click** under the base. **If a tab won't click, don't hammer it**: check that it's square to its slot.
+2. **Set the motor height with the mesh gauge** (the small grey strip with a curved saddle at each end and a finger tab, from P05):
+   - Slide the gauge sideways into the gap between the 60T gear and the motor mount, saddles up and down: the big saddle goes under the gear's hub, the small one over the bare motor shaft.
+   - Let the stack hang on the rod under its own weight, and push the motor up by hand until the gauge is just pinched. **Don't lift the stack.**
+   - Tighten the 4 motor screws with a 2.5 mm hex key: the heads are uncovered because the pinion isn't on yet.
+   - Slide the gauge out. It sets the gears 0.3 mm further apart than nominal, so they can't jam even with every part at its worst.
+3. Press the **30T pinion** onto the motor shaft: the D in its bore matches the shaft's flat, hub toward the motor. It's a light press fit with no set screw. Turn the stack until a pinion tooth slips into a gap, and push the pinion along the shaft until its teeth line up with the 60T teeth.
+4. Turn through 2 full stack turns: smooth, with a little free play you can feel. If it binds anywhere, take the pinion off and repeat step 2.
+5. **To remove a block or the mount later:** squeeze its two barbs toward each other from under the base (through the recesses) and lift.
 
 ## 6. Walls (all four, before the plates)
 
 1. Drop the **E** (port) and **W** walls into the base rabbet, ledges facing in.
-2. Lower the **N** and **S** walls into the rabbet so their inner end grooves slide down over the E/W walls' tongues. The four walls hold each other up; the N/S walls fall outward without E/W in, and the E/W ledges carry the plate edges.
+2. Lower the **N** and **S** walls into the rabbet so their inner end grooves slide down over the E/W walls' tongues. The four walls hold each other up; the N/S walls fall outward without E/W in. The lower ledges on all four walls carry the lower guide plate.
 
 ## 7. Electronics tray (before the plates)
 
@@ -163,15 +160,15 @@ Photograph the stack laid out in order before step 3 (like `shaft_stack_exploded
 2. Lay the 4 motor wires in the groove in the base, from behind the motor to the tray notch. **Keep them in the groove, clear of the gear and pinion.**
 3. Plug the Feather in with its **USB-C facing the service port**. The 12 V inline jack lead passes through the port next to it.
 4. **Safety:** the USB-C cable powers the board (the "USB-C BOARD" label). The barrel jack is **12 V for the motor driver only** ("12V MOTOR"). Never plug a 12 V brick into anything on the board side, and keep the kit's 5 V barrel adapter out of this box.
-5. Breadboard wires stay pluggable from above with the shell and top plate off.
+5. **Rewiring the breadboard later means removing the shell, the top plate, all 16 pins and both guide plates** (they cover the bay). **Tip: do all the wiring and test the firmware on the bench (step 12's motor test) before the plates go in.**
 
 ## 8. Line-3 test (cam 3, bar 3, the 4 green pins), walls in
 
 1. Grease the rim of cam 3 lightly. Wipe PTFE on the 4 green stems.
 2. Turn the gear until cam 3's high point is up. Lay **Bar_3** across the stack on top of cam 3, peg holes up, along the green diagonal. Its one **round** hole (the snug one) goes under **Pin_1_2**; the others are slots.
 3. Drop the **lower guide plate** (double-D holes) onto the lower ledges.
-4. Feed **Pin_1_2** down through its lower-plate hole. **Turn the pin so its two stem flats match the double-D hole** (all 16 sit the same way). Lower it until its peg tip touches the bar, then wiggle the pin gently: the bar slides on the cam until the peg drops into the round hole. Then drop the other three green pins; their pegs fall into the slots (±0.6 float).
-5. Set a **lower column** on each of the 4 peg holes in the lower plate (middle of each edge). Lift the pins slightly, lower the **upper guide plate** over the stems onto the columns' top pegs and the upper ledges, and set an **upper column** on each.
+4. Set a **lower column** on each of the 4 peg holes in the lower plate (middle of each edge). Lower the **upper guide plate** onto the columns' top pegs (it rests only on the columns now; the walls have no upper ledges), then set an **upper column** on each.
+5. Feed **Pin_1_2** down through the upper plate, then the lower plate. **Turn the pin so its two stem flats match the double-D hole** in the lower plate (all 16 sit the same way). Lower it until its peg tip touches the bar, then wiggle the pin gently: the bar slides on the cam until the peg drops into the round hole. Then drop the other three green pins; their pegs fall into the slots (±0.6 float).
 6. Turn the gear by hand:
    - **Pass:** smooth for **10 minutes**, all 4 pins rising and falling together over 25 mm, and **no hesitation on the down stroke** (gravity returns them).
    - **Fail:** a pin hangs or lags, or the motion feels lumpy (see section 13).
@@ -180,7 +177,7 @@ Film this: one slow turn from the side.
 
 ## 9. The other 6 lines
 
-1. Lift out the upper columns, upper plate, lower columns, the green pins and the lower plate.
+1. Lift out the green pins, then the upper columns, upper plate, lower columns and lower plate.
 2. Lay every bar on its cam, peg holes up, the round hole under the pin nearest the bar centre:
 
 | Bar | Cam | Round hole under |
@@ -193,8 +190,8 @@ Film this: one slow turn from the side.
 | Bar_5 (indigo) | cam 5 | Pin_2_3 |
 | Bar_6 (violet stub) | cam 6 | Pin_3_3 |
 
-3. Refit the lower plate. Drop in all 16 pins through it, flats to the double-D holes, colour over colour, snug-hole pin of each bar first (wiggle until its peg drops in).
-4. Fit the lower columns, the upper plate and the upper columns.
+3. Refit the lower plate, the lower columns, the upper plate and the upper columns.
+4. Drop in all 16 pins through both plates, flats to the double-D holes, colour over colour, snug-hole pin of each bar first (wiggle until its peg drops in).
 5. Grease every cam rim and turn by hand for 10 minutes. The crest should roll smoothly corner to corner. **A line peaking at the wrong time means a cam joint isn't seated** (step 3.3).
 
 ## 10. Top plate and electronics
@@ -225,8 +222,8 @@ Film this: one slow turn from the side.
 | A pin twists and its cap rubs the window | D-flat not in the D-hole | Re-seat the pin |
 | A line peaks at the wrong time | A cam joint not fully seated (teeth on top of teeth) | Take the stack out (step 5.4) and re-seat it |
 | The stack clicks once per turn | A dog joint not flush, or an end cap rubbing | Re-seat it; check the end play |
-| Gear clicks or grinds | Mesh too tight | Redo the paper-strip mesh (step 5.3) |
-| Gear skips | Mesh too loose | Same, with the motor pushed up firmly |
+| Gear clicks or grinds | Mesh too tight | Pinion off, redo the gauge (step 5.2) |
+| Gear skips | Mesh too loose | Same; push the motor up until the gauge is pinched |
 | A block or mount tab won't click | Elephant's foot on the tab, or the wrong undercut | Trim the barb edge lightly; check `snap_undercut` on the coupon |
 | Top plate lifts at a corner | A hook not clicked | Press over that hook |
 | Motor buzzes but doesn't turn | Wiring or current limit | WIRING.md Steps 1 and 4 |
@@ -237,7 +234,7 @@ Film this: one slow turn from the side.
 |---|---|---|
 | 0 | Coupon with calipers; your chosen fits on paper | |
 | 3 | Stack parts laid out in order; dog teeth close up; assembled stack | 5 s: a cam dropping onto its neighbour |
-| 4 to 5 | Mount and blocks clicked in; gear mesh with the paper strip | 5 s: snap tab click |
+| 4 to 5 | Mount and blocks clicked in; the mesh gauge in place | 5 s: snap tab click |
 | 8 | Line 3 assembled | **One slow turn, from the side** |
 | 9 | All 16 pins from above at 3 or 4 angles | **Full wave by hand, iso angle** |
 | 10 to 11 | Top plate on; shell on and shell off side by side | 5 s: lifting a shell panel off |

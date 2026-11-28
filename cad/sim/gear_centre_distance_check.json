@@ -1,0 +1,37 @@
+[
+ {
+  "centre_distance_change_mm": -0.3,
+  "positions": 25,
+  "interferences": 0,
+  "min_gap_mm": 0.0164,
+  "max_gap_mm": 0.0166
+ },
+ {
+  "centre_distance_change_mm": 0.0,
+  "positions": 25,
+  "interferences": 0,
+  "min_gap_mm": 0.1172,
+  "max_gap_mm": 0.1175
+ },
+ {
+  "centre_distance_change_mm": 0.15,
+  "positions": 25,
+  "interferences": 0,
+  "min_gap_mm": 0.169,
+  "max_gap_mm": 0.1692
+ },
+ {
+  "centre_distance_change_mm": 0.3,
+  "positions": 25,
+  "interferences": 0,
+  "min_gap_mm": 0.2217,
+  "max_gap_mm": 0.2218
+ },
+ {
+  "centre_distance_change_mm": 0.55,
+  "positions": 25,
+  "interferences": 0,
+  "min_gap_mm": 0.3112,
+  "max_gap_mm": 0.3112
+ }
+]

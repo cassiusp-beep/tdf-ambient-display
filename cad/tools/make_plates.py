@@ -13,7 +13,7 @@ PLATES = [
  ("P02_pins_A",            "L3 test: 8 pins. Cap down, peg up. 4 walls, Z-seam rear.", [("2_box/pin_x16.stl",8)]),
  ("P03_stack",             "L3 test: cams 0-6, 60T gear, 30T pinion, end spacers, end caps (4 walls, 40% infill).", [("2_box/cam_0_x1.stl",1),("2_box/cam_1_x1.stl",1),("2_box/cam_2_x1.stl",1),("2_box/cam_3_x1.stl",1),("2_box/cam_4_x1.stl",1),("2_box/cam_5_x1.stl",1),("2_box/cam_6_x1.stl",1),("2_box/gear_shaft_60T_x1.stl",1),("2_box/gear_pinion_30T_x1.stl",1),("2_box/spacer_end_x2.stl",2),("2_box/end_cap_x2.stl",2)]),
  ("P04_bars_columns_tray", "L3 test: all 7 bars, 8 plate columns, breadboard tray.", [("2_box/bar_3_x1.stl",1),("2_box/bar_2_and_4_x2.stl",2),("2_box/bar_1_and_5_x2.stl",2),("2_box/bar_0_and_6_stub_x2.stl",2),("2_box/plate_column_lower_x4.stl",4),("2_box/plate_column_upper_x4.stl",4),("2_box/breadboard_tray_x1.stl",1)]),
- ("P05_blocks_mount",      "L3 test: 2 bearing blocks and the motor mount (snap tabs in plane).", [("2_box/bearing_block_x2.stl",2),("2_box/motor_mount_x1.stl",1)]),
+ ("P05_blocks_mount",      "L3 test: 2 bearing blocks, the motor mount (snap tabs in plane) and the mesh gauge.", [("2_box/bearing_block_x2.stl",2),("2_box/motor_mount_x1.stl",1),("2_box/mesh_gauge_x1.stl",1)]),
  ("P06_box_base",          "L3 test: base, upside down. 0.28 mm.", [("2_box/box_base_x1.stl",1)]),
  ("P07_wall_NS_1",         "L3 test: N/S wall with top-plate hooks. 0.28 mm.", [("2_box/box_wall_n_s_x2.stl",1)]),
  ("P08_wall_NS_2",         "L3 test: second N/S wall. 0.28 mm.", [("2_box/box_wall_n_s_x2.stl",1)]),

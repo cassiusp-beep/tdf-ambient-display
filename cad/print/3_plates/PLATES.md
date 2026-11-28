@@ -12,7 +12,7 @@ Settings: see `../PRINT_NOTES.md` (Bambu Studio section). No part uses supports.
 | 2 | **P02_pins_A** (L3) | pin x8 (42.6 caps) | 0.2 mm, 4 walls, seam rear | 6.5 h |
 | 3 | **P03_stack** (L3) | cam_0 .. cam_6 (1 each), gear_shaft_60T, gear_pinion_30T, spacer_end x2, end_cap x2 | 0.2 mm, 4 walls, 40% | 6.5 h |
 | 4 | **P04_bars_columns_tray** (L3) | bar_3, bar_2_and_4 x2, bar_1_and_5 x2, bar_0_and_6_stub x2, plate_column_lower x4, plate_column_upper x4, breadboard_tray | 0.2 mm | 3.5 h |
-| 5 | **P05_blocks_mount** (L3) | bearing_block x2, motor_mount | 0.2 mm | 3.7 h |
+| 5 | **P05_blocks_mount** (L3) | bearing_block x2, motor_mount, mesh_gauge | 0.2 mm | 3.9 h |
 | 6 | **P06_box_base** (L3) | box_base (right side up) | 0.28 mm | 2.8 h |
 | 7 | **P07_wall_NS_1** (L3) | box_wall_n_s (copy 1) | 0.28 mm | 2.1 h |
 | 8 | **P08_wall_NS_2** (L3) | box_wall_n_s (copy 2) | 0.28 mm | 2.1 h |

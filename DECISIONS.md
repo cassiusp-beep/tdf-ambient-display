@@ -94,6 +94,9 @@ Settled choices. Do not reopen one without new evidence. Each entry: what, alter
     - `fit_pinion` 0.05
     - plates centred 0.5 from the walls
     - the base prints right side up
+  - Second review (Nov 28):
+    - upper wall ledges removed, so both guide plates drop in from the top (insertion checked clear at 10 heights)
+    - the motor height is set before the pinion goes on, with a printed mesh gauge (centre distance +0.3 bias); the paper-strip method didn't work because the pinion covers the motor screws
 - **Familiar or new:** new.
 
 ## 010 Data source: iNaturalist observations per minute, worldwide (Nov 27, 2026)

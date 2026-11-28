@@ -60,6 +60,7 @@ Everything to print is in this folder, already in print pose: lay each file flat
 | `bar_0_and_6_stub_x2.stl`, `bar_1_and_5_x2.stl`, `bar_2_and_4_x2.stl`, `bar_3_x1.stl` | 2 + 2 + 2 + 1 | flat, chamfered face down | 2.5 h |
 | `bearing_block_x2.stl` | 2 | outer (seat) face down, snap tabs in plane | 3 h |
 | `motor_mount_x1.stl` | 1 | plate down | 0.7 h |
+| `mesh_gauge_x1.stl` | 1 | flat (assembly tool: sets the gear centre distance) | 0.2 h |
 | `breadboard_tray_x1.stl` | 1 | upside down (pegs up) | 0.5 h |
 | `plate_column_lower_x4.stl`, `plate_column_upper_x4.stl` | 4 + 4 | lying on the side | 0.5 h |
 | `box_base_x1.stl` | 1 | **right side up** (rabbet and wire groove up; the underside tab recesses are short bridges), 0.28 mm | 2.8 h |
