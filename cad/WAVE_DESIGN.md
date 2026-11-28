@@ -4,6 +4,65 @@ A 9 x 9 in box with a 4 x 4 grid of square pins that rise and fall in a **diagon
 
 Anyone modelling this in Fusion (the human by hand, or Claude through the Fusion MCP) builds from this file. If a value changes in Fusion, change it here too.
 
+## Printed-joinery redesign (Nov 28, 2026; DECISIONS 009): read this first
+
+This section supersedes anything below about heat-set inserts, set screws, shaft collars, screws through the base, corner posts, the phasing card and shell magnets. Those notes stay below only as history. Fusion document: "Wave Box", component `Wave_Box`.
+
+**Hardware (everything bought):**
+- 1 round 8 mm rod cut to **255 mm** (`box_shaft_l`; its ends sit inside the end caps)
+- 2 x 608 bearings
+- 4 x M3 x 8 for the NEMA-17
+- grease or PTFE
+
+Nothing else.
+
+| Joint | Design | Key parameters (defaults before coupon tuning) |
+|---|---|---|
+| Cam stack on the rod | Cams 0 to 6, the 60T gear and 2 end spacers slip on the round rod. Each cam's hub (25.36 long; cam 3's reaches the gear, the gear's reaches cam 4, cam 6 has none) ends in 3 tapered dog teeth that fit sockets in the next part's face. The teeth sit at 0, 110 and 235 deg, so a pair meshes only one way. Cam k's number is engraved on its face | `fit_bore` 0.15, `dog_h` 3, `dog_r_in`/`dog_r_out` 5/10.5, `dog_w` 30 deg, `dog_backlash` 0.15, `dog_taper` 8 deg, `dog_depth_extra` 0.4, `hub_long` = cam_spacing - cam_t |
+| Axial stack | The stack runs from one 608 inner race to the other: end spacer, cams and gear, end spacer. Total end play is 0.3. Each bearing sits against the block lip, held by a printed end cap pressed into the seat mouth (the seat is 2 deeper for it). The closed cap also captures the rod end | `end_play` 0.3, `spacer_od` 12, `seat_extra` 2, `cap_flange_d` 26, `fit_bearing` 0.10 |
+| Pin to bar | A Ø6 x 6 peg on each stem drops into its bar. One snug hole per bar (at the stem nearest the bar centre); the others are slots ±0.6 along and ±0.35 across | `peg_d` 6, `peg_l` 6, `fit_peg` 0.15, `peg_float` 0.6, `peg_float_x` 0.35 |
+| Pin anti-rotation | D-flat on each stem (1 deep, 40 long) in a D-hole in the lower guide plate only | `dflat_depth` 1, `fit_dflat` 0.15 (limits turn to about 2.6 deg) |
+| Stems in plates | Round holes in both guide plates | `fit_pin` 0.4 |
+| Plate registration | 4 lower and 4 upper spacer columns (8 x 4.6, at the middle of each edge) with Ø3 pegs into both plates. Lower plate, columns, upper plate, columns and top plate form one datum chain. Plate edges are 0.5 clear of the walls | `col_*`, `fit_col_peg` 0.1, `fit_post` 0.5 (now the plate-to-wall gap) |
+| Caps in windows | Cosmetic. The cap is smaller than the window pitch size: windows stay 47 (`pin_w` + 2 `fit_skirt`, webs exactly 3.0) and the cap is `pin_cap_w` 42.7, so the effective skirt is 2.15 per side. Chain 4 worst case: turn 2.6 deg (D-flat 0.15) adds 0.95, stem float 0.45, top-plate registration 0.65, total 2.05 against 2.15 (0.10 margin) | `pin_cap_w` 42.7, `fit_skirt` 1.5 (window), `fit_dflat` 0.15 |
+| Bearing blocks and motor mount to base | Two cantilever snap tabs each, down through slots in the base. The barbs catch in 2.5 mm recesses under the base; release from below. Both blocks register to the base slots | `tab_t` 2.4 (mount 2.0), `tab_root` 12, `snap_undercut` 0.6, `fit_slot` 0.15, `base_recess` 2.5 |
+| Walls | Sit 2 deep in a base rabbet (0.3 clear). The E/W walls end 0.3 short of the N/S walls, with full-height tongues (2 x 2) in N/S grooves (0.3 clear) | `rabbet_d` 2, `tongue_t` 2, `tongue_l` 2, `fit_frame` 0.3 |
+| Top plate | Snaps onto 4 hooks rising from the N/S walls. The beam is 1.6 x 8, the catch 14 from the root, and the barb sits in a recess in the top plate, under the shell lip. Release: push each barb outward from above | `hook_t` 1.6, `hook_w` 8, `hook_root_z` 114, `hook_u` 50, `snap_undercut` 0.6 |
+| Shell panels | Each panel hangs on its top lip over the top plate edge. 2 snap tongues per panel (12 x 22, U-slot in the panel) have barbs that click into 1 mm pockets in the wall's outer face. A finger notch at each tongue tip pulls it out to lift the panel off | `tongue_w` 12, `tongue_len` 22, `shell_snap_off` 60, `snap_undercut` 0.6 |
+| Motor | 4 x M3 x 8 into the motor, through slots 3.4 x 6.4 in the mount plate (pilot hole 23 x 26). It slides ±1.5 along the centre distance to set the mesh with a paper strip | `motor_adj` 1.5, `gear_backlash` **0.25**, pinion D-bore `fit_pinion` 0, `motor_shaft_flat` 4.5 |
+| Electronics bay | Under the parent `Electronics`, in the NE corner on the base (see below) | |
+
+**Snap strain** (PLA limit about 3 to 4%), using strain = 1.5 t y / L^2:
+
+| Snap | Strain |
+|---|---|
+| Block tabs (t 2.4, y 0.6, L 15.5) | 0.9% |
+| Mount tabs (t 2.0, L 15.5) | 0.75% |
+| Top-plate hooks (t 1.6, L 14) | 0.73% |
+| Shell tongues (t 3, L 22) | 0.56% |
+
+Every beam lies in its part's print plane, so layers run along the beam.
+
+**Electronics bay** (box frame, NE corner, behind the E wall):
+- **Tray:** a breadboard tray (`Breadboard_Tray`, printed) drops onto 4 pegs in the base, so it lifts out for rewiring.
+- **Placeholders:**
+  - half-size breadboard 82.5 x 54.5 x 9.5
+  - Feather ESP32 V2 52 x 23 x 7.5, with its **USB-C facing the service port** (v = 54, z = -81)
+  - A4988 20 x 15 x 12
+  - 100 uF capacitor Ø6.3 x 11
+  - 12 V inline jack Ø11 x 40, sitting in the port
+- **Service port:** 48 x 20 through the E wall and E shell panel (v 32 to 80, z -90 to -70). It has room for a USB-C plug with a 15 mm bend outside. Engraved beside it: **"USB-C BOARD"** (left) and **"12V MOTOR"** (right).
+- **Power:** the Feather is powered over USB-C from outside (USB charger or the kit's 5 V battery). The kit's 5 V 2 A brick stays outside the box. **Never plug a 12 V barrel into anything on the board side.**
+- **Wiring:** motor wires run in a 4.5 x 2.5 groove in the base from behind the motor to the tray's wire notch, clear of the stack, gears and pinion.
+- **Vents:** 5 vent slots above the port.
+
+**Verification (Nov 28):**
+- **Full sweep:** camshaft 0 to 345 in 15 deg steps, driven through the joints (motor at twice the angle through the gear link), with every part including the shell, electronics, columns, end caps and spacers. No interference. Measured cam heights equal expected to 0.000 mm. The wave table is identical to the pre-redesign one, so the dog teeth reproduce the phasing.
+- **Gear mesh:** 36 positions, no interference, minimum tooth gap 0.117 per side (backlash 0.25).
+- **Dog keys:** a cam turned 1 deg off touches its neighbour, 2 deg off overlaps 1 mm³, and every other angle (including 110, 125 and 235 deg) collides. See `cad/sim/sweep_joinery.csv`, `gear_mesh_joinery.csv` and `dog_key_test.csv`.
+
+**Bambu X2D:** all parts are under 250 x 250 x 255. Keep X-Y hole and contour compensation at 0 (coupon 1 tunes the fits); elephant foot compensation 0.15. Settings are in `cad/print/PRINT_NOTES.md`.
+
 ## How it works
 
 In a diagonal wave, pins on the same anti-diagonal (row + col = k) move together. A 4 x 4 grid has 7 of them, holding 1, 2, 3, 4, 3, 2, 1 pins, and every anti-diagonal's midpoint lies on the main diagonal. So:

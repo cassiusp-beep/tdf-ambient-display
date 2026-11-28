@@ -58,7 +58,7 @@ Focus on clarity, organization, and visual presentation, so that someone unfamil
 
 | Requirement | Plan |
 |---|---|
-| ESP32, webAPI input | Feather V2, HTTP every 60 s (data source being chosen; weather is a stand-in) |
+| ESP32, webAPI input | Feather V2, https every 60 s: iNaturalist observations per minute, worldwide (DECISIONS 010) |
 | Observable output, no screens | Mechanical diagonal wave of 16 pins; the data sets its speed (slow, okay, FAST) |
 | Intelligible data-to-output link | Three clearly different speeds; explain the mapping on a small card at the showcase |
 | Museum quality | Enclosure and finish Dec 4 to 7; pin colour-gradient wrap |
@@ -70,4 +70,4 @@ Focus on clarity, organization, and visual presentation, so that someone unfamil
 
 ## Open questions for the human
 - Solo or a group of two?
-- Final data source (explorer pitching options Nov 27).
+- Final data source: decided, iNaturalist (DECISIONS 010).

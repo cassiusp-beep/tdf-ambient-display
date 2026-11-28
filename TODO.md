@@ -29,16 +29,20 @@ ESP32 + web API, displayed through light, water or movement, museum quality. Wor
 
 - [x] Full brief pasted into `PROJECT_BRIEF.md` (Nov 27)
 - [x] Pick the display concept: mechanical diagonal wave box, speed is the data (Nov 27; spec in `cad/WAVE_DESIGN.md`, DECISIONS 003 to 006)
-- [ ] Turn on the Fusion MCP: open Fusion, Preferences > General > API > Fusion MCP Server, then give Claude the address it shows
+- [x] Turn on the Fusion MCP: open Fusion, Preferences > General > API > Fusion MCP Server, then give Claude the address it shows
 - [x] Checked out the Jacobs store cart (Nov 27) ($29.45: NEMA-17, A4988, 12 V 1 A adapter, inline 5.5 x 2.1 mm jack); pick up Tue Dec 2 (off campus until then)
-- [ ] Order on Amazon (delivered where you'll be before Dec 2): 2 x 608 bearings, 8 mm rod 300 mm+, M3 x 5.7 inserts (50 to 100), M3 x 16 countersunk x16, M3 x 8 socket x14, M3 x 10 x4, M3 x 6 set screws x15, PTFE dry lube or white lithium grease
+- [x] Ordered Nov 27: **8 mm x 300 mm round linear rod** (2-pack, 1 spare) and 2 x 608 bearings. Cams, spacers and gear lock together with printed teeth (no D-shaft, no filing); the shell uses printed snap tabs (no magnets); no inserts, nuts or set screws
+- [ ] Lube: PTFE dry lube or white lithium grease. Check Jacobs on Dec 2 (any hardware store or bike shop also has it). Light coat on cam rims, bar undersides and pin stems
+- [x] M3 socket screw kit ordered Nov 27 (M3x6 to 30, hex key, washers). Motor uses 4 x M3x8 + flat washers; screw length = plate thickness + 3 to 4 mm, never deeper (NEMA-17 holes are about 4.5 mm)
 - [x] Capacitor kit ordered Nov 27 (ALLECIN). Use the **100 uF 25 V** slot (bottom row, first), NOT the 100 uF 16 V one. Do not power the A4988 without it
 - [x] Modelled everything in Fusion (Nov 27): coupon, full 4x4 box, gears; simulation PASSED (no collisions over a full turn, gears mesh with backlash, 50x torque margin). Fusion "Wave Box" + `cad/wave_box.f3d`
-- [ ] **Send prints now** (about 56 h + 1.5 h coupon): `cad/print/1_coupon/` first, then `cad/print/2_box/` per `cad/print/PRINT_NOTES.md`; split across printers if possible
+- [ ] **HOLD ALL PRINTING (Nov 27 evening):** redesigning to fully printed joinery (no inserts, nuts, set screws or magnets; a cam stack locked by printed teeth on a round rod). Print only from the regenerated `cad/print/` once the redesign passes review
 - [ ] **Tue Dec 2**: measure coupon 1 (reprint only the two plates if the fit is off), assemble one wave line by hand, then all 7, then on the motor
-- [ ] Firmware: A4988 STEP/DIR speed tiers (start: slow 2 rpm, okay 6 rpm, FAST 20 rpm at the shaft), non-blocking; set the A4988 current limit to about 0.35 A first
-- [ ] Pick the data source for the three tiers (explorer can pitch options; growth or popularity flavoured)
-- [ ] Firmware showcase fixes from the Nov 27 review: hung-fetch watchdog, softer stale transition, pin dependency versions
+- [x] Firmware (done Nov 27, reviewed PASS): A4988 STEP/DIR speed tiers (start: slow 2 rpm, okay 6 rpm, FAST 20 rpm at the shaft), non-blocking; set the A4988 current limit to about 0.35 A first
+- [x] Data source picked Nov 27: **iNaturalist observations per minute, worldwide** (DECISIONS 010)
+  - [x] Firmware written Nov 27 (builds clean, not yet on the board): NTP time, https count over the last 30 min, tiers slow < 100, okay 100 to 120, FAST > 120 per minute (hysteresis 2), NeoPixel previews the tiers in colour (blue-teal, green, amber; breath 6 s, 3 s, 1 s)
+  - [ ] **Tue Dec 2:** flash and watch Serial on Berkeley-IoT: `[AD] clock: synced`, then `[AD] fetch: HTTP 200` and `[AD] iNat: ... obs/min ... -> tier` every minute. If https fails there (HTTP -1 or connection refused), report it before the demo. Note the heap and "stack left" numbers
+- [x] Firmware showcase fixes from the Nov 27 review: hung-fetch watchdog, softer stale transition, pin dependency versions
 - [ ] Fabrication: fit coupon, enclosure (3D-printed body, laser-cut faces, heat-set inserts [C24]), museum-quality finish
 - [ ] Journal W6 E1 (Tue Nov 24, Othermill PCB milling demo [C25]): say what you did that session, add media
 - [ ] Weekly journal entries, week 7 (created Tue and Thu nights)
@@ -50,3 +54,4 @@ ESP32 + web API, displayed through light, water or movement, museum quality. Wor
 - [ ] Before the showcase: remove `WIFI_SSID_2` / `WIFI_PASS_2` from `include/secrets.h` and reflash (one network recovers faster)
 - [ ] **Tue Dec 8: critique and Jacobs Design Showcase**, Jacobs 310, 12:00 to 3:30 pm, **arrive 11:00 to set up**, bring everything. Ambient Display mandatory, Expressive Mechanics optional [C25]
 - [ ] **Tue Dec 15: Ambient Display documentation due on bCourses** (export `project-2` from the journal repo) [C24, C25]
+- [ ] **Power plan (Dec 2, in the hardware chat):** Feather on USB-C (USB wall charger or the kit's 5 V battery bank) and the 12 V adapter only to the A4988. The kit's 5 V 2 A AC/DC adapter [C15, slide 19] is an option for the Feather, but **never let a 12 V plug reach the Feather**: both bricks may use 5.5 x 2.1 mm plugs, so label them

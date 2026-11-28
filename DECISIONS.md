@@ -57,3 +57,41 @@ Settled choices. Do not reopen one without new evidence. Each entry: what, alter
 - **Alternatives:** 44 mm square pins sliding in square holes (the original spec).
 - **Why:** a geometry check before modelling found that square pins in square holes rack and bind, and that a 44 mm pin's corner overhangs the neighbouring line's bar by about 2 mm in plan, so it could strike it when the lines are at opposite heights. Round stems fit precisely, sit 23 mm clear of neighbouring bars, and keep the "reprint only the plates" rule. The look is unchanged: the stem stays hidden inside the cap at full height.
 - **Familiar or new:** new.
+
+## 009 Fully printed joinery; the cam stack phases itself with dog teeth (Nov 28, 2026)
+
+- **Decided:** no heat-set inserts, nuts, set screws, collars or magnets. The only screws left are the 4 x M3 x 8 into the NEMA-17's own threads.
+  - **Cam stack:** cams 0 to 6, the 60T gear and two end spacers ride a plain **round 8 mm rod** as one stack. Each cam's long hub reaches the next part and ends in 3 asymmetric, tapered **dog teeth**, which mesh only at that cam's k x 51.43 deg phase. So the phase is automatic and the 7 cams are distinct, numbered parts.
+  - **Shaft location:** the gear drives the stack through its teeth, and the rod is only an axle. The stack is clamped between the two 608 inner races (0.3 mm total end play). Printed end caps press into the seats and also capture the rod ends.
+  - **Pins to bars:** each stem ends in a peg that drops into its bar. One snug locating hole per bar; the others float ±0.6 along the bar and ±0.35 across, so the guide plates alone locate the stems.
+  - **Frame:**
+    - Bearing blocks and the motor mount click into the base on cantilever snap tabs.
+    - The walls sit in a base rabbet and interlock at the corners.
+    - The top plate snaps onto 4 hooks on the N/S walls.
+    - The two guide plates and the top plate register to each other through 4 pegged spacer columns (one datum chain). The corner posts are gone.
+  - **Shell:** the panels hang on a top lip and click onto the walls with 2 snap tongues each.
+  - **Motor:** slotted ±1.5 mm along the centre distance to set the gear mesh.
+- **Alternatives:**
+  - Heat-set inserts and screws (the previous design: 41 inserts and 45 screws to buy and fit).
+  - A D-shaft with D-bored cams (still needs a D-shaft bought or filed).
+  - A printed phasing jig or paper card with set screws.
+- **Why:**
+  - Nothing to buy beyond a round rod, two 608s and the motor screws.
+  - Phasing can't be assembled wrong, because a wrong cam or wrong angle doesn't seat.
+  - Every fit is a printed fit that coupon 1 can tune.
+  - The tolerance review showed that screwed, line-to-line joints over-constrain gravity-return pins. The new joints each have one locating feature and clearance everywhere else.
+- **Cost:**
+  - 7 distinct cam parts.
+  - Snaps and press fits in PLA have to be tuned on the coupon.
+  - Dog-tooth play (about ±1.1 deg per joint) adds up to at most about ±4 deg at the ends of the stack, which is about ±0.9 mm of pin height on a 25 mm stroke.
+  - The pin caps shrink from 44 to 42.7 mm (`pin_cap_w`). The windows stay 47 (3.0 mm webs), so a turned and offset cap stays clear in the worst case (2.05 against 2.15).
+- **Familiar or new:** new.
+
+## 010 Data source: iNaturalist observations per minute, worldwide (Nov 27, 2026)
+
+- **Decided:** the wave speed follows how many nature observations people upload to iNaturalist per minute, worldwide. One keyless https request a minute: `https://api.inaturalist.org/v1/observations?created_d1=<now minus window, UTC>&per_page=0` returns only `total_results` (about 60 bytes). Needs NTP time on the ESP32 and a User-Agent header.
+- **Tiers (starting values, tune in firmware):** slow below about 100 per minute, okay 100 to 120, FAST above about 120, with hysteresis. Use a 30 min window: 15 min windows jump by plus or minus 15 to 20 per minute.
+- **Evidence:** historical counts in 15 min windows, noon to 3:30 pm Pacific. Tue Nov 24: about 70 to 100 at noon rising to 120 to 130 by 3 pm. Tue Nov 17: 90 rising to 130 to 137. Wed Nov 25: 80 to 110 rising to 120 to 142. All three afternoons rise through the showcase hours, so a showcase visitor would likely see slow or okay early and FAST by about 3 pm.
+- **Alternatives:** Hacker News posts per minute, Wikipedia edits, crypto momentum (common in class; the human ruled them out); Berkeley sunlight as a "plant growth" proxy (kept as the backup); bay tide (falls the whole showcase on Dec 8); a visitor "+1" page (ruled out by the human).
+- **Why:** a true growth number (living things being noticed), unlike classmates' sources, pairs with a natural wave form, tiny response, and it rises through a weekday afternoon.
+- **Familiar or new:** new.

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="532.0" height="562.0" font-family="Helvetica" font-size="11">
+<text x="10" y="18" font-size="14">P05_blocks_mount (256 x 256 bed, top view)</text>
+<rect x="10" y="30" width="512.0" height="512.0" fill="#f4f4f4" stroke="#333"/>
+<rect x="41.9" y="349.3" width="246.6" height="60.0" fill="#9fc5e8" stroke="#1c4587"/>
+<text x="44.9" y="362.3">bearing_block_1</text>
+<rect x="298.5" y="162.7" width="60.0" height="246.6" fill="#9fc5e8" stroke="#1c4587"/>
+<text x="301.5" y="175.7">bearing_block_2</text>
+<rect x="368.5" y="309.3" width="121.6" height="100.0" fill="#9fc5e8" stroke="#1c4587"/>
+<text x="371.5" y="322.3">motor_mount</text>
+</svg>

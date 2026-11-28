@@ -1,67 +1,85 @@
-# Print notes: wave box
+# Print notes: wave box (printed-joinery design, Nov 28)
 
-**Ready-made 256 x 256 build plates are in `3_plates/` (see `3_plates/PLATES.md`); use those.** Everything to print is in this folder, already in print pose: lay each file flat as exported, don't re-orient. Each `_xN` file holds **one** copy; print N copies. Material: PLA. Settings unless noted: 0.2 mm layers, 3 walls, 15% gyroid infill, no supports, no brim.
+Everything to print is in this folder, already in print pose: lay each file flat as exported. Each `_xN` file holds **one** copy; print N copies. Build plates are listed in `3_plates/PLATES.md` and regenerated with `cad/tools/make_plates.py`. Superseded files (inserts and screws design) are in `cad/stl/_superseded/pre_printed_joinery/`. **Nothing in this design uses supports.**
 
-Exported Nov 27 from the Fusion document "Wave Box". The old assembly-pose rig STLs are in `cad/stl/_superseded/`. **Rig frame parts (Rig_Base, Rig_Post, rig plates) are not for print**: line 3 is tested in the full box's own frame.
-
-## 1_coupon: print now
-
-| File | Copies | Orientation | Time (rough) |
-|---|---|---|---|
-| `coupon_1_x1.stl` | 1 | Flat as exported. One plate holds the coupon, test ring, test stem and the 21.95 press-fit block | 1.5 h |
-
-What to measure on Dec 2:
-- **Stem holes** 0.2 / 0.3 / 0.4 (per side). Use the test stem: pick the smallest that slides freely with no wobble, then set `fit_pin`.
-- **608 seats** +0.05 / +0.10 / +0.20, and the separate **21.95** block (a true press fit). `fit_bearing` is meant as a light slip fit, because the collars hold the bearings.
-- **Shaft bores** .10 / .15 / .25 (per side) on the 8 mm rod. Pick a snug fit that still slides, then set `fit_bore`.
-- **Insert holes** 3.9 / 4.0 / 4.1. Pick the one that melts in straight, then set `insert_d`.
-- **Skirt window.** The test ring must drop through it loosely.
-
-## 2_box: hold until coupon 1 is measured
-
-**Simulation status: PASSED (Nov 27).**
-- Full-mechanism sweep: camshaft 0 to 360 deg in 15 deg steps, driven through the joints. No interference anywhere.
-- Gear mesh: 36 positions over two motor turns. No interference; the minimum tooth gap is 0.056 mm, from real backlash.
+**Simulation status: PASSED (Nov 28).**
+- Full 0 to 345 deg sweep through the joints, every part including the shell and electronics. No interference; measured cam heights equal expected.
+- Gear mesh: tooth gap 0.117 per side.
+- Dog-tooth keys verified.
 - Data: `cad/sim/`.
 
-Print the line-3 subset first (marked **L3**). That's enough for the Dec 2 one-line test in the real frame.
+## Bambu Studio settings for this project (Bambu Lab X2D, 0.4 nozzle, PLA)
 
-| File | Copies | L3 test | Orientation and settings | Time (rough, all copies) |
-|---|---|---|---|---|
-| `pin_x16.stl` | 16 (4 for L3) | 4 | Cap down, stem up. 4 walls; Z-seam rear or random so the stem and D-flat stay smooth | 13 h (two plates of 8) |
-| `cam_x7.stl` | 7 (cam 3 for L3) | 1 | Disc flat, hub up. 4 walls, 40% infill. All 7 cams are the same part; the phase is set at assembly | 4 h |
-| `bar_3_x1.stl` | 1 | 1 | Flat. Countersinks and chamfer face the bed | 0.8 h |
-| `bar_2_and_4_x2.stl` | 2 | | Flat | 1.2 h |
-| `bar_1_and_5_x2.stl` | 2 | | Flat | 0.7 h |
-| `bar_0_and_6_stub_x2.stl` | 2 | | Flat | 0.3 h |
-| `guide_plate_lower_D_holes_x1.stl` | 1 | 1 | Flat. 220 square, fits the bed square-on. D-holes are the anti-rotation key | 3.5 h |
-| `guide_plate_upper_x1.stl` | 1 | 1 | Flat, round holes | 3.5 h |
-| `top_plate_x1.stl` | 1 | 1 | Flat, 228.6 square. 4 mm webs between the windows: 3 walls, 20% infill | 2 h |
-| `box_base_x1.stl` | 1 | 1 | Flat, counterbores facing up | 4 h |
-| `box_wall_n_s_x2.stl` | 2 | 2 | Flat, ledges up (2 magnet pockets on the outer face, open to the bed) | 6 h |
-| `box_wall_e_port_x1.stl` | 1 | 1 | Flat, ledges up. Has the service port (40 x 16, USB-C cable and 12 V inline jack) and 5 vent slots | 3 h |
-| `box_wall_w_x1.stl` | 1 | 1 | Flat, ledges up | 3 h |
-| `shell_n_s_x2.stl` | 2 | | **Removable shell.** Outer (show) face down, lip rib up. 0.28 mm, 3 walls, 100% | 5.6 h |
-| `shell_e_port_x1.stl` | 1 | | Shell E panel with the port and vents, as above | 2.7 h |
-| `shell_w_x1.stl` | 1 | | Shell W panel, as above | 2.7 h |
-| `box_post_x4.stl` | 4 | 4 | Lying flat. A 10 mm square post 222 long is too slender to print standing | 2.5 h |
-| `bearing_block_x2.stl` | 2 | 2 | Outer face down (seat opening on the bed; the Ø14 lip bridges 4 mm). The block is L-shaped, so the inboard face isn't flat | 3 h |
-| `collar_x2.stl` | 2 | 2 | Big face down, raised Ø11 face up. 100% infill | 0.4 h |
-| `gear_shaft_60T_x1.stl` | 1 | | Hub up. 4 walls, 40% infill, 0.12 mm layers for the teeth | 2 h |
-| `gear_pinion_30T_x1.stl` | 1 | | Hub up, same settings | 0.7 h |
-| `motor_mount_x1.stl` | 1 | | Mount plate down, foot standing up | 1 h |
+- **Process:**
+  - **0.20 mm Standard** for everything with a fit (coupon, pins, cams, gears, bars, blocks, mount, guide plates, columns, end caps, spacers, tray)
+  - **0.28 mm** for the flat frame parts (base, walls, top plate, shell panels)
+- **Walls and infill:**
+  - default 3 walls, 15% gyroid
+  - cams, gears, end caps and spacers: 4 walls, 40%
+  - pins: 4 walls
+  - shell panels: 3 walls, 100% (they're 3 mm thin)
+  - top plate: 3 walls, 20%
+- **Compensation:**
+  - **X-Y hole compensation 0 and X-Y contour compensation 0.** Coupon 1 does the tuning; both settings would double-count it.
+  - **Elephant foot compensation 0.15** is fine.
+  - Mating bottom edges also carry a 0.4 mm chamfer in the model (cam rims, peg tips; bars have 1 mm).
+- **Supports:** none. **Plate:** textured PEI is fine. Use the smooth side for the shell panels if you want a smooth show face; they print show-face down.
+- **Seam:** rear or random for the pins, so the stems and D-flats stay smooth.
+- **Fit defaults before coupon tuning:**
+  - sliding 0.15 to 0.2 per side
+  - press -0.05 to 0
+  - snap undercut 0.6, with strain under 1%
+- **Strong direction:** every snap beam and dog tooth lies in its part's print plane, so layers run along the load. Keep the orientations as exported.
+
+## 1_coupon: print first, about 2 h
+
+`coupon_1_x1.stl` is one plate. Measure on Dec 2 and report the results before printing 2_box parts with fits.
+
+| Test | Values | Sets | If it changes, reprint |
+|---|---|---|---|
+| 608 seats (9 deep: bearing + end cap) | +.05 / +.10 / +.20 and a 21.95 press | `fit_bearing` | blocks |
+| End cap ring | press it into the seat you chose | cap fit | end caps |
+| Stem holes with the test stem | .3 / .4 / .5 | `fit_pin` | guide plates |
+| D-holes with the test stem | D.15 / D.20 / D.25 (default 0.15) | `fit_dflat` | lower guide plate |
+| Round bores on the 8 mm rod | .10 / .15 / .20 | `fit_bore` | cams, gear, spacers |
+| Peg holes with the test peg | P.10 / P.15 / P.20 | `fit_peg` | bars |
+| Dog teeth (male disc into 3 sockets, rod through both) | B.10 / B.15 / B.20 | `dog_backlash` | cams, gear |
+| Snap tabs (3 testers into the 6 mm strip) | undercut 0.4 / 0.6 / 0.8 | `snap_undercut` | blocks, mount, walls, top plate, shell |
+
+## 2_box: the box (hold fit parts until coupon 1 is measured)
+
+| File | Copies | Orientation | Time |
+|---|---|---|---|
+| `pin_x16.stl` | 16 | cap down, peg up | 13 h (two plates of 8) |
+| `cam_0_x1.stl` .. `cam_5_x1.stl` | 1 each | disc down, hub and dog teeth up | |
+| `cam_6_x1.stl` | 1 | label face down, sockets up | |
+| (all 7 cams together) | | | 4.5 h |
+| `gear_shaft_60T_x1.stl` | 1 | hub up | 1.5 h |
+| `gear_pinion_30T_x1.stl` | 1 | hub up | 0.5 h |
+| `spacer_end_x2.stl`, `end_cap_x2.stl` | 2 + 2 | standing; cap flange down | 0.3 h |
+| `bar_0_and_6_stub_x2.stl`, `bar_1_and_5_x2.stl`, `bar_2_and_4_x2.stl`, `bar_3_x1.stl` | 2 + 2 + 2 + 1 | flat, chamfered face down | 2.5 h |
+| `bearing_block_x2.stl` | 2 | outer (seat) face down, snap tabs in plane | 3 h |
+| `motor_mount_x1.stl` | 1 | plate down | 0.7 h |
+| `breadboard_tray_x1.stl` | 1 | upside down (pegs up) | 0.5 h |
+| `plate_column_lower_x4.stl`, `plate_column_upper_x4.stl` | 4 + 4 | lying on the side | 0.5 h |
+| `box_base_x1.stl` | 1 | upside down (recesses up), 0.28 mm | 2.8 h |
+| `box_wall_n_s_x2.stl` | 2 | outer face down, hooks in plane, 0.28 mm | 4.2 h |
+| `box_wall_e_port_x1.stl`, `box_wall_w_x1.stl` | 1 + 1 | outer face down, 0.28 mm | 4.2 h |
+| `guide_plate_lower_D_holes_x1.stl`, `guide_plate_upper_x1.stl` | 1 + 1 | flat, 0.2 mm | 7 h |
+| `top_plate_x1.stl` | 1 | flat, 0.28 mm | 1.4 h |
+| `shell_n_s_x2.stl`, `shell_e_port_x1.stl`, `shell_w_x1.stl` | 2 + 1 + 1 | show face down, 0.28 mm (optional, cosmetic) | 11 h |
 
 Totals (rough):
-- **L3 subset:** about 38 h. The four walls (12 h) carry the ledges the guide plates sit on.
-- **Full set:** about 56 h, plus about 11 h for the optional shell panels. The four walls (12 h) are the big item. For a quick line-3 test, print two opposite walls first: the plates span between their ledges, and the other pair can follow.
-- No part needs rotating 45 deg: the largest parts (228.6 base, top plate and walls) fit a 256 bed square-on.
+- coupon about 2 h
+- mechanism and frame about 46 h
+- shell about 11 h
+- **total about 59 h on one printer**, about 31 h split over two
 
-## Hardware per box
-- **608 bearings:** 2.
-- **8 mm rod:** cut to 278 mm.
-- **M3 x 5.7 heat-set inserts:** 41 (cams 7, pins 16, collars 2, gears 2, blocks 4, posts 8, motor mount 2).
-- **M3 x 16 countersunk:** 16 (bars to pin stems, from below).
-- **M3 x 8 socket head:** 14. That's 10 from below the base into the blocks, posts and motor mount, plus 4 for the motor.
-- **M3 x 10 socket head:** 4 (top plate to posts).
-- **M3 x 6 set screws:** 11 (7 cams, 2 collars, 2 gears).
-- **6 x 3 mm disc magnets:** 16 for the shell (2 per box wall, 2 per shell panel). Press-fit, no glue; **check polarity** so each panel pair attracts.
+All parts are under 250 x 250 x 255.
+
+## Hardware (the complete list)
+- 1 round 8 mm rod (bought 300 mm), cut to **255 mm**; chamfer both ends
+- 2 x 608 bearings
+- 4 x M3 x 8 for the NEMA-17
+- grease or dry PTFE
+- (electronics per `docs/WIRING.md`; the 5 V USB supply and the 12 V adapter stay outside the box)
