@@ -17,6 +17,11 @@ For Wed Dec 2, with the parts in hand. Read the whole guide once, then follow th
 | Breadboard and jumper wires | 1 set | |
 | Multimeter | 1 | For resistance and voltage. |
 | Small screwdriver | 1 | For the trim pot on the driver. |
+| Header pins for the A4988 | 1 set | Most A4988 carriers ship with loose headers. If yours does, solder them on first (long side down into the breadboard). |
+| Motor cable to the breadboard | 1 | Check the NEMA-17 at pickup: bare leads go straight into the breadboard; a JST or other plug needs a matching cable, or cut the plug off and use the bare wires. |
+| Hookup wire, 22 AWG, red and black, about 20 cm each | 2 | From the inline 12 V jack's solder lugs to the breadboard (VMOT and GND rails). Mark the red one +. |
+| Heat-shrink tubing (or electrical tape) | a few cm | Over the jack's solder joints, so 12 V can't short. |
+| USB-C data cable, long enough to reach the box's port, plus a USB wall charger (5 V) | 1 each | Powers the Feather in the box and at the showcase. |
 
 ## Step 1: Find the motor's coil pairs (no power)
 

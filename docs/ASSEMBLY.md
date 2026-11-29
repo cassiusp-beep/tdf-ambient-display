@@ -71,13 +71,15 @@ Colours: cam k, bar k and the pins of line k (row + column = k) share a colour. 
 - Electronics per WIRING.md
 
 ### 0.3 Tools
-- Hacksaw and file for the rod
+- Rod cutting: ask the Jacobs shop to cut it to 255 mm (hardened steel; an abrasive cut-off wheel, then deburr). A hacksaw struggles.
 - Calipers
 - 2.5 mm hex key (motor screws)
 - Bench vise or a big C-clamp with a socket about 21 mm across (presses on a bearing's outer race)
 - Multimeter (for WIRING.md)
 - A fingernail or a thin plastic spudger (releases snaps)
 - Soldering iron: electronics only
+- Lube: PTFE dry lube or white lithium grease (cam rims, bar undersides, stems)
+- Laser-cut case: see the tools list in cad/laser/LASER_ASSEMBLY.md (CA, PVA wood glue, masking tape, square, 150 and 220 sandpaper, weights)
 
 ### 0.4 Measure coupon 1 first (P01), and tell Claude the results before anything else
 

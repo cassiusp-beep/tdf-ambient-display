@@ -171,13 +171,25 @@ Wave frames, `../cad/renders/box_wave_00.png` to `box_wave_07.png` (45 deg steps
 
 #### Animations
 
-These GIFs are renders of simulated positions, each position checked for collisions. They are not video of the real object.
+These GIFs are renders of simulated positions, not video of the real object. Each wave frame is driven through the Fusion joints: the camshaft joint, the motor following at 2x through the gear link, and each bar slider set from its cam. The full joint-driven sweep of the final design has no collisions (`cad/sim/sweep_lid.csv`).
 
-![Iso view of the full box, 36 frames, camshaft 0 to 350 deg in 10 deg steps. Every frame is driven through the Fusion joints: the camshaft joint, the motor following through the 2:1 gear link, and each bar slider set from its cam. The coloured pins rise and fall in a diagonal wave across the grid.](../cad/renders/wave_smooth.gif)
+**Final design (Nov 28: printed mechanism, laser-cut ply shell and lid)**, 800 x 600, about 13 fps, looping:
 
-![Close-up of the gears, 36 frames, motor 0 to 350 deg with the camshaft at half speed, counter-rotating. The white 30T pinion on the NEMA-17 drives the black 60T shaft gear between the yellow and blue cams. Walls, plates, pins and the near bearing block are hidden for this view.](../cad/renders/gears_mesh.gif)
+![The finished box with the laser-cut ply shell and lid on, iso view, 36 frames for one camshaft turn. The coloured pins rise and fall in a diagonal wave through the lid's 16 windows. The dark laser-cut edges show the finger joints and the shell tabs coming up through the lid.](../cad/renders/wave_closed.gif)
 
-![The earlier 8-frame version of the wave, 45 deg steps](../cad/renders/box_wave.gif)
+![The same motion with the ply shell and lid hidden, so the printed frame, walls and electronics port show. Same iso view, 36 frames.](../cad/renders/wave_open.gif)
+
+![A low 3/4 view with the shell, lid and the S wall hidden: the 7 coloured cams on the diagonal camshaft push their bars up and down, and the bars carry the pins through the two guide plates. 36 frames.](../cad/renders/wave_open_side.gif)
+
+![Opening the box: the lid lifts about 80 mm off the column pegs, then the shell lifts about 200 mm off the printed walls, then both come back down. The mechanism is still. 37 frames.](../cad/renders/lid_shell_liftoff.gif)
+
+![Close-up of the white 30T pinion on the NEMA-17 driving the black 60T gear on the camshaft, one full motor turn (half a camshaft turn), 36 frames. The shell, walls, plates and pins are hidden.](../cad/renders/gears_mesh.gif)
+
+Frames: `cad/renders/gif_wave_closed/`, `gif_wave_open/`, `gif_wave_open_side/`, `gif_lid_shell_liftoff/`, `gif_gears_mesh/`.
+
+**Superseded (pre-redesign, kept for the process record):** `wave_smooth.gif`, `wave_top.gif` and `box_wave.gif` show the earlier inserts-and-screws design with the printed shell (frames in `gif_wave/`, `gif_top/`, `gif_gears/`). The old gears close-up was replaced by the new `gears_mesh.gif` above.
+
+![Superseded: the earlier 36-frame wave of the pre-redesign box](../cad/renders/wave_smooth.gif)
 
 Data: `cad/sim/wave_sweep.csv`, `gear_mesh.csv`, `gear_backlash_probe.csv`, `torque.json`.
 
