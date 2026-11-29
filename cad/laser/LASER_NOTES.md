@@ -5,7 +5,7 @@ What to cut, on what, with which settings, in which order. The **shell** is 4 fi
 ## Material
 
 - **1/8 in plywood** (3.175 mm nominal; the real thickness is usually 2.9 to 3.2). Baltic birch or another laser-grade ply. MDF-core "craft ply" also cuts, but it engraves darker and its glue lines can stop the laser.
-- **3 sheets of 12 x 24 in.** The layout is drawn for 12 x 24 in landscape (609.6 x 304.8 mm). That's the minimum: every part is about 236 mm square, so only two fit on a 12 x 24 sheet.
+- **3 sheets of 12 x 24 in.** The layout is drawn for 12 x 24 in landscape (609.6 x 304.8 mm). That's the minimum: every part is 236 to 250 mm across, so only two fit on a 12 x 24 sheet.
 - A 4th sheet is a good spare, in case a panel needs recutting.
 - **Measure the thickness with calipers** at 3 or 4 spots on each sheet, and write the average down. The files work as they are for anything from 2.9 to 3.2 (see "Thickness" below).
 
@@ -16,18 +16,18 @@ The `.ai` files are the same PDF renamed: Illustrator opens them directly. Use w
 | Order | File | Cuts | Engraves | Laser time (rough) |
 |---|---|---|---|---|
 | 1 | `sheet0_TEST_STRIP_cut_first` | finger pairs at kerf 0.10 / 0.15 / 0.20, thickness slots 2.9 / 3.0 / 3.1 / 3.2, D3.0 (dowel) and D3.2 (column peg) holes at each kerf | labels | 3 min |
-| 2 | `sheet3_lid_L1_L2` | lid bottom layer L1 and top layer L2 (L2 is turned 90 deg so the grain crosses) | "L1 BOTTOM LAYER", "glue face up, N edge at top", N (L1); k0 to k6 and N (L2, small) | 15 min |
-| 3 | `sheet1_hood_N_S` | shell N (back) and S (front) | N: "Wave Box", "Cassius Palacio, TDF PhysComp, Dec 2026". S: "iNaturalist observations per minute", "slow < 100    okay 100 to 120    FAST > 120" | 8 min |
-| 4 | `sheet2_hood_E_W` | shell E (open-bottom port slot) and W | E: "USB-C BOARD" left of the slot, "12V MOTOR" right of it | 6 min |
+| 4 | `sheet3_lid_L1_L2` | lid bottom layer L1 and top layer L2, 249.95 square (L2 is turned 90 deg so the grain crosses); 8 loose slots for the shell's top tabs | "L1 BOTTOM LAYER", "glue face up, N edge at top", N (L1); k0 to k6 and N (L2, small) | 15 min |
+| 2 | `sheet1_hood_N_S` | shell N (back) and S (front), each with 2 top tabs | N: "Wave Box", "Cassius Palacio, TDF PhysComp, Dec 2026". S: "iNaturalist observations per minute", "slow < 100    okay 100 to 120    FAST > 120" | 8 min |
+| 3 | `sheet2_hood_E_W` | shell E (open-bottom port slot) and W | E: "USB-C BOARD" left of the slot, "12V MOTOR" right of it | 6 min |
 | optional | `sheet1_hood_N_S_BACK_engrave_optional`, `sheet2_hood_E_W_BACK_engrave_optional` | nothing | inside labels: "N  BACK", "S  FRONT", "E  PORT SIDE", "W  LEFT", "INSIDE", "this side up" and an up arrow (vector score) | 3 min each |
 
-- The test strip sits in the empty right-hand end of sheet 3 (x 498 to 587 mm), so it uses the same board: put the sheet-3 board in, cut the test strip file, measure, then run sheet 3 on that board without moving it.
+- The test strip sits in the empty right-hand end of sheet 1 (x 498 to 587 mm), so it uses the same board: put the sheet-1 board in, cut the test strip file, measure, then run sheet 1 on that board without moving it.
 - Previews of every sheet: `img/preview_*.png`. The sheet outline in the preview is the 12 x 24 in board.
 - Each file's page is the whole board. Line up the page's top-left corner with the board's top-left corner (the laser's home corner).
 
 ## Colour and line conventions
 
-These are the requested conventions. **Jacobs hasn't published its own, so check with the shop staff before cutting.**
+These are the requested conventions. **Jacobs hasn't published its own, so check with the shop staff before cutting.** In particular, ask whether a 0.001 in red stroke registers as a vector cut on their ULS driver (some setups need 0.001 pt or a specific "hairline" setting; if so, set the stroke weight in Illustrator before printing to the laser).
 
 | Colour | Meaning | How it's drawn |
 |---|---|---|
@@ -61,13 +61,13 @@ How to read the test strip:
 1. **Finger pairs.** Push each pair together at 90 deg by hand.
    - The right one goes in with firm thumb pressure and holds itself up, with no daylight in the joint.
    - If the 0.15 pair is loose, use `kerf_0.20/`. If you'd need a hammer, use `kerf_0.10/`.
-2. **Holes.** **D3.2** should let a printed column peg (Ø3, on an upper column) drop in with no force: these holes locate the lid. **D3.0** should grip a printed dowel snugly.
+2. **Holes.** **D3.2** should let a printed column peg (Ø3, on an upper column) drop in with no force: these holes locate the lid. **D3.0** should let a printed dowel (2.85) slide in with slight play; the glue does the holding.
 3. **Thickness slots.** The slot your ply slides into snugly confirms the caliper reading.
 
 ## Thickness
 
 - The shell's inside opening is always box + 1.0 mm, because the panel width is drawn from the thickness used to make the files. The lid's outline matches the shell's outside, so regenerate both together.
-- With the default files (made for 3.175): ply of 2.9 leaves the finger tips 0.3 short of the face, and ply of 3.2 leaves them 0.03 proud. Both glue up fine; sand the corners flush.
+- With the default files (made for 3.175): with 2.9 ply the finger tips stand **0.275 proud** of the face (sand them flush); with 3.2 ply they sit 0.025 short. Below about 3.05, regenerate with `--t` (below) for flush corners. The shell's top tabs are drawn to end flush with the lid top for the thickness in the files, so regenerating also keeps them flush.
 - For flush corners, regenerate with the measured thickness (any Mac with Python 3, no installs):
 
 ```bash
@@ -86,7 +86,7 @@ python3 tools/laser_gen.py laser/custom --sheet 609.6x457.2
 ```
 
   The value is width x height in mm. The layout stays in the top-left 12 x 24 in area.
-- **Smaller** (12 x 12): each shell wall (236 x 228) and each lid layer (236 square) fits one per 12 x 12 sheet, so you need 6 sheets.
+- **Smaller** (12 x 12): each shell wall (236 x 234 with tabs) and each lid layer (250 square) fits one per 12 x 12 sheet, so you need 6 sheets.
   1. Open the file in Illustrator (or the laser computer's software).
   2. Window-select one part with its engraving.
   3. Move it to the top-left of a 12 x 12 artboard.
@@ -97,17 +97,18 @@ python3 tools/laser_gen.py laser/custom --sheet 609.6x457.2
 
 ## Cut order for the day
 
-1. Test strip on the sheet-3 board. Measure it and choose the kerf folder (5 minutes of fitting).
-2. Sheet 3 (lid) on the same board, without moving it.
-3. Sheet 1 (shell N and S).
-4. Sheet 2 (shell E and W).
+1. Test strip on the sheet-1 board. Measure it and choose the kerf folder (5 minutes of fitting).
+2. Sheet 1 (shell N and S) on the same board, without moving it.
+3. Sheet 2 (shell E and W).
+4. Sheet 3 (lid).
 5. Optional inside labels (before step 3 or 4: flip that board, run the BACK file, flip it back, then run the front file).
 
 ## Gluing (CA): summary
 
 The full steps are in LASER_ASSEMBLY.md.
 
-- **Glue:** medium or gel CA, in **dots, not a film**. Thin CA wicks into the end grain and runs onto the faces.
+- **Lid laminate: PVA wood glue (recommended).** A thin, even film rolled or spread on L1, then L2 on the dowels and weights on top for 30 minutes. It has open time for a 250 mm frame and doesn't fog. CA alternative: gel or slow-set CA, glued one half at a time (50-odd dots take longer than CA's open time, so the first dots would skin over).
+- **Shell corners: medium or gel CA, in dots, not a film.** Thin CA wicks into the end grain and runs onto the faces.
 - **Optional accelerator:** mist it on the other face for a 5 to 10 s set. It can leave a white bloom on show faces, so use it only inside.
 - **Self-locating joints:** every glued joint is fully located before any glue goes on.
   - The shell corners are finger joints.

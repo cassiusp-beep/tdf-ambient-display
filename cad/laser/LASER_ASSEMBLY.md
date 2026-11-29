@@ -25,7 +25,8 @@ N and S have tabs at the top and bottom corners; E and W have slots there. That 
 
 ## Tools
 
-- Medium or gel CA glue (not thin)
+- PVA wood glue (for the lid laminate) and a scrap card to spread it
+- Medium or gel CA glue, not thin (for the shell corners)
 - Optional: CA accelerator spray
 - Masking tape (a roll)
 - A square (or any factory-cut box corner)
@@ -43,24 +44,24 @@ N and S have tabs at the top and bottom corners; E and W have slots there. That 
 **1. Measure the ply.** Calipers on 3 spots of each sheet; write down the average (expect 2.9 to 3.2).
 ![sheet layout](img/preview_sheet3_lid_L1_L2.png)
 
-**2. Cut the test strip.** Put the sheet-3 board in the laser, top-left corner at home, and run `sheet0_TEST_STRIP_cut_first`.
+**2. Cut the test strip.** Put the sheet-1 board in the laser, top-left corner at home, and run `sheet0_TEST_STRIP_cut_first`.
 ![test strip](img/preview_sheet0_TEST_STRIP_cut_first.png)
 
 **3. Pick the kerf.** Push each finger pair together at 90 deg. Choose the pair that needs firm thumb pressure and shows no gap: 0.15 means use the files in `cad/laser/`, 0.10 means `kerf_0.10/`, 0.20 means `kerf_0.20/`.
 ![finger joint](img/detail_finger_joint.png)
 
-**4. Check the holes.** A printed column peg (on an upper column) should drop into D3.2 with no force; a printed dowel should grip in D3.0. If both are fine, keep the kerf from step 3.
+**4. Check the holes.** A printed column peg (on an upper column) should drop into D3.2 with no force; a printed dowel should slide into D3.0 with slight play (the glue holds it). If both are fine, keep the kerf from step 3.
 ![test strip](img/preview_sheet0_TEST_STRIP_cut_first.png)
 
-**5. Cut sheet 3** (lid L1 and L2) on the same board, without moving it.
-![sheet 3](img/preview_sheet3_lid_L1_L2.png)
-
-**6. Cut sheet 1** (shell N and S) on a new board.
+**5. Cut sheet 1** (shell N and S) on the same board, without moving it.
 ![sheet 1](img/preview_sheet1_hood_N_S.png)
 
-**7. Cut sheet 2** (shell E and W) on a new board.
+**6. Cut sheet 2** (shell E and W) on a new board.
 ![sheet 2](img/preview_sheet2_hood_E_W.png)
-Optional inside labels: before step 6 or 7, flip that board left to right, run its `_BACK_engrave_optional` file (engrave only), flip it back, then run the front file. See LASER_NOTES.md.
+
+**7. Cut sheet 3** (lid L1 and L2) on a new board.
+![sheet 3](img/preview_sheet3_lid_L1_L2.png)
+Optional inside labels: before step 5 or 6, flip that board left to right, run its `_BACK_engrave_optional` file (engrave only), flip it back, then run the front file. See LASER_NOTES.md.
 
 **8. Check off the parts list.** Wipe the smoke off with a barely damp cloth and let it dry.
 ![port labels](img/detail_port_slot_labels.png)
@@ -70,24 +71,24 @@ Optional inside labels: before step 6 or 7, flip that board left to right, run i
 **9. Push the 4 dowels into L1's corner holes**, engraved face up. They should stand up about 2 mm.
 ![L1 with dowels](img/laminate_L1_dowels.png)
 
-**10. Dry fit L2 on top**, k numbers up. Turn L2 until **its 4 hook slots sit over L1's slots** and the N on L2 is over the N on L1. It must drop over the 4 dowels and lie flat. Don't glue yet.
+**10. Dry fit L2 on top**, k numbers up. Turn L2 until **all its slots sit over L1's slots** (4 small hook slots, 8 long tab slots) and the N on L2 is over the N on L1. It must drop over the 4 dowels and lie flat. Don't glue yet.
 ![L2 on L1](img/laminate_L2_on.png)
 
 **11. Dry fit the pair on the box** (walls and upper columns in, no shell): the 4 column pegs drop into the edge holes and the hooks pass through the slots. Every cap should sit centred in its window. Lift it off.
 ![onto the pegs](img/lid_onto_pegs.png)
 
-**12. Lift L2 off and put glue on L1.** Gloves on. Place 3 mm dots on the frame and pin-head dots at the web crossings (blue in the picture), 3 mm in from every edge and hole.
+**12. Lift L2 off and spread glue on L1.** Recommended: a thin, even film of PVA wood glue over the whole frame and webs, kept 2 mm back from every window, slot and hole. (CA option: gel or slow-set CA in the dots shown, one half of the frame at a time: 50-odd dots take longer than CA's open time.)
 ![glue dots on L1](img/glue_dots_L1.png)
 
-**13. Lower L2 over the dowels**, slots over slots, and press it flat. Put the flat board and weights on it for 60 s.
+**13. Lower L2 over the dowels**, slots over slots, and press it flat. Put the flat board and weights on it: 30 minutes for PVA (60 s per half for CA).
 ![L2 on L1](img/laminate_L2_on.png)
 
-**14. Check for squeeze-out.** Look in every window, slot and edge hole (the edge holes must stay clear for the pegs). Wipe anything wet with a toothpick now. Leave it under the weight for 10 minutes.
+**14. Check for squeeze-out.** Look in every window, slot and edge hole (the edge holes must stay clear for the pegs). Wipe anything wet with a damp toothpick now. With CA, also wipe any white fog off the window walls of L2, since they show from above.
 ![laminate](img/laminate_L2_on.png)
 
 ## Shell
 
-**15. Dry fit the 4 walls into a sleeve.** Engraved faces out, port slot at the bottom, E next to N and S (E's tabs go between N's tabs). Check: the S legend and N title read the right way up.
+**15. Dry fit the 4 walls into a sleeve.** Engraved faces out, port slot at the bottom, the 2 top tabs of each wall at the top, E next to N and S (the corner fingers interlock: E's go between N's). Check: the S legend and N title read the right way up.
 ![all four panels](img/hood_step3_all.png)
 
 **16. Tape each outside corner** with 2 or 3 strips of masking tape across the joint. The tape holds the dry fit and also masks the show faces.
@@ -114,11 +115,12 @@ Optional inside labels: before step 6 or 7, flip that board left to right, run i
 **22. Shell on** (ASSEMBLY.md step 11): port slot over the E wall, lower it straight down until it stands on the table.
 ![shell on, port side](img/hood_on_port_side.png)
 
-**23. Lid on:** k numbers up, the N toward the N wall. Lower it flat so the 4 column pegs drop into its edge holes; the hooks pass through the slots. Nothing clicks: it just sits there, with a thin shadow line above the shell.
+**23. Lid on:** k numbers up, the N toward the N wall. Lower it flat: the shell's 8 top tabs come up through the 8 long slots and end flush with the lid top, the 4 column pegs drop into the small edge holes, and the hooks pass through their slots. The slots are 1 mm loose around the tabs on purpose: the pegs locate the lid, the tabs are only for looks. Nothing clicks; there is a thin shadow line between the shell's top edge and the lid.
+![corner close-up](../renders/lid_shell_corner_closeup.png)
 ![lid onto the pegs](img/lid_onto_pegs.png)
 ![closed](../renders/lid_shell_closed.png)
 
-**24. Open the box:** lift the lid straight up, then lift the shell straight up with both hands. Cables can stay plugged in (the slot is open at the bottom). Carry the box by the base, never by the shell.
+**24. Open the box:** lift the lid straight up (7 mm clears the tabs), then lift the shell straight up with both hands. Cables can stay plugged in (the slot is open at the bottom). Carry the box by the base, never by the shell.
 ![shell lift](img/hood_lift_off.png)
 
 ---
@@ -127,7 +129,8 @@ Optional inside labels: before step 6 or 7, flip that board left to right, run i
 
 | Joint | Hand pressure | Gentle handling | Full strength |
 |---|---|---|---|
-| Laminate (gel CA dots) | 60 s under a weight | 10 min | a few hours |
+| Laminate (PVA film, recommended) | 30 min under weights | 1 h | overnight |
+| Laminate (gel or slow CA, one half at a time) | 60 s per half under a weight | 10 min | a few hours |
 | Shell corner (gel CA) | 60 s | 10 min | a few hours |
 | With accelerator | 10 s | 2 min | a few hours |
 

@@ -112,8 +112,8 @@ Settled choices. Do not reopen one without new evidence. Each entry: what, alter
 ## 011 Laser-cut ply shell and lid, 1/8 in plywood (Nov 28, 2026)
 
 - **Decided:** the shell and the top plate are laser-cut from 1/8 in (3.175 mm nominal) plywood at Jacobs on Dec 2 and used in the first build.
-  - **Shell:** a 4-wall finger-jointed box, glued with CA (self-locating), that slides down over the printed walls and stands on the table. The E wall has an open-bottom port slot.
-  - **Lid:** the top plate with the 16 windows. Two ply layers laminated with CA (grain crossed, registered by 4 printed dowels), sitting on top like a case lid. It is **located from the frame by the 4 upper-column pegs**, the same datum as the printed top plate, so the cap-skirt chain is unchanged. No snaps: the wall hooks stay on the walls, unused, and pass through slots in the lid.
+  - **Shell:** a 4-wall finger-jointed box, glued with CA (self-locating), that slides down over the printed walls and stands on the table. The E wall has an open-bottom port slot. 2 top tabs per wall pass up through loose slots in the lid and end flush with its top (the classic laser-cut box look).
+  - **Lid:** the top plate with the 16 windows. Two ply layers laminated with CA (grain crossed, registered by 4 printed dowels), sitting on top like a case lid, 7 mm larger than the shell all round. It is **located from the frame by the 4 upper-column pegs**, the same datum as the printed top plate, so the cap-skirt chain is unchanged. No snaps: the wall hooks stay on the walls, unused, and pass through slots in the lid.
   - **Removal:** lift the lid off, then lift the shell off, and everything is open.
   - **Engraved:** port labels, the data legend (front), title and credit (back), k numbers on the lid, assembly labels on hidden faces.
   - **Unchanged:** the pins, frame, snaps and mechanism stay printed. Files in `cad/laser/`, design in `cad/WAVE_DESIGN.md`.

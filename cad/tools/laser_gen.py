@@ -31,6 +31,10 @@ W = B + 2 * GAP + 2 * T     # hood panel outer width (235.95 at 3.175): inner op
 LID_GAP = 0.4            # ply_lid_gap: hood top edge sits this far under the lid
 H = 124.0 - LID_GAP + 104.0   # hood height 227.6: table (base bottom, z -104) to just under the lid (lid underside z 124)
 NF = 9                   # finger segments per corner (25.3 mm each)
+TAB_W, TAB_U = 20.0, 80.0          # 2 top tabs per wall, centred +-80 from the wall centre
+TAB_H = LID_GAP + 2 * T            # tab rises from the shell top edge to flush with the lid top
+TAB_CLEAR, LID_BAND = 1.0, 6.0     # lid slot clearance per side around a tab; ply outside the slot
+LID = W + 2 * (TAB_CLEAR + LID_BAND)   # lid outline (249.95 at 3.175)
 PORT = (31.0, 81.0, 35.0)   # E port slot: v1, v2 (box frame) and height above the table
 HOOK_U, HOOK_W, HOOK_T, UNDERCUT = 50.0, 8.0, 1.6, 0.6
 PITCH, WIN = 50.0, 47.0  # pin pitch; window = pin_w 44 + 2 x fit_skirt 1.5
@@ -109,6 +113,8 @@ def hood_panel(kind, port=False):
     for i in range(NF):                       # right edge, upwards
         x = W if has(i) else W - T
         pts += [(x, i * seg), (x, (i + 1) * seg)]
+    for cx in (W / 2 + TAB_U, W / 2 - TAB_U):  # top edge, right to left, 2 tabs through the lid
+        pts += [(cx + TAB_W / 2, H), (cx + TAB_W / 2, H + TAB_H), (cx - TAB_W / 2, H + TAB_H), (cx - TAB_W / 2, H)]
     for i in reversed(range(NF)):             # left edge, downwards
         x = 0 if has(i) else T
         pts += [(x, (i + 1) * seg), (x, i * seg)]
@@ -118,8 +124,8 @@ def hood_panel(kind, port=False):
 def top_layer(which):
     """The lid, plate frame, centre origin, +v = N. Both layers have the same outline (= the hood's outer face) and holes:
     16 windows, 4 column-peg holes (these locate the lid on the frame), 4 dowel holes, 4 closed clearance slots for the
-    unused wall hooks. L1 = bottom layer, L2 = top layer."""
-    h = W / 2
+    unused wall hooks, 8 loose slots for the shell's top tabs (1.0 per side). L1 = bottom layer, L2 = top layer."""
+    h = LID / 2
     holes = []
     for r in range(4):
         for c in range(4):
@@ -129,6 +135,10 @@ def top_layer(which):
     for u0 in (-HOOK_U, HOOK_U):
         holes.append(rect(u0 - hw, v_in, u0 + hw, v_out))
         holes.append(rect(u0 - hw, -v_out, u0 + hw, -v_in))
+    a, b_ = B / 2 + GAP - TAB_CLEAR, B / 2 + GAP + T + TAB_CLEAR
+    for c in (-TAB_U, TAB_U):
+        x0, x1 = c - TAB_W / 2 - TAB_CLEAR, c + TAB_W / 2 + TAB_CLEAR
+        holes += [rect(x0, a, x1, b_), rect(x0, -b_, x1, -a), rect(a, x0, b_, x1), rect(-b_, x0, -a, x1)]
     circles = [(0, COL_R, COL_HOLE / 2), (0, -COL_R, COL_HOLE / 2), (COL_R, 0, COL_HOLE / 2), (-COL_R, 0, COL_HOLE / 2)]
     circles += [(sx * DOWEL_R, sy * DOWEL_R, DOWEL_D / 2) for sx in (1, -1) for sy in (1, -1)]
     return rect(-h, -h, h, h), holes, circles
@@ -259,7 +269,7 @@ report += [s2.write(), s2b.write()]
 # ---------------- sheet 3: lid L1 + L2 (L2 turned 90 deg on the board so the two layers' grain crosses)
 s3 = Sheet('sheet3_lid_L1_L2', 'Sheet 3: lid L1 (bottom layer) and L2 (top layer, turned 90 deg for cross grain)')
 for i, which in enumerate(('L1', 'L2')):
-    cx, cy = M + W / 2 + i * (W + 8), M + W / 2
+    cx, cy = M + LID / 2 + i * (LID + 8), M + LID / 2
     rot = 0 if which == 'L1' else 90
     outline, holes, circles = top_layer(which)
     s3.outline(xf(outline, cx, cy, rot))
@@ -280,9 +290,9 @@ for i, which in enumerate(('L1', 'L2')):
             loops, w = text(s_, u, v, 2.5, align='center')
             s3.fills += [xf(l, cx, cy, rot) for l in loops]
 report.append(s3.write())
-# ---------------- sheet 0: test strip, placed in the free strip of sheet 3 so it uses the same board
-s0 = Sheet('sheet0_TEST_STRIP_cut_first', 'Test strip: kerf finger joints, thickness slots, lid peg and dowel holes')
-X0 = M + 2 * W + 8 + 8
+# ---------------- sheet 0: test strip, placed in the free end of sheet 1 so it uses the same board
+s0 = Sheet('sheet0_TEST_STRIP_cut_first', 'Test strip: kerf finger joints, thickness slots, lid peg and dowel holes (on the sheet-1 board)')
+X0 = M + 2 * W + 8 + 8   # free end of the sheet-1 board, right of the shell N and S walls
 s0.txt('TEST STRIP: cut this first', X0, SH - M - 4, 3.0)
 y = SH - M - 14
 for kv in (0.10, 0.15, 0.20):    # finger pair: A has tabs on segments 0 and 2, B on segment 1; push together at 90 deg
