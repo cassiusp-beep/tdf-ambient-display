@@ -30,18 +30,18 @@ ESP32 + web API, displayed through light, water or movement, museum quality. Wor
 - [x] Full brief pasted into `PROJECT_BRIEF.md` (Nov 27)
 - [x] Pick the display concept: mechanical diagonal wave box, speed is the data (Nov 27; spec in `cad/WAVE_DESIGN.md`, DECISIONS 003 to 006)
 - [x] Turn on the Fusion MCP: open Fusion, Preferences > General > API > Fusion MCP Server, then give Claude the address it shows
-- [x] Checked out the Jacobs store cart (Nov 27) ($29.45: NEMA-17, A4988, 12 V 1 A adapter, inline 5.5 x 2.1 mm jack); pick up Tue Dec 2 (off campus until then)
+- [x] Checked out the Jacobs store cart (Nov 27) ($29.45: NEMA-17, A4988, 12 V 1 A adapter, inline 5.5 x 2.1 mm jack); pick up Wed Dec 2 (off campus until then)
 - [x] Ordered Nov 27: **8 mm x 300 mm round linear rod** (2-pack, 1 spare) and 2 x 608 bearings. Cams, spacers and gear lock together with printed teeth (no D-shaft, no filing); the shell uses printed snap tabs (no magnets); no inserts, nuts or set screws
 - [ ] Lube: PTFE dry lube or white lithium grease. Check Jacobs on Dec 2 (any hardware store or bike shop also has it). Light coat on cam rims, bar undersides and pin stems
 - [x] M3 socket screw kit ordered Nov 27 (M3x6 to 30, hex key, washers). Motor uses 4 x M3x8 + flat washers; screw length = plate thickness + 3 to 4 mm, never deeper (NEMA-17 holes are about 4.5 mm)
 - [x] Capacitor kit ordered Nov 27 (ALLECIN). Use the **100 uF 25 V** slot (bottom row, first), NOT the 100 uF 16 V one. Do not power the A4988 without it
 - [x] Modelled everything in Fusion (Nov 27): coupon, full 4x4 box, gears; simulation PASSED (no collisions over a full turn, gears mesh with backlash, 50x torque margin). Fusion "Wave Box" + `cad/wave_box.f3d`
 - [x] **Printed-joinery redesign passed independent review (Nov 28).** All 18 plates in `cad/print/3_plates/` are cleared to print (see PLATES.md). Fits are tuned by coupon 1 on Dec 2; if off, reprint only the guide plates (P09, P10)
-- [ ] **Tue Dec 2**: measure coupon 1 (reprint only the two plates if the fit is off), assemble one wave line by hand, then all 7, then on the motor
+- [ ] **Wed Dec 2**: measure coupon 1 (reprint only the two plates if the fit is off), assemble one wave line by hand, then all 7, then on the motor
 - [x] Firmware (done Nov 27, reviewed PASS): A4988 STEP/DIR speed tiers (start: slow 2 rpm, okay 6 rpm, FAST 20 rpm at the shaft), non-blocking; set the A4988 current limit to about 0.35 A first
 - [x] Data source picked Nov 27: **iNaturalist observations per minute, worldwide** (DECISIONS 010)
   - [x] Firmware written Nov 27 (builds clean, not yet on the board): NTP time, https count over the last 30 min, tiers slow < 100, okay 100 to 120, FAST > 120 per minute (hysteresis 2), NeoPixel previews the tiers in colour (blue-teal, green, amber; breath 6 s, 3 s, 1 s)
-  - [ ] **Tue Dec 2:** flash and watch Serial on Berkeley-IoT: `[AD] clock: synced`, then `[AD] fetch: HTTP 200` and `[AD] iNat: ... obs/min ... -> tier` every minute. If https fails there (HTTP -1 or connection refused), report it before the demo. Note the heap and "stack left" numbers
+  - [ ] **Wed Dec 2:** flash and watch Serial on Berkeley-IoT: `[AD] clock: synced`, then `[AD] fetch: HTTP 200` and `[AD] iNat: ... obs/min ... -> tier` every minute. If https fails there (HTTP -1 or connection refused), report it before the demo. Note the heap and "stack left" numbers
 - [x] Firmware showcase fixes from the Nov 27 review: hung-fetch watchdog, softer stale transition, pin dependency versions
 - [ ] Fabrication: fit coupon, enclosure (3D-printed body, laser-cut faces, heat-set inserts [C24]), museum-quality finish
 - [ ] Journal W6 E1 (Tue Nov 24, Othermill PCB milling demo [C25]): say what you did that session, add media

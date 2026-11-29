@@ -47,7 +47,7 @@ For a fresh Claude Code session picking up this project, especially more **CAD w
 - No em dashes anywhere. Never print or commit `include/secrets.h`. Never invent results or photos for the journal.
 
 ## Dates
-- **Tue Dec 2:** the human is back on campus. Pick up prints and the Jacobs order (NEMA-17, A4988, 12 V adapter, jack), measure coupon 1, assemble one line, then all 7, then wire the motor. A separate chat walks through `docs/ASSEMBLY.md` and `docs/WIRING.md`.
+- **Wed Dec 2:** the human is back on campus. Pick up prints and the Jacobs order (NEMA-17, A4988, 12 V adapter, jack), measure coupon 1, assemble one line, then all 7, then wire the motor. A separate chat walks through `docs/ASSEMBLY.md` and `docs/WIRING.md`.
 - **Thu Dec 3:** working prototype demo.
 - **Tue Dec 8:** critique and Jacobs Design Showcase, Jacobs 310, 12:00 to 3:30 pm, **arrive 11:00**. Remove the home Wi-Fi from `secrets.h` first.
 - **Tue Dec 15:** documentation due: demo video with API proof, portfolio pages PDF, project files, journal export, and a diagrammatic analysis (not Fritzing).

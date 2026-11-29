@@ -1,6 +1,6 @@
 # Wave box motor: wiring and first power
 
-For Tue Dec 2, with the parts in hand. Read the whole guide once, then follow the steps in order.
+For Wed Dec 2, with the parts in hand. Read the whole guide once, then follow the steps in order.
 
 **Never connect or disconnect the motor while the 12 V adapter is plugged in. It can destroy the driver.**
 

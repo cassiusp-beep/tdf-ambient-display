@@ -1,6 +1,6 @@
 # Wave box: mechanical assembly (printed-joinery design)
 
-This guide is for the bench on Tue Dec 2. Work through it in order, and tell the Claude chat after each numbered section (and right away if anything binds or doesn't fit). Electronics are in [WIRING.md](WIRING.md); this guide only sends you there at step 10.
+This guide is for the bench on Wed Dec 2. Work through it in order, and tell the Claude chat after each numbered section (and right away if anything binds or doesn't fit). Electronics are in [WIRING.md](WIRING.md); this guide only sends you there at step 10.
 
 **Laser-cut ply (DECISIONS 011):** the lid (the top plate with the 16 windows) and the shell are now cut from 1/8 in plywood on Dec 2, not printed. Cutting and gluing them is in **[cad/laser/LASER_ASSEMBLY.md](../cad/laser/LASER_ASSEMBLY.md)** (its steps 1 to 21; this guide's step 11 is its steps 22 to 24). The lid just sits on top, located by the 4 column pegs; the shell slides down over the walls. Lift the lid off, then the shell, and everything is open. The printed top plate and shell (P11, P15 to P18) remain as an optional fallback.
 

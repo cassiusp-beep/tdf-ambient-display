@@ -281,11 +281,11 @@ These are assembly colours in CAD only. The pins' finished look (a colour gradie
 
 ## Build order (each step must pass before the next)
 
-The human is off campus until **Tue Dec 2** but can send prints remotely, so everything prints before Dec 2 and gets checked on Dec 2. **Fit clearance lives only in the plate holes** (pins, cams and bars are printed at nominal size), so if coupon 1 shows the fit is wrong, only `Guide_Plate_Lower` and `Guide_Plate_Upper` are reprinted, not 16 pins.
+The human is off campus until **Wed Dec 2** but can send prints remotely, so everything prints before Dec 2 and gets checked on Dec 2. **Fit clearance lives only in the plate holes** (pins, cams and bars are printed at nominal size), so if coupon 1 shows the fit is wrong, only `Guide_Plate_Lower` and `Guide_Plate_Upper` are reprinted, not 16 pins.
 
 1. **Now (remote):** model everything in Fusion: coupon 1, the module test rig, the full mechanism. Export print plates.
 2. **Now (remote print):** coupon 1, plus all pins, cams, bars, gears and frame parts at nominal size, plus the plates at the middle clearance (`fit_pin` 0.3).
-3. **Tue Dec 2, campus:** collect the prints and the Jacobs order. Measure coupon 1. If 0.3 is wrong, change `fit_pin` and reprint only the two guide plates (fast). Press the 608s into the full-box bearing blocks, slide the shaft through, and fit a **collar outboard of each bearing** (raised face against the inner race, set screw on the rod). Assemble **one line first, in the full box's own frame** (cam 3, bar 3, 4 pins; no separate rig frame) and turn it by hand: smooth for 10 minutes, no binding at any angle. Then all 7 lines, by hand, then on the NEMA-17. Wire the A4988 with its capacitor.
+3. **Wed Dec 2, campus:** collect the prints and the Jacobs order. Measure coupon 1. If 0.3 is wrong, change `fit_pin` and reprint only the two guide plates (fast). Press the 608s into the full-box bearing blocks, slide the shaft through, and fit a **collar outboard of each bearing** (raised face against the inner race, set screw on the rod). Assemble **one line first, in the full box's own frame** (cam 3, bar 3, 4 pins; no separate rig frame) and turn it by hand: smooth for 10 minutes, no binding at any angle. Then all 7 lines, by hand, then on the NEMA-17. Wire the A4988 with its capacitor.
 4. **Thu Dec 3: prototype demo** (it does not have to be finished). Fallback: one wave line on the motor at all three speeds.
 5. Dec 4 to 7: enclosure and finish (3D-printed body, laser-cut faces, heat-set inserts [C24]), pin colour wrap, final data source, 1-hour run at FAST. **Showcase Tue Dec 8**, arrive 11:00.
 

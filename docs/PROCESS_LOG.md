@@ -8,7 +8,7 @@ A running, dated log of the Ambient Display concept, CAD and electronics work. T
 - **W7 E1 (electronics, Tue Dec 1):** Motor and electronics, and Firmware and wiring (speed tiers, A4988 STEP/DIR). Add real wiring photos and serial or motor results on the day.
 - Never add a photo, measurement or result that does not exist yet. TODO lines below say what is missing.
 
-Key dates: off campus until Tue Dec 2 (remote printing only), prototype demo Thu Dec 3 [C24], showcase Tue Dec 8 [C25], documentation due Tue Dec 15.
+Key dates: off campus until Wed Dec 2 (remote printing only), prototype demo Thu Dec 3 [C24], showcase Tue Dec 8 [C25], documentation due Tue Dec 15.
 
 ---
 
@@ -73,7 +73,7 @@ Written Nov 27. **Nothing has run on hardware yet.** The builds compile (3 confi
   - set the current limit before the motor is connected (Vref 0.19 V for an R068 board, 0.28 V for R100)
   - check the coil pairs read about 34 ohm
   - follow the power-on order
-- TODO (Tue Dec 2, Cassius): wire it, set Vref, run `motortest`, then record real step rates, whether the motor stalls at FAST, and what the serial log says. Add a wiring photo and a clip.
+- TODO (Wed Dec 2, Cassius): wire it, set Vref, run `motortest`, then record real step rates, whether the motor stalls at FAST, and what the serial log says. Add a wiring photo and a clip.
 
 ### Data source (W7 E1, DECISIONS 010)
 
@@ -97,7 +97,7 @@ Evidence for the thresholds: historical counts in 15 min windows, noon to 3:30 p
 
 All three afternoons rise through the showcase hours (12:00 to 3:30 pm). A visitor would likely see slow or okay early and FAST by about 3 pm.
 
-One live check from my laptop (Fri Nov 27, 9:28 pm Pacific): 3563 observations in the last 30 min, which is 118.8 per minute (okay). Nothing has run on the board yet. TODO (Tue Dec 2, Cassius): flash it on Berkeley-IoT, confirm the https fetch works there, and save a serial log.
+One live check from my laptop (Fri Nov 27, 9:28 pm Pacific): 3563 observations in the last 30 min, which is 118.8 per minute (okay). Nothing has run on the board yet. TODO (Wed Dec 2, Cassius): flash it on Berkeley-IoT, confirm the https fetch works there, and save a serial log.
 
 ### Fusion setup (W7 E2, DECISIONS 005)
 
@@ -195,8 +195,8 @@ I order after reviewing the CAD:
 
 ### Next
 
-- Review the CAD, then place the order and send prints remotely before Tue Dec 2.
-- Tue Dec 2 (the one build day): measure coupon 1, assemble one line by hand, then all 7, then on the motor.
+- Review the CAD, then place the order and send prints remotely before Wed Dec 2.
+- Wed Dec 2 (the one build day): measure coupon 1, assemble one line by hand, then all 7, then on the motor.
 - Thu Dec 3: prototype demo.
 
 ---
