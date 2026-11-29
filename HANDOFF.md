@@ -16,7 +16,7 @@ For CAD changes, use this instead:
 |---|---|
 | Concept | Mechanical diagonal wave: 4 x 4 pins, one camshaft with 7 round eccentric cams, a NEMA-17 through 2:1 gears. The data sets the speed: slow (30 s per wave), okay (10 s), FAST (3 s). DECISIONS 003 to 008 |
 | Data source | **iNaturalist observations per minute, worldwide** (DECISIONS 010). One keyless https request a minute counts observations over a 30 min window that ends 2 min ago. Time comes from NTP, with the HTTP Date header as fallback. Tiers: slow < 100, okay 100 to 120, FAST > 120 per minute. On home Wi-Fi it fetched HTTP 200 and read 158 obs/min, so FAST |
-| Firmware | Done. Flashed Nov 28, reviewed PASS. LED preview: slow blue-teal, okay green, FAST orange (255, 45, 0), breathing with periods of 6 s, 3 s and 1 s. Motor tiers (FastAccelStepper, A4988) are non-blocking. A 3-hour soak test was recording on the night of Nov 28; **result pending**. Not yet checked on Berkeley-IoT: https and NTP |
+| Firmware | Done. Flashed Nov 28, reviewed PASS. LED preview: slow blue-teal, okay green, FAST orange (255, 45, 0), breathing with periods of 6 s, 3 s and 1 s. Motor tiers (FastAccelStepper, A4988) are non-blocking. 3-hour soak test **PASSED (Nov 28, 6 pm to 9 pm, home Wi-Fi): 180 of 180 fetches HTTP 200, no Wi-Fi drops, restarts or parse failures; free heap steady about 191 KB, low-water settled at about 127 KB after the first hour; stack left 8.2 KB; fetch median 1.2 s (2 slow at about 10 s, still OK); 142 to 183 obs/min, FAST**. Not yet checked on Berkeley-IoT: https and NTP |
 | Fusion model | "Wave Box" in Fusion's Default Project (saved), plus `cad/wave_box.f3d` (may be older than the cloud copy; re-export after changes). Browser: `Wave_Box`, with hidden `Coupon_1` and `_Archive_Rig`. A "Wave Box upright" named view exists. The printed `Top_Plate` and `Shell` are hidden, not deleted. 115 user parameters, fit values first |
 | Simulation | **Passed.** Gears: 36 positions, 0 collisions, real backlash. Full turn: 24 positions, all parts, 0 collisions, with the shell on too; measured = expected to 0.000 mm; torque margin 50x. Ply case: 0 interference, cam heights exact. Data in `cad/sim/` |
 | Printed joinery | Passed independent review (DECISIONS 009) after several fix rounds: dog-tooth cams that phase themselves, snap latches, closed pin caps, double-D stems, no upper wall ledges, printed mesh gauge, cone-tipped pegs. No heat-set inserts, nuts, set screws, collars or magnets |
@@ -30,7 +30,6 @@ For CAD changes, use this instead:
 ## In progress
 
 - **Wed Dec 2, the one build day on campus.** Follow the Dec 2 checklist in `TODO.md`. The walkthrough chat uses `docs/ASSEMBLY.md`, `docs/WIRING.md` and `cad/laser/LASER_ASSEMBLY.md`.
-- **Soak test:** 3 hours, recording the night of Nov 28. Check the serial log and write the result into `TODO.md`.
 - **Printing:** the 11 plates on one printer, about 47 h. Coupon P01 first; it decides whether the other fits need changing.
 
 ## Open decisions (the human's)

@@ -49,7 +49,7 @@ ESP32 + web API, displayed through light, water or movement, museum quality. Wor
 
 ### Open
 
-- [ ] **Soak test:** 3 hours, recording the night of Nov 28. Write the result here (did it stay up, did the fetch keep returning HTTP 200)
+- [x] **Soak test PASSED (Nov 28, 6 pm to 9 pm, home Wi-Fi): 180 of 180 fetches HTTP 200, no Wi-Fi drops, restarts or parse failures; free heap steady about 191 KB, low-water settled at about 127 KB after the first hour; stack left 8.2 KB; fetch median 1.2 s (2 slow at about 10 s, still OK); 142 to 183 obs/min, FAST**
 - [ ] Berkeley-IoT check (Wed Dec 2): https and NTP are not yet confirmed there (see the Dec 2 checklist)
 - [ ] Print the 11 plates (about 47 h, one printer). Coupon P01 first (was printing Nov 28); then P02, which is 17 h, so start it overnight
 - [ ] Fabrication: fit coupon 1, assemble the wave box, laser-cut ply shell and lid (DECISIONS 011), museum-quality finish. No heat-set inserts (DECISIONS 009)
@@ -83,5 +83,5 @@ Dec 2 is the one build day on campus (until then, remote printing only). Thu Dec
 - [ ] Assemble one wave line by hand (`docs/ASSEMBLY.md`), then all 7
 - [ ] Wire the motor (`docs/WIRING.md`). Set the A4988 current limit to about 0.35 A first
 - [ ] Firmware on Berkeley-IoT: flash, then watch Serial for `[AD] clock: synced`, `[AD] fetch: HTTP 200` and `[AD] iNat: ... obs/min ... -> tier` each minute. Confirm https and NTP. If https fails (HTTP -1 or connection refused), report it before the demo. Note the heap and "stack left" numbers
-- [ ] Log the Nov 28 soak test result (see Project 2 above)
+- [x] Log the Nov 28 soak test result (see Project 2 above)
 - [ ] **Power plan:** Feather on USB-C (USB wall charger or the kit's 5 V battery bank) and the 12 V adapter only to the A4988. The kit's 5 V 2 A AC/DC adapter [C15, slide 19] is an option for the Feather, but **never let a 12 V plug reach the Feather**: both bricks may use 5.5 x 2.1 mm plugs, so label them
