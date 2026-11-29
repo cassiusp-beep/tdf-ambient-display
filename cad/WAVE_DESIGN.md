@@ -4,6 +4,43 @@ A 9 x 9 in box with a 4 x 4 grid of square pins that rise and fall in a **diagon
 
 Anyone modelling this in Fusion (the human by hand, or Claude through the Fusion MCP) builds from this file. If a value changes in Fusion, change it here too.
 
+## Laser-cut ply lid and shell (Nov 28, 2026; DECISIONS 011): read this first
+
+The top plate becomes a **lid** and the shell a **4-wall ply box**. Both are cut from **1/8 in (3.175 mm nominal) plywood** on Dec 2. Everything else (pins, frame, snaps, mechanism) is unchanged PLA.
+
+Fusion components, both appearance **WAVE_ply** (light wood):
+- `Laser_Lid`: bodies `Lid_L1_bottom`, `Lid_L2_top`, `Lid_dowel_1..4`.
+- `Laser_Shell`: bodies `Shell_N`, `Shell_S`, `Shell_E_port`, `Shell_W`.
+
+Each has a vertical as-built slider from its seated position (`Laser_Lid_lift`, `Laser_Shell_lift`, 0 to 300 mm, positive = up), so you can drag the lid up first, then the shell. The printed `Top_Plate` and `Shell` are hidden, not deleted, and stay as an optional fallback.
+
+Cut files are in `cad/laser/` (made by `cad/tools/laser_gen.py`). Fabrication and gluing: `cad/laser/LASER_NOTES.md` and `LASER_ASSEMBLY.md`. Pictures:
+- `cad/renders/lid_shell_closed.png`
+- `lid_shell_exploded.png`
+- `lid_shell_section.png`
+- `lid_shell_section_detail.png`
+
+| Item | Design | Parameters |
+|---|---|---|
+| Ply thickness | One parameter for the sheet. Real 1/8 in ply is about 2.9 to 3.2: **measure with calipers** and pass the real value to `laser_gen.py --t` | `ply_t` 3.175 |
+| Shell | A 4-wall sleeve, finger-jointed and glued with CA (self-locating). It stands on the table and slides down over the printed walls with 0.5 clear per side, so the inside is box + 1.0 whatever the real thickness. Height 227.6: table to 0.4 under the lid. 9 finger segments of 25.3 per corner: N/S panels carry tabs on the even segments, E/W on the odd. No clips | `ply_gap` 0.5, `ply_lid_gap` 0.4, outer `box_outer + 2 ply_gap + 2 ply_t` (235.95) |
+| Port | The E wall of the shell has an **open-bottom slot**, v 31 to 81, 35 high. It covers the wall port (v 32 to 80, z -90 to -70) and the jack, and slides past plugged-in cables. Engraved "USB-C BOARD" (left) and "12V MOTOR" (right) | `ply_port_v1` 31, `ply_port_v2` 81, `ply_port_h` 35 |
+| Lid | Two ply layers glued into one 6.35 laminate, outline = the shell's outer face (235.95 square), sitting on top like a case lid. Its underside rests on the printed wall tops and the upper column tops (z 124, the old top-plate datum). The shell's top edge is 0.4 lower, a visible reveal, so the lid never rocks on the shell. Both layers are identical: 16 windows 47 (webs 3.0), 4 column-peg holes Ø3.2 at 101.6, 4 dowel holes Ø3.0 at (±106, ±106), and 4 closed clearance slots 9.6 x 3.2 for the wall hooks. **No snaps** | `ply_dowel_d` 3, `ply_dowel_r` 106 |
+| Lid location (chain 4) | The lid is located **from the frame**, by the 4 upper-column pegs (Ø3, 3 tall) in its Ø3.2 holes. That's the same datum and the same `fit_col_peg` 0.1 as the printed top plate, so chain 4 (2.2 cap skirt) is unchanged: registration 0.65, margin 0.12. Laser hole positions (±0.1) are better than print (±0.15). Locating from the shell would add the shell-to-wall gap (0.5) and the finger-joint stack, so it was rejected | `col_peg_l` 3, `fit_col_peg` 0.1 |
+| What the lid no longer does | It doesn't clamp anything. The upper guide plate stays down by its own weight (1.3 N against about 0.05 N of stem friction). The upper columns are pegged at both ends, and the lid's weight (about 0.8 N, 83 g) sits on them and the walls. The walls are held by the base rabbet, the tongues and the shell around them | |
+| Wall hooks | Left on the walls (no reprint), unused. They pass through the lid's slots with 0.5 to 0.8 clearance; the beam tops (129.6) stay below the lid top (130.35) | unchanged |
+| Laminate | Two layers because the 3 mm webs between the 47 windows are fixed by the pin pitch. A single 1/8 in layer gives 3 x 3.2 webs that snap across the grain, and a 236 mm frame that warps. Two layers with crossed grain (L2 is turned 90 deg on the sheet) give each web one long-grain layer, 6.35 of depth, and a flat lid. The 4 printed dowels 2.85 x 5 (`ply_dowel_x6.stl`, on P02) align the layers before gluing; they are shorter than any laminate (5.8 to 6.4), so they never stand proud | |
+| Engraving | S (front): "iNaturalist observations per minute" / "slow < 100    okay 100 to 120    FAST > 120". N (back): "Wave Box" / "Cassius Palacio, TDF PhysComp, Dec 2026". E: the port labels. Lid top (L2): small k0..k6 and N. L1 glue face (hidden): "L1 BOTTOM LAYER", "glue face up, N edge at top", N. Optional inside labels on the shell (N BACK, S FRONT, E PORT SIDE, W LEFT, INSIDE, this side up + arrow) are in the `_BACK_engrave_optional` files. Engraving is in the cut files only, not modelled in Fusion | |
+| Kerf | Every cut is offset by kerf/2 (outlines out, holes in). The default is `ply_kerf` 0.15; files for 0.10 and 0.20 are in `cad/laser/kerf_0.10/` and `kerf_0.20/`. Pick one from the test strip | `ply_kerf` 0.15 |
+
+**Checks (Nov 28):**
+- Static check: 75 bodies, 0 interference.
+- Lid lowered from 40 mm onto the column pegs: clear at every height. The hooks pass through the slots.
+- Shell lifted 0 to 240 mm after the lid is off: clear at every height, including the jack passing through the slot.
+- Full sweep 0 to 345 deg with the lid and shell: 0 interference, cam heights exact.
+- The 2D cut geometry matches the Fusion bodies: lid layer 63960.6 mm3 both ways; shell total 667284.4.
+- Data: `cad/sim/ply_check.json`, `sweep_lid.csv`.
+
 ## Printed-joinery redesign (Nov 28, 2026; DECISIONS 009): read this first
 
 This section supersedes anything below about heat-set inserts, set screws, shaft collars, screws through the base, corner posts, the phasing card and shell magnets. Those notes stay below only as history. Fusion document: "Wave Box", component `Wave_Box`.
@@ -27,8 +64,8 @@ Nothing else.
 | Caps in windows | Cosmetic, a closed box: the cavity is a cut around the stem, so every side wall is solid; it prints cap-down with the open end up, so there's no internal ceiling. Windows stay 47 (`pin_w` + 2 `fit_skirt`, webs exactly 3.0) and the cap is `pin_cap_w` **42.6**, so the effective skirt is 2.2 per side | `pin_cap_w` 42.6, `fit_skirt` 1.5 (window), `fit_dflat` 0.15 |
 | Bearing blocks and motor mount to base | Two cantilever snap tabs each, down through slots in the base. The barbs catch at `tab_catch` 2.5 above the base bottom; the underside recesses are `base_recess` **2.8** deep, so there's 0.3 of latch allowance (base web 3.2). Release from below. Both blocks register to the base slots. The mount tab stays 3.0 wide (the mount plate is only 5 thick) | `tab_t` 2.4 (mount 2.0), `tab_root` 12, `snap_undercut` 0.6, `fit_slot` 0.15, `tab_catch` 2.5, `base_recess` 2.8 |
 | Walls | Sit 2 deep in a base rabbet (0.3 clear). **Only the lower ledges remain** (the upper ledges were removed so both plates drop in from the top; the upper plate rests on the lower columns only). The E/W walls end 0.3 short of the N/S walls, with full-height tongues (2 x 2) in N/S grooves (0.3 clear) | `rabbet_d` 2, `tongue_t` 2, `tongue_l` 2, `fit_frame` 0.3 |
-| Top plate | Snaps onto 4 hooks rising from the N/S walls. The beam is 1.6 x 8 and **flush with the wall's outer face**, so it prints on the bed with no supports. The barb is on its inner face, catch 14 from the root. The top plate has an open notch at its edge for each hook (beam + 0.15 inside, open outside, so the beam can flex outward), and the barb recess floor is 0.3 below the catch (latch allowance). It all sits under the shell lip. Release: push each barb outward from above | `hook_t` 1.6, `hook_w` 8, `hook_root_z` 114, `hook_u` 50, `snap_undercut` 0.6, `latch_allow` 0.3 |
-| Shell panels | Each panel hangs on its top lip over the top plate edge. 2 snap tongues per panel (12 x 22, U-slot in the panel) have barbs that click into 1 mm pockets in the wall's outer face. A finger notch at each tongue tip pulls it out to lift the panel off | `tongue_w` 12, `tongue_len` 22, `shell_snap_off` 60, `snap_undercut` 0.6 |
+| Top plate | (Now the laser-cut ply lid, located by the column pegs; see the section above. The hooks stay on the walls, unused.) The printed fallback snaps onto 4 hooks rising from the N/S walls. The beam is 1.6 x 8 and **flush with the wall's outer face**, so it prints on the bed with no supports. The barb is on its inner face, catch 14 from the root. The top plate has an open notch at its edge for each hook (beam + 0.15 inside, open outside, so the beam can flex outward), and the barb recess floor is 0.3 below the catch (latch allowance). It all sits under the shell lip. Release: push each barb outward from above | `hook_t` 1.6, `hook_w` 8, `hook_root_z` 114, `hook_u` 50, `snap_undercut` 0.6, `latch_allow` 0.3 |
+| Shell panels | (Optional printed fallback; the ply shell replaces it.) Each panel hangs on its top lip over the top plate edge. 2 snap tongues per panel (12 x 22, U-slot in the panel) have barbs that click into 1 mm pockets in the wall's outer face. A finger notch at each tongue tip pulls it out to lift the panel off | `tongue_w` 12, `tongue_len` 22, `shell_snap_off` 60, `snap_undercut` 0.6 |
 | Motor | 4 x M3 x 8 into the motor, through slots 3.4 x 6.4 in the mount plate (pilot hole 23 x 26), ±1.5 along the centre distance. The height is set **before the pinion goes on** (the pinion covers the screw heads), using the printed **mesh gauge** (`Mesh_Gauge`, 5 thick). The gauge is pinched between the underside of the 60T hub and the top of the bare motor shaft, and sets the centre distance to 67.8 (nominal 67.5 + 0.3 bias) | `motor_adj` 1.5, `gauge_bias` 0.4 (saddle centres; 0.3 net), `gear_backlash` **0.25**, pinion D-bore `fit_pinion` 0.05, `motor_shaft_flat` 4.5 |
 | Electronics bay | Under the parent `Electronics`, in the NE corner on the base (see below) | |
 
@@ -222,7 +259,7 @@ Assign these appearances in Fusion so the model reads like the build instruction
 | 5 | 2 | Indigo | `Cam_5`, `Bar_5`, 2 pins |
 | 6 | 1 | Violet | `Cam_6`, `Pin_3_3` |
 
-Drive train and structure: `Gear_Stepper` (pinion) **white**, `Gear_Shaft` **black**, `Shaft` and `Bearing_*` **steel grey**, `Box`, `Top_Plate`, `Guide_Plate_Lower`, `Guide_Plate_Upper`, `Bearing_Block_*`, `Coupon_1`, `Rig_*` **neutral light grey**, `Stepper_NEMA17` and `Feather` as imported or simple placeholder bodies.
+Drive train and structure: `Gear_Stepper` (pinion) **white**, `Gear_Shaft` **black**, `Shaft` and `Bearing_*` **steel grey**, `Box`, `Top_Plate`, `Guide_Plate_Lower`, `Guide_Plate_Upper`, `Bearing_Block_*`, `Coupon_1`, `Rig_*` **neutral light grey**, `Laser_Lid` and `Laser_Shell` **WAVE_ply light wood** (the real ply), `Stepper_NEMA17` and `Feather` as imported or simple placeholder bodies.
 
 These are assembly colours in CAD only. The pins' finished look (a colour gradient wrap showing height) is a separate design layer, decided later.
 

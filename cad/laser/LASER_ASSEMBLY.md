@@ -1,0 +1,143 @@
+# Ply shell and lid: cut, glue, fit (first-timer guide)
+
+One action per step. Pictures are in `img/`. Part names match what is engraved on the parts. Laser settings, files and kerf choices: [LASER_NOTES.md](LASER_NOTES.md). The rest of the box: [docs/ASSEMBLY.md](../../docs/ASSEMBLY.md) (its step 11 points back here, to steps 22 to 24).
+
+How it fits together: the **shell** (4 ply walls) slides down over the printed box and stands on the table. The **lid** (the top plate with the 16 windows, two ply layers) sits on top, dropped onto the 4 printed column pegs. To open the box, lift the lid, then the shell. See `../renders/lid_shell_exploded.png` and `../renders/lid_shell_section_detail.png`.
+
+![lift-off order](../renders/lid_shell_exploded.png)
+
+Time: about 40 min at the laser, 30 min gluing, 10 min waiting.
+
+## Parts checklist
+
+| Part | How to recognise it | From |
+|---|---|---|
+| **L1 BOTTOM LAYER** (lid) | square frame with 16 windows; engraved "L1 BOTTOM LAYER" | sheet 3 |
+| **L2** (lid top layer) | the same frame with small k0 to k6 and N engraved | sheet 3 |
+| **N  BACK** shell wall | "Wave Box" and the credit engraved near the bottom | sheet 1 |
+| **S  FRONT** shell wall | the "iNaturalist observations per minute" legend | sheet 1 |
+| **E  PORT SIDE** shell wall | open slot at the bottom, "USB-C BOARD" and "12V MOTOR" | sheet 2 |
+| **W  LEFT** shell wall | plain | sheet 2 |
+| Ply dowels | 6 small printed pins 2.85 x 5 (4 needed) | print plate P02 |
+| Test strip pieces | small pieces labelled k 0.10 / 0.15 / 0.20 and T 2.9 to 3.2 | test strip file |
+
+N and S have tabs at the top and bottom corners; E and W have slots there. That is how the corners interlock.
+
+## Tools
+
+- Medium or gel CA glue (not thin)
+- Optional: CA accelerator spray
+- Masking tape (a roll)
+- A square (or any factory-cut box corner)
+- Sandpaper, 150 and 220 grit
+- Calipers
+- Toothpicks and paper towel
+- A flat board or a big book, plus a weight (more books)
+- Acetone or CA debonder, for mistakes
+- Nitrile gloves (CA bonds skin in seconds)
+
+---
+
+## At the laser
+
+**1. Measure the ply.** Calipers on 3 spots of each sheet; write down the average (expect 2.9 to 3.2).
+![sheet layout](img/preview_sheet3_lid_L1_L2.png)
+
+**2. Cut the test strip.** Put the sheet-3 board in the laser, top-left corner at home, and run `sheet0_TEST_STRIP_cut_first`.
+![test strip](img/preview_sheet0_TEST_STRIP_cut_first.png)
+
+**3. Pick the kerf.** Push each finger pair together at 90 deg. Choose the pair that needs firm thumb pressure and shows no gap: 0.15 means use the files in `cad/laser/`, 0.10 means `kerf_0.10/`, 0.20 means `kerf_0.20/`.
+![finger joint](img/detail_finger_joint.png)
+
+**4. Check the holes.** A printed column peg (on an upper column) should drop into D3.2 with no force; a printed dowel should grip in D3.0. If both are fine, keep the kerf from step 3.
+![test strip](img/preview_sheet0_TEST_STRIP_cut_first.png)
+
+**5. Cut sheet 3** (lid L1 and L2) on the same board, without moving it.
+![sheet 3](img/preview_sheet3_lid_L1_L2.png)
+
+**6. Cut sheet 1** (shell N and S) on a new board.
+![sheet 1](img/preview_sheet1_hood_N_S.png)
+
+**7. Cut sheet 2** (shell E and W) on a new board.
+![sheet 2](img/preview_sheet2_hood_E_W.png)
+Optional inside labels: before step 6 or 7, flip that board left to right, run its `_BACK_engrave_optional` file (engrave only), flip it back, then run the front file. See LASER_NOTES.md.
+
+**8. Check off the parts list.** Wipe the smoke off with a barely damp cloth and let it dry.
+![port labels](img/detail_port_slot_labels.png)
+
+## Lid laminate
+
+**9. Push the 4 dowels into L1's corner holes**, engraved face up. They should stand up about 2 mm.
+![L1 with dowels](img/laminate_L1_dowels.png)
+
+**10. Dry fit L2 on top**, k numbers up. Turn L2 until **its 4 hook slots sit over L1's slots** and the N on L2 is over the N on L1. It must drop over the 4 dowels and lie flat. Don't glue yet.
+![L2 on L1](img/laminate_L2_on.png)
+
+**11. Dry fit the pair on the box** (walls and upper columns in, no shell): the 4 column pegs drop into the edge holes and the hooks pass through the slots. Every cap should sit centred in its window. Lift it off.
+![onto the pegs](img/lid_onto_pegs.png)
+
+**12. Lift L2 off and put glue on L1.** Gloves on. Place 3 mm dots on the frame and pin-head dots at the web crossings (blue in the picture), 3 mm in from every edge and hole.
+![glue dots on L1](img/glue_dots_L1.png)
+
+**13. Lower L2 over the dowels**, slots over slots, and press it flat. Put the flat board and weights on it for 60 s.
+![L2 on L1](img/laminate_L2_on.png)
+
+**14. Check for squeeze-out.** Look in every window, slot and edge hole (the edge holes must stay clear for the pegs). Wipe anything wet with a toothpick now. Leave it under the weight for 10 minutes.
+![laminate](img/laminate_L2_on.png)
+
+## Shell
+
+**15. Dry fit the 4 walls into a sleeve.** Engraved faces out, port slot at the bottom, E next to N and S (E's tabs go between N's tabs). Check: the S legend and N title read the right way up.
+![all four panels](img/hood_step3_all.png)
+
+**16. Tape each outside corner** with 2 or 3 strips of masking tape across the joint. The tape holds the dry fit and also masks the show faces.
+![all four panels](img/hood_step3_all.png)
+
+**17. Test the dry shell on the box**: lower it straight down over the walls (port slot over the E wall) and lift it off. It should slide without forcing. If it binds, sand the inside of the tightest spot before any glue.
+![hood lift](img/hood_lift_off.png)
+
+**18. Glue the first corner (N and E) from the inside.** Shell standing on the table, tape outside. Run 3 or 4 small dots of gel CA down the inside of the corner, into the joint line. Press the corner closed, check it with the square, and hold 60 s.
+![glue inside the corner](img/glue_dots_corner.png)
+![N and E](img/hood_step1_N_E.png)
+
+**19. Glue the second corner (E and S)** the same way: dots inside, square, hold 60 s.
+![N, E and S](img/hood_step2_N_E_S.png)
+
+**20. Glue the last two corners (S and W, then W and N)**: dots inside, square, hold 60 s each.
+![all four](img/hood_step3_all.png)
+
+**21. Wait 10 minutes, then peel the tape.** Peel it toward the corner so it doesn't lift the grain.
+![finished shell](img/hood_step3_all.png)
+
+## On the box
+
+**22. Shell on** (ASSEMBLY.md step 11): port slot over the E wall, lower it straight down until it stands on the table.
+![shell on, port side](img/hood_on_port_side.png)
+
+**23. Lid on:** k numbers up, the N toward the N wall. Lower it flat so the 4 column pegs drop into its edge holes; the hooks pass through the slots. Nothing clicks: it just sits there, with a thin shadow line above the shell.
+![lid onto the pegs](img/lid_onto_pegs.png)
+![closed](../renders/lid_shell_closed.png)
+
+**24. Open the box:** lift the lid straight up, then lift the shell straight up with both hands. Cables can stay plugged in (the slot is open at the bottom). Carry the box by the base, never by the shell.
+![shell lift](img/hood_lift_off.png)
+
+---
+
+## Hold times
+
+| Joint | Hand pressure | Gentle handling | Full strength |
+|---|---|---|---|
+| Laminate (gel CA dots) | 60 s under a weight | 10 min | a few hours |
+| Shell corner (gel CA) | 60 s | 10 min | a few hours |
+| With accelerator | 10 s | 2 min | a few hours |
+
+## How to fix a mistake
+
+- **Glued out of square, still wet (under 30 s):** twist it square and hold again.
+- **Glued wrong and already set:** brush acetone or CA debonder into the joint, wait 1 to 2 minutes, and work it apart gently. Sand off the old glue before regluing.
+- **L2 glued turned 90 deg** (slots don't line up): the hooks won't pass through. Separate the layers with debonder (above), or cut a new L2 (sheet 3 again, about 15 min).
+- **White haze (CA fog) on a face:** sand lightly with 220, or wipe with a little acetone on a cloth (test on a scrap first).
+- **A finger stands proud, or the corner shows a step:** sand flush with 150 grit on a block, then 220.
+- **Shell too tight on the box:** sand the inside face where it rubs (usually a glue bead in a corner).
+- **Parts don't drop out:** don't snap them. Run the cut again with the board in place (it's still registered), or ask the staff for a second pass.
+- **A panel is ruined:** recut that one panel. Delete the other panel from the sheet file and run it on the spare board.

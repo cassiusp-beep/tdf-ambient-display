@@ -2,16 +2,21 @@
 
 This guide is for the bench on Tue Dec 2. Work through it in order, and tell the Claude chat after each numbered section (and right away if anything binds or doesn't fit). Electronics are in [WIRING.md](WIRING.md); this guide only sends you there at step 10.
 
+**Laser-cut ply (DECISIONS 011):** the lid (the top plate with the 16 windows) and the shell are now cut from 1/8 in plywood on Dec 2, not printed. Cutting and gluing them is in **[cad/laser/LASER_ASSEMBLY.md](../cad/laser/LASER_ASSEMBLY.md)** (its steps 1 to 21; this guide's step 11 is its steps 22 to 24). The lid just sits on top, located by the 4 column pegs; the shell slides down over the walls. Lift the lid off, then the shell, and everything is open. The printed top plate and shell (P11, P15 to P18) remain as an optional fallback.
+
 **What's different now (DECISIONS 009):** no heat-set inserts, no set screws, no collars, no magnets, no screws in the frame. Parts click, slide or drop together. The cams phase themselves: each one only seats on its neighbour at the right angle. The only screws are the 4 x M3 x 8 that hold the motor.
 
 Part names match the Fusion model "Wave Box"; plate names match `cad/print/3_plates/PLATES.md`. Reference views in `cad/renders/`:
 - `box_iso.png` (shell off)
-- `box_shell_on.png`
+- `box_ply.png` (ply shell and lid on)
+- `lid_shell_closed.png`, `lid_shell_exploded.png`, `lid_shell_section.png`, `lid_shell_section_detail.png` (how the lid and shell fit)
+- `box_shell_on.png` (printed shell, optional fallback)
 - `box_section_along_shaft.png` (the stack, bars and gears)
 - `shaft_stack_exploded.png` (stack order)
 - `gears_closeup.png`
 - `electronics_bay.png`
-- `box_shell_port_side.png` (the port)
+- `box_shell_port_side.png` (the port, printed shell)
+- `../cad/laser/img/hood_on_port_side.png` (the port with the ply shell)
 
 ## Orientation words used below
 
@@ -37,24 +42,26 @@ Colours: cam k, bar k and the pins of line k (row + column = k) share a colour. 
 
 ## 0. Before you start
 
-### 0.1 Parts (from plates P01 to P18)
+### 0.1 Parts (plates in `cad/print/3_plates/PLATES.md`, ply from `cad/laser/`)
 
 | Part | Qty | Plate |
 |---|---|---|
-| Pins (cap, stem with D-flat, peg) | 16 | P02, P12 |
+| Pins (cap, stem with D-flat, peg) | 16 | P02 |
 | Cams 0 to 6 (all different, number engraved on the face) | 7 | P03 |
 | Gear 60T (black) and gear 30T pinion (white) | 1 + 1 | P03 |
 | End spacers (short tubes) and end caps (flanged rings) | 2 + 2 | P03 |
 | Bars: 3 (4 holes), 2 and 4 (3 holes), 1 and 5 (2 holes), 0 and 6 (32 mm stubs) | 1 + 2 + 2 + 2 | P04 |
 | Plate columns: lower (35 long with pegs) and upper (34 long) | 4 + 4 | P04 |
 | Breadboard tray | 1 | P04 |
-| Bearing blocks (2 snap tabs underneath), motor mount (2 snap tabs) and the mesh gauge | 2 + 1 + 1 | P05 |
+| Bearing blocks (2 snap tabs underneath), motor mount (2 snap tabs) and the mesh gauge | 2 + 1 + 1 | P02 |
+| Ply laminate dowels (2.85 x 5, 4 + 2 spare) | 6 | P02 |
 | Box base | 1 | P06 |
 | Long N/S walls (2 hooks on top of each) | 2 | P07, P08 |
 | Short walls: E (port and vents) and W | 1 + 1 | P13, P14 |
 | Guide plate lower (D-holes) and upper (round holes) | 1 + 1 | P09, P10 |
-| Top plate | 1 | P11 |
-| Shell panels N/S, E (port, labels), W (optional, cosmetic) | 2 + 1 + 1 | P15 to P18 |
+| Laser lid: L1 (bottom) + L2 (top), glued into one 6.35 laminate | 1 | laser sheet 3 |
+| Laser shell: N, S, E (port slot, labels), W, glued into one sleeve | 1 | laser sheets 1 and 2 |
+| (optional fallback) printed top plate; printed shell panels | 1; 4 | P11; P15 to P18 (`3_plates/optional_printed_alternative/`) |
 
 ### 0.2 Hardware (the complete list)
 - 1 round 8 mm rod, cut to **255 mm**
@@ -76,14 +83,14 @@ Colours: cam k, bar k and the pins of line k (row + column = k) share a colour. 
 
 | Test on the coupon | How | Sets | If it changes, reprint |
 |---|---|---|---|
-| **608** seats +.05 / +.10 / +.20 and the **21.95** block | Push a 608 in by thumb. Pick the snuggest that seats fully without cracking (the end cap retains it) | `fit_bearing` | P05 blocks, end caps |
+| **608** seats +.05 / +.10 / +.20 and the **21.95** block | Push a 608 in by thumb. Pick the snuggest that seats fully without cracking (the end cap retains it) | `fit_bearing` | P02 blocks, end caps |
 | **End cap** ring | Press the coupon's cap into the seat you picked: it should hold firmly and pry out | cap fit | end caps |
 | **Stem** holes .3 / .4 / .5 | Slide the test stem through. Pick the smallest that slides freely under its own weight | `fit_pin` | P09 + P10 |
 | **D**-holes D.15 / D.20 / D.25 | Test stem with its flat aligned: free slide, minimal turn | `fit_dflat` | P09 |
 | **Bores** .10 / .15 / .20 | Slide the 8 mm rod through. Pick the snuggest that slides and spins freely | `fit_bore` | P03 |
 | **Pegs** P.10 / P.15 / P.20 | Test peg drops in and lifts out without catching | `fit_peg` | P04 |
 | **Dog teeth** B.10 / B.15 / B.20 | Rod through the male disc and a socket. Pick the tightest that drops fully home without forcing, with barely any rock | `dog_backlash` | P03 |
-| **Snap** testers 0.4 / 0.6 / 0.8 | Push each tester into its slot in the strip. Pick the one that clicks positively, holds, and releases by pressing the barb from below without whitening | `snap_undercut` | P05, walls, shell |
+| **Snap** testers 0.4 / 0.6 / 0.8 | Push each tester into its slot in the strip. Pick the one that clicks positively, holds, and releases by pressing the barb from below without whitening | `snap_undercut` | P02 (blocks, mount), walls |
 
 Also measure the real NEMA-17 body length (the model assumes 40). **Stop and tell Claude these numbers before step 1.**
 
@@ -140,7 +147,7 @@ Photograph the stack laid out in order before step 3 (like `shaft_stack_exploded
 ## 5. Stack onto the base, then set the gear centre distance with the mesh gauge
 
 1. Lower the stack with both blocks onto the base: the blocks' snap tabs go over their 2 pairs of slots on the NW to SE diagonal. Press each block straight down until **both of its tabs click** under the base. **If a tab won't click, don't hammer it**: check that it's square to its slot.
-2. **Set the motor height with the mesh gauge** (the small grey strip with a curved saddle at each end and a finger tab, from P05):
+2. **Set the motor height with the mesh gauge** (the small grey strip with a curved saddle at each end and a finger tab, from P02):
    - Slide the gauge sideways into the gap between the 60T gear and the motor mount, saddles up and down: the big saddle goes under the gear's hub, the small one over the bare motor shaft.
    - First turn the motor shaft by hand so its **D-flat faces down or sideways**, away from the gauge's small saddle. If the flat faces the saddle, the motor ends up 0.5 mm too high.
    - Let the stack hang on the rod under its own weight, and push the motor up by hand until the gauge is just pinched. **Don't lift the stack.**
@@ -161,7 +168,7 @@ Photograph the stack laid out in order before step 3 (like `shaft_stack_exploded
 2. Lay the 4 motor wires in the groove in the base, from behind the motor to the tray notch. **Keep them in the groove, clear of the gear and pinion.**
 3. Plug the Feather in with its **USB-C facing the service port**. The 12 V inline jack lead passes through the port next to it.
 4. **Safety:** the USB-C cable powers the board (the "USB-C BOARD" label). The barrel jack is **12 V for the motor driver only** ("12V MOTOR"). Never plug a 12 V brick into anything on the board side, and keep the kit's 5 V barrel adapter out of this box.
-5. **Rewiring the breadboard later means removing the shell, the top plate, all 16 pins and both guide plates** (they cover the bay). **Tip: do all the wiring and test the firmware on the bench (step 12's motor test) before the plates go in.**
+5. **Rewiring the breadboard later means lifting off the lid and the shell, then removing all 16 pins and both guide plates** (they cover the bay). **Tip: do all the wiring and test the firmware on the bench (step 12's motor test) before the plates go in.**
 
 ## 8. Line-3 test (cam 3, bar 3, the 4 green pins), walls in
 
@@ -195,18 +202,18 @@ Film this: one slow turn from the side.
 4. Drop in all 16 pins through both plates, flats to the double-D holes, colour over colour, snug-hole pin of each bar first. The cone tip self-centres the bar under the pin's weight; wiggle if needed. Fallback: light down an empty hole and nudge the bar with a 2.5 mm hex key.
 5. Grease every cam rim and turn by hand for 10 minutes. The crest should roll smoothly corner to corner. **A line peaking at the wrong time means a cam joint isn't seated** (step 3.3).
 
-## 10. Top plate and electronics
+## 10. Electronics
 
-1. Lower the **top plate** onto the walls and upper columns, each cap in its window. The 4 hooks on the N/S walls pass through its slots: press down at each hook until it **clicks**.
-2. **To remove it:** push each hook's barb outward with a fingernail from above (shell off), then lift.
-3. Wire per **[WIRING.md](WIRING.md)**. Set the A4988 current limit before connecting the motor, and fit the 100 uF capacitor at the driver.
+1. Wire per **[WIRING.md](WIRING.md)**. Set the A4988 current limit before connecting the motor, and fit the 100 uF capacitor at the driver.
 
-## 11. Shell (optional, cosmetic; comes off by hand for debugging)
+## 11. Shell, then lid (LASER_ASSEMBLY.md steps 22 to 24 have pictures)
 
-1. Lower **Shell_N** and **Shell_S** onto the box from above: the top lip hooks over the top-plate edge. The 2 snap tongues near the bottom slide down the wall and **click** into the wall pockets.
-2. Then **Shell_E** (port and labels on the E side) and **Shell_W**.
-3. **To remove a panel:** pull each tongue's tip outward at the finger notch (bottom edge), then lift the panel up and off. Take E/W off before N/S.
-4. You don't need to remove the shell to reflash: USB-C reaches the Feather through the port.
+1. **Shell on:** hold the glued shell by two opposite sides, port slot (USB-C BOARD / 12V MOTOR) over the E wall. Lower it straight down over the box until it stands on the table. The walls guide it; nothing clips.
+2. **Lid on:** k numbers up, the small engraved N toward the N wall. Lower it flat so the 4 column pegs drop into its 4 small edge holes and the 4 wall hooks pass through its slots. It rests on the wall and column tops; nothing clicks. Its edge lines up with the shell's outside, with a thin shadow line between them (0.4 mm, so the lid sits on the frame, not on the shell). Each cap should sit centred in its window.
+3. **To open the box:** lift the lid straight up, then lift the shell straight up with both hands. The open-bottom slot slides past plugged-in cables. (The shell can't come off with the lid on: the lid covers its top edge.)
+4. Carry the box with both hands under the base: the shell only rests on the table.
+5. You don't need to open the box to reflash: USB-C reaches the Feather through the slot.
+6. Fallback only: the printed top plate (P11) snaps onto the wall hooks, and the printed shell panels (P15 to P18) snap into the wall pockets.
 
 ## 12. First run
 
@@ -226,7 +233,9 @@ Film this: one slow turn from the side.
 | Gear clicks or grinds | Mesh too tight | Pinion off, redo the gauge (step 5.2) |
 | Gear skips | Mesh too loose | Same; push the motor up until the gauge is pinched |
 | A block or mount tab won't click | Elephant's foot on the tab, or the wrong undercut | Trim the barb edge lightly; check `snap_undercut` on the coupon |
-| Top plate lifts at a corner | A hook not clicked | Press over that hook |
+| Lid rocks or sits high at a corner | A column peg not in its hole, or a hook catching its slot | Lift it and lower it again, flat; check the N mark faces N |
+| A cap rubs its window | Lid on the wrong way round (k numbers not over their lines), or a pin issue | Turn the lid so the N mark faces N; then see the first row |
+| Shell scrapes going on | Glue squeeze-out or a proud finger inside | Sand it flush (LASER_ASSEMBLY.md, fixing mistakes) |
 | Motor buzzes but doesn't turn | Wiring or current limit | WIRING.md Steps 1 and 4 |
 
 ## 14. What to film and photograph (journal W7 and the demo video)
@@ -238,7 +247,7 @@ Film this: one slow turn from the side.
 | 4 to 5 | Mount and blocks clicked in; the mesh gauge in place | 5 s: snap tab click |
 | 8 | Line 3 assembled | **One slow turn, from the side** |
 | 9 | All 16 pins from above at 3 or 4 angles | **Full wave by hand, iso angle** |
-| 10 to 11 | Top plate on; shell on and shell off side by side | 5 s: lifting a shell panel off |
+| 10 to 11 | Lid and shell on; lid and shell off side by side; the engraved legend | 5 s: lifting the lid, then the shell, off |
 | 12 | | **The three speeds, 10 s each, same camera position, sound on** |
 
 Save photos to `docs/photos/` so the journal-keeper can use them. Never stage results; failures are good process material.

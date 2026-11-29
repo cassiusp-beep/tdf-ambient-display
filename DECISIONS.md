@@ -108,3 +108,29 @@ Settled choices. Do not reopen one without new evidence. Each entry: what, alter
 - **Alternatives:** Hacker News posts per minute, Wikipedia edits, crypto momentum (common in class; the human ruled them out); Berkeley sunlight as a "plant growth" proxy (kept as the backup); bay tide (falls the whole showcase on Dec 8); a visitor "+1" page (ruled out by the human).
 - **Why:** a true growth number (living things being noticed), unlike classmates' sources, pairs with a natural wave form, tiny response, and it rises through a weekday afternoon.
 - **Familiar or new:** new.
+
+## 011 Laser-cut ply shell and lid, 1/8 in plywood (Nov 28, 2026)
+
+- **Decided:** the shell and the top plate are laser-cut from 1/8 in (3.175 mm nominal) plywood at Jacobs on Dec 2 and used in the first build.
+  - **Shell:** a 4-wall finger-jointed box, glued with CA (self-locating), that slides down over the printed walls and stands on the table. The E wall has an open-bottom port slot.
+  - **Lid:** the top plate with the 16 windows. Two ply layers laminated with CA (grain crossed, registered by 4 printed dowels), sitting on top like a case lid. It is **located from the frame by the 4 upper-column pegs**, the same datum as the printed top plate, so the cap-skirt chain is unchanged. No snaps: the wall hooks stay on the walls, unused, and pass through slots in the lid.
+  - **Removal:** lift the lid off, then lift the shell off, and everything is open.
+  - **Engraved:** port labels, the data legend (front), title and credit (back), k numbers on the lid, assembly labels on hidden faces.
+  - **Unchanged:** the pins, frame, snaps and mechanism stay printed. Files in `cad/laser/`, design in `cad/WAVE_DESIGN.md`.
+- **Alternatives:**
+  - The printed shell panels and top plate (P11, P15 to P18, about 12.5 h of printing).
+  - A ply top plate snapping onto the wall hooks (an earlier draft the same day: about 1 mm of play with real ply thickness, and harder to explain).
+  - A lid located by a rim inside the shell (adds the 0.5 shell gap and the finger-joint stack to the cap-skirt chain).
+  - A single-layer lid (3 mm webs snap across the grain, and a 236 mm frame warps).
+  - Clips or magnets on the shell.
+- **Why:**
+  - About 12.5 h off a single printer before the Dec 3 demo.
+  - Material that reads as an object, not a print, with crisp engraved labels.
+  - A case anyone can open: lid up, shell up.
+- **Cost:**
+  - Gluing time on the one build day.
+  - The ply thickness must be measured.
+  - The lid no longer clamps the upper guide plate (it stays down by its own weight, 1.3 N against about 0.05 N of friction).
+  - The shell only rests on the table, so carry the box by the base.
+  - The printed P11 and P15 to P18 stay as an optional fallback (`cad/print/3_plates/optional_printed_alternative/`).
+- **Familiar or new:** new for this project (ply shell and laminated lid; cut files generated from code with kerf compensation).

@@ -2,8 +2,10 @@
 
 Everything to print is in this folder, already in print pose: lay each file flat as exported. Each `_xN` file holds **one** copy; print N copies. Build plates are listed in `3_plates/PLATES.md` and regenerated with `cad/tools/make_plates.py`. Superseded files (inserts and screws design) are in `cad/stl/_superseded/pre_printed_joinery/`. **Nothing in this design uses supports.**
 
+**Laser-cut ply (Nov 28, DECISIONS 011):** the top plate (now a lid that sits on top, located by the column pegs) and the shell are now cut from 1/8 in plywood (`cad/laser/`), so `top_plate_x1` and the `shell_*` files are no longer printed. They stay here as an optional printed alternative (plates in `3_plates/optional_printed_alternative/`). New: `ply_dowel_x6.stl` (laminate alignment pins). Active plates: 11 (`3_plates/PLATES.md`).
+
 **Simulation status: PASSED (Nov 28).**
-- Full 0 to 345 deg sweep through the joints, every part including the shell and electronics. No interference; measured cam heights equal expected.
+- Full 0 to 345 deg sweep through the joints, every part including the ply shell, the ply lid and the electronics. No interference; measured cam heights equal expected (`cad/sim/sweep_lid.csv`).
 - Gear mesh: tooth gap 0.117 per side.
 - Dog-tooth keys verified.
 - Data: `cad/sim/`.
@@ -12,13 +14,12 @@ Everything to print is in this folder, already in print pose: lay each file flat
 
 - **Process:**
   - **0.20 mm Standard** for everything with a fit (coupon, pins, cams, gears, bars, blocks, mount, guide plates, columns, end caps, spacers, tray)
-  - **0.28 mm** for the flat frame parts (base, walls, top plate, shell panels)
+  - **0.28 mm** for the flat frame parts (base, walls; and the optional printed top plate and shell panels)
 - **Walls and infill:**
   - default 3 walls, 15% gyroid
   - cams, gears, end caps and spacers: 4 walls, 40%
   - pins: 4 walls
-  - shell panels: 3 walls, 100% (they're 3 mm thin)
-  - top plate: 3 walls, 20%
+  - (optional printed fallback) shell panels: 3 walls, 100%; top plate: 3 walls, 20%
 - **Compensation:**
   - **X-Y hole compensation 0 and X-Y contour compensation 0.** Coupon 1 does the tuning; both settings would double-count it.
   - **Elephant foot compensation 0.15** is fine.
@@ -44,13 +45,13 @@ Everything to print is in this folder, already in print pose: lay each file flat
 | Round bores on the 8 mm rod | .10 / .15 / .20 | `fit_bore` | cams, gear, spacers |
 | Peg holes with the test peg | P.10 / P.15 / P.20 | `fit_peg` | bars |
 | Dog teeth (male disc into 3 sockets, rod through both) | B.10 / B.15 / B.20 | `dog_backlash` | cams, gear |
-| Snap tabs (3 testers into the 6 mm strip) | undercut 0.4 / 0.6 / 0.8 | `snap_undercut` | blocks, mount, walls, top plate, shell |
+| Snap tabs (3 testers into the 6 mm strip) | undercut 0.4 / 0.6 / 0.8 | `snap_undercut` | blocks, mount, walls (and the optional printed top plate and shell) |
 
 ## 2_box: the box (hold fit parts until coupon 1 is measured)
 
 | File | Copies | Orientation | Time |
 |---|---|---|---|
-| `pin_x16.stl` | 16 | cap down (closed 42.6 box, open end up), peg up; double-D stem | 13 h (two plates of 8) |
+| `pin_x16.stl` | 16 | cap down (closed 42.6 box, open end up), peg up; double-D stem | 13 h (all 16 on P02 with the blocks, mount and gauge) |
 | `cam_0_x1.stl` .. `cam_5_x1.stl` | 1 each | disc down, hub and dog teeth up | |
 | `cam_6_x1.stl` | 1 | label face down, sockets up | |
 | (all 7 cams together) | | | 4.5 h |
@@ -67,14 +68,15 @@ Everything to print is in this folder, already in print pose: lay each file flat
 | `box_wall_n_s_x2.stl` | 2 | outer face down, hooks in plane, 0.28 mm | 4.2 h |
 | `box_wall_e_port_x1.stl`, `box_wall_w_x1.stl` | 1 + 1 | outer face down, 0.28 mm | 4.2 h |
 | `guide_plate_lower_D_holes_x1.stl`, `guide_plate_upper_x1.stl` | 1 + 1 | flat, 0.2 mm | 7 h |
-| `top_plate_x1.stl` | 1 | flat, 0.28 mm | 1.4 h |
-| `shell_n_s_x2.stl`, `shell_e_port_x1.stl`, `shell_w_x1.stl` | 2 + 1 + 1 | show face down, 0.28 mm (optional, cosmetic) | 11 h |
+| `ply_dowel_x6.stl` | 6 (4 + 2 spare) | standing, 0.2 mm (on P02); 2.85 x 5, aligns the two ply lid layers | 0.1 h |
+| `top_plate_x1.stl` | 1 | **optional printed alternative** (replaced by laser-cut ply); flat, 0.28 mm | 1.4 h |
+| `shell_n_s_x2.stl`, `shell_e_port_x1.stl`, `shell_w_x1.stl` | 2 + 1 + 1 | **optional printed alternative** (replaced by the ply hood); show face down, 0.28 mm | 11 h |
 
 Totals (rough):
 - coupon about 2 h
-- mechanism and frame about 46 h
-- shell about 11 h
-- **total about 59 h on one printer**, about 31 h split over two
+- mechanism and frame about 45 h
+- **total about 47 h on one printer, 11 plates** (`3_plates/PLATES.md`)
+- the optional printed top plate and shell would add about 12.5 h
 
 All parts are under 250 x 250 x 255.
 
@@ -83,4 +85,5 @@ All parts are under 250 x 250 x 255.
 - 2 x 608 bearings
 - 4 x M3 x 8 for the NEMA-17
 - grease or dry PTFE
+- laser parts: 1/8 in plywood, 3 sheets of 12 x 24 in; medium or gel CA glue (see `cad/laser/LASER_NOTES.md`)
 - (electronics per `docs/WIRING.md`; the 5 V USB supply and the 12 V adapter stay outside the box)
