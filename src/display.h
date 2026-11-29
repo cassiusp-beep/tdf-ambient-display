@@ -3,7 +3,7 @@
 // Builds on Roopa Ramanujam's tutorial idea (colour from the data, rhythm from the data),
 // reworked to be calm: smooth colour easing and a gentle breathing pulse.
 //   waiting (no data yet): dim warm white, slow breath
-//   fresh data:            tier colour (slow blue-teal, okay leaf green, FAST amber-orange),
+//   fresh data:            tier colour (slow blue-teal, okay leaf green, FAST orange),
 //                          nudged slightly by the rate within the tier; the breath quickens with
 //                          the tier, mirroring the wave speed
 //   stale data:            same colour, washed out and dimmer, slow breath

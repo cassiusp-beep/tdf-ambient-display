@@ -15,7 +15,7 @@ const uint32_t kFrameMs = 20;            // about 50 frames per second
 const float kTierColor[][3] = {
     {15, 130, 210},   // slow: cool blue-teal
     {60, 200, 35},    // okay: leaf green
-    {255, 110, 10},   // FAST: warm amber-orange
+    {255, 45, 0},     // FAST: clear orange (green kept low: the NeoPixel green is bright, so 110 read as yellow)
 };
 
 // Breath period per tier, mirroring the wave speed. The wave itself is far slower (30 s, 10 s and
