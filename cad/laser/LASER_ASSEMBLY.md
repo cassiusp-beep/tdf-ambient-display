@@ -115,7 +115,7 @@ Optional inside labels: before step 5 or 6, flip that board left to right, run i
 **22. Shell on** (ASSEMBLY.md step 11): port slot over the E wall, lower it straight down until it stands on the table.
 ![shell on, port side](img/hood_on_port_side.png)
 
-**23. Lid on:** k numbers up, the N toward the N wall. Lower it flat: the shell's 8 top tabs come up through the 8 long slots and end flush with the lid top, the 4 column pegs drop into the small edge holes, and the hooks pass through their slots. The slots are 1 mm loose around the tabs on purpose: the pegs locate the lid, the tabs are only for looks. Nothing clicks; there is a thin shadow line between the shell's top edge and the lid.
+**23. Lid on:** k numbers up, the N toward the N wall. Lower it flat: the shell's 8 top tabs come up through the 8 long slots and end flush with the lid top (on thin ply they may stand up to about 0.5 mm proud: sand flush, see LASER_NOTES), the 4 column pegs drop into the small edge holes, and the hooks pass through their slots. The slots are 1 mm loose around the tabs on purpose: the pegs locate the lid, the tabs are only for looks. Nothing clicks; there is a thin shadow line between the shell's top edge and the lid.
 ![corner close-up](../renders/lid_shell_corner_closeup.png)
 ![lid onto the pegs](img/lid_onto_pegs.png)
 ![closed](../renders/lid_shell_closed.png)

@@ -67,7 +67,7 @@ How to read the test strip:
 ## Thickness
 
 - The shell's inside opening is always box + 1.0 mm, because the panel width is drawn from the thickness used to make the files. The lid's outline matches the shell's outside, so regenerate both together.
-- With the default files (made for 3.175): with 2.9 ply the finger tips stand **0.275 proud** of the face (sand them flush); with 3.2 ply they sit 0.025 short. Below about 3.05, regenerate with `--t` (below) for flush corners. The shell's top tabs are drawn to end flush with the lid top for the thickness in the files, so regenerating also keeps them flush.
+- With the default files (made for 3.175): with 2.9 ply the finger tips stand **0.275 proud** of the face (sand them flush); with 3.2 ply they sit 0.025 short. Below about 3.05, regenerate with `--t` (below) for flush corners. The shell's top tabs follow the same rule: with the default files they stand about **0.55 proud** of the lid top on 2.9 ply, 0.25 proud on 3.05, and sit 0.05 low on 3.2 (a glue line lowers them a little more). Sand proud tabs flush, or regenerate with `--t` and they come out flush.
 - For flush corners, regenerate with the measured thickness (any Mac with Python 3, no installs):
 
 ```bash
