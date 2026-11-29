@@ -18,7 +18,7 @@ For Wed Dec 2, with the parts in hand. Read the whole guide once, then follow th
 | Multimeter | 1 | For resistance and voltage. |
 | Small screwdriver | 1 | For the trim pot on the driver. |
 | Header pins for the A4988 | 1 set | Most A4988 carriers ship with loose headers. If yours does, solder them on first (long side down into the breadboard). |
-| Motor cable to the breadboard | 1 | Check the NEMA-17 at pickup: bare leads go straight into the breadboard; a JST or other plug needs a matching cable, or cut the plug off and use the bare wires. |
+| Motor cable to the breadboard | 1 | The Adafruit 324 NEMA-17 has bare AWG24 leads, about 20 to 30 cm: they go straight into the breadboard and reach the tray (about 15 cm along the base groove from the motor). If yours has a JST or other plug, use a matching cable or cut the plug off. |
 | Hookup wire, 22 AWG, red and black, about 20 cm each | 2 | From the inline 12 V jack's solder lugs to the breadboard (VMOT and GND rails). Mark the red one +. |
 | Heat-shrink tubing (or electrical tape) | a few cm | Over the jack's solder joints, so 12 V can't short. |
 | USB-C data cable, long enough to reach the box's port, plus a USB wall charger (5 V) | 1 each | Powers the Feather in the box and at the showcase. |

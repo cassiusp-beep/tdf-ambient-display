@@ -104,14 +104,20 @@ Every beam lies in its part's print plane, so layers run along the beam.
 **Electronics bay** (box frame, NE corner, behind the E wall):
 - **Tray:** a breadboard tray (`Breadboard_Tray`, printed) drops onto 4 pegs in the base, so it lifts out for rewiring.
 - **Placeholders:**
-  - half-size breadboard 82.5 x 54.5 x 9.5
-  - Feather ESP32 V2 52 x 23 x 7.5, with its **USB-C facing the service port** (v = 54, z = -81)
-  - A4988 20 x 15 x 12
-  - 100 uF capacitor Ø6.3 x 11
-  - 12 V inline jack Ø11 x 40, sitting in the port
-- **Service port:** 48 x 20 through the E wall and E shell panel (v 32 to 80, z -90 to -70). It has room for a USB-C plug with a 15 mm bend outside. Engraved beside it: **"USB-C BOARD"** (left) and **"12V MOTOR"** (right).
+  (real purchased parts, Nov 28; the tray pocket is 83.6 x 56, 0.5 per side, and the board drops in)
+  - half-size breadboard (Adafruit 64) 82.6 x 55 x 9.3; brands vary by about 0.5. Its top is at z -85.7
+  - Feather ESP32 V2 52.3 x 22.8, on headers in the breadboard, PCB top 10 above the breadboard top. Its **USB-C faces the service port** (receptacle face at u 105.6, v 54, centre z -74.1)
+  - A4988 (Pololu 1182) 15.2 x 20.3 on soldered headers, about 14 tall above the breadboard including the trim pot
+  - 100 uF 25 V capacitor up to Ø8 x 12.5
+  - jumpers arch about 15 above the breadboard
+  - 12 V inline jack, assumed Ø12 x 45 (2 wires out): it sits in the port slot, mostly outside the box
+- **Service port:** 48 x 20 through the E wall (v 32 to 80, z -90 to -70, centre v 56). The ply shell has an open-bottom slot over it, v 31 to 81, from the table to z -69 (50 wide, 35 high). A straight USB-C plug (overmold 12 x 7, 20 to 30 long) reaches the Feather through both. Engraved beside it: **"USB-C BOARD"** (left) and **"12V MOTOR"** (right).
 - **Power:** the Feather is powered over USB-C from outside (USB charger or the kit's 5 V battery). The kit's 5 V 2 A brick stays outside the box. **Never plug a 12 V barrel into anything on the board side.**
-- **Wiring:** motor wires run in a 4.5 x 2.5 groove in the base from behind the motor to the tray's wire notch, clear of the stack, gears and pinion.
+- **Wiring:** motor wires run in a 4.5 x 2.5 groove in the base from behind the motor to the tray's wire notch, clear of the stack, gears and pinion. The 4 AWG24 leads (OD about 1.4) lie as a 2 x 2 bundle, 2.8 square, so they stand 0.3 proud of the 2.5 groove; nothing rests on the groove, so that's fine (checked in CAD). 4 in one row (5.6) would not fit the 4.5 width.
+- **Checks with the real parts (Nov 28):**
+  - Vertical clearance above the breadboard top (z -85.7), over the whole tray footprint at every cam angle: at least 74.9 (cam 3 at 90 deg), then 98 to the bars and 103 to the pins. The 20 needed for jumpers (15), the A4988 with its pot (14) and the cap (12.5) is easily met.
+  - USB-C: the receptacle face is at u 105.6. A straight plug runs 12.4 from there to the shell's outside face (u 117.98), through the wall port and the shell slot. A 12 x 7 overmold centred on the receptacle (z -77.6 to -70.6) clears the wall port top by 0.6 and the shell slot top by 1.6, so it goes in straight but with little to spare vertically. If the Feather sits higher than 10 on its headers, use a slim or right-angle USB-C plug.
+  - Static check with the new placeholders: 0 interference. The shell still lifts off past the jack.
 - **Vents:** 5 vent slots above the port.
 
 **Verification (Nov 28):**
@@ -222,7 +228,7 @@ Full box, gears and fixes (added Nov 27, all in Fusion):
 | `gear_face_w` | 8 | Face width |
 | `gear_cd` | gear_module x (30 + 60) / 2 = 67.5 | Centre distance (motor axis directly below the camshaft) |
 | `gear_x`, `gear_hub_l`, `gear_hub_d`, `pinion_hub_d` | 15, 6, 22, 18 | Gear position along the shaft (between cam 3 and cam 4) and hubs |
-| `motor_w`, `motor_len`, `motor_pilot_d`, `motor_shaft_l` | 42.3, 40, 22, 24 | NEMA-17 placeholder (measure the real one) |
+| `motor_w`, `motor_len`, `motor_pilot_d`, `motor_shaft_l` | 42.3, 34, 22, 24 | NEMA-17 (Adafruit 324 datasheet: body 34 long, face 42.3, pilot 22, shaft Ø5 x 24 with a flat, holes 31 square, M3 4.5 deep, bare AWG24 leads about 20 to 30 cm) |
 | `mount_x0`, `motor_mount_t`, `mount_flange_t`, `mount_flange_l`, `mount_w` | 30.5, 5, 6, 30, 50 | Motor mount |
 | `z_box_base`, `box_base_t` | -98, 6 | Box base (deep enough for the motor below the shaft) |
 | `box_block_x`, `box_block_t`, `box_block_w`, `box_foot_x`, `box_foot_top` | 122, 12, 30, 100, -45 | Full-box bearing blocks (L-shaped: the foot reaches in under the end cams, below their envelope) |
@@ -230,7 +236,7 @@ Full box, gears and fixes (added Nov 27, all in Fusion):
 | `box_post_w` | 10 | Corner posts |
 | `rib_d`, `rib_t` | 6, 4 | Wall ledges that carry the guide plates |
 
-Lines 0 and 6 have a 32 mm stub bar (`Bar_0`, `Bar_6`) so the cam contact point (which moves ±12.5 sideways) always lands on a flat. All bar screw holes are countersunk from below so the cam rides a flush surface (M3 x 16 countersunk screws). Cam 6's hub faces inboard so it clears the bearing block. The full-box frame is also the Dec 2 line-3 test frame; the separate rig frame is not printed.
+Lines 0 and 6 have a 32 mm stub bar (`Bar_0`, `Bar_6`) so the cam contact point (which moves ±12.5 sideways) always lands on a flat. (History: the bars once had countersunk M3 x 16 screws; since DECISIONS 009 the pins peg into the bars with cone-tipped pegs and there are no screws except the 4 x M3 x 8 at the motor.) Cam 6's hub faces inboard so it clears the bearing block. The full-box frame is also the Dec 2 line-3 test frame; the separate rig frame is not printed.
 
 Removable shell (added Nov 27):
 
@@ -241,7 +247,7 @@ Removable shell (added Nov 27):
 | `shell_lip`, `shell_lip_t` | 5.5, 2 | Top lip that hangs each panel on the top plate edge (stops short of the M3 heads) |
 | `shell_floor_gap` | 1 | Panel bottom edge above the table |
 | `magnet_d`, `magnet_depth_wall`, `magnet_depth_shell`, `magnet_z`, `magnet_off` | 6.2, 3.2, 2.5, -85, 70 | 6 x 3 mm magnet pockets: 2 per wall (outer face) and 2 per panel (inner face), facing each other |
-| `port_w`, `port_h`, `port_v`, `port_z` | 40, 16, 60, -90 | Service port through the E wall and E panel (USB-C cable to the Feather, 12 V inline jack) |
+| `port_w`, `port_h`, `port_v`, `port_z` | 48, 20, 56, -90 | Service port through the E wall: v 32 to 80, z -90 to -70 (USB-C cable to the Feather, 12 V inline jack). The ply shell's slot over it is `ply_port_v1`/`ply_port_v2`/`ply_port_h` 31/81/35 |
 | `vent_w`, `vent_h`, `vent_z`, `vent_pitch` | 3, 25, -65, 8 | 5 vent slots above the port, for the A4988 |
 
 The shell is four flat panels (`Shell_N`, `Shell_S`, `Shell_E`, `Shell_W`) under one parent component `Shell` in `Wave_Box`, colour `WAVE_shell` (warm white). Each panel **hangs from the top plate edge by its top lip** and is held against the wall at the bottom by 2 magnets, so it **lifts straight up and off without tools**, one panel at a time. N/S panels cover the corners; E/W panels fit between them. The top plate and pins stay visible; the lip frames the top plate. The panels are separate (no joinery needed); each fits a 256 bed. With the shell on, the full 0 to 360 deg sweep has no interference (`cad/sim/sweep_shell.csv`), and the lip is 11.8 mm clear of the nearest cap. Electronics bay: on the base in the NE corner, behind the E-wall port.
