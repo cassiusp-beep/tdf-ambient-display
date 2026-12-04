@@ -169,6 +169,7 @@ Photograph the stack laid out in order before step 3 (like `shaft_stack_exploded
 1. Drop the breadboard tray onto its 4 pegs in the NE corner. Its wire notch faces the motor.
 2. Lay the 4 motor wires in the groove in the base, from behind the motor to the tray notch. **Keep them in the groove, clear of the gear and pinion.**
 3. Plug the Feather in with its **USB-C facing the service port**. The 12 V inline jack lead passes through the port next to it.
+   - Optional LiPo (about 60 x 36 x 7, Feather only): lay it flat on the base beside the tray, held with Velcro or tape, clear of the gears and cams, with its lead routed so nothing pinches it. Plug it into the Feather's BAT socket with USB-C unplugged.
 4. **Safety:** the USB-C cable powers the board (the "USB-C BOARD" label). The barrel jack is **12 V for the motor driver only** ("12V MOTOR"). Never plug a 12 V brick into anything on the board side, and keep the kit's 5 V barrel adapter out of this box.
 5. **Rewiring the breadboard later means lifting off the lid and the shell, then removing all 16 pins and both guide plates** (they cover the bay). **Tip: do all the wiring and test the firmware on the bench (step 12's motor test) before the plates go in.**
 

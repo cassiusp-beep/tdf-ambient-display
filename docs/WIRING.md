@@ -22,6 +22,7 @@ For Wed Dec 2, with the parts in hand. Read the whole guide once, then follow th
 | Hookup wire, 22 AWG, red and black, about 20 cm each | 2 | From the inline 12 V jack's solder lugs to the breadboard (VMOT and GND rails). Mark the red one +. |
 | Heat-shrink tubing (or electrical tape) | a few cm | Over the jack's solder joints, so 12 V can't short. |
 | USB-C data cable, long enough to reach the box's port, plus a USB wall charger (5 V) | 1 each | Powers the Feather in the box and at the showcase. |
+| Adafruit LiPo 3.7 V 2000 mAh (optional, Feather only) | 1 | Plugs into the Feather's BAT socket (JST-PH, polarity matches Adafruit boards). The Feather charges it over USB-C at about 200 mA (up to about 10 h from empty; the CHG LED is on while charging). It runs the board, Wi-Fi and LED for roughly 12 to 20 h, **not the motor**. **Never connect 12 V to BAT.** Unplug USB-C before plugging or unplugging the battery, and pull the plug, never the wires. |
 
 ## Step 1: Find the motor's coil pairs (no power)
 
@@ -77,6 +78,7 @@ For Wed Dec 2, with the parts in hand. Read the whole guide once, then follow th
 1. Feather on USB-C first.
 2. **Plug the 12 V adapter in last.**
 3. The 12 V feeds only the A4988. The Feather stays on USB-C.
+4. With the optional LiPo plugged in, the Feather keeps running when USB-C is unplugged (LED and data only). The wave stops unless the 12 V adapter is in.
 
 ## Step 7: First test (motor only)
 
