@@ -73,6 +73,7 @@ Written Nov 27. **Nothing has run on hardware yet.** The builds compile (3 confi
   - set the current limit before the motor is connected (Vref 0.19 V for an R068 board, 0.28 V for R100)
   - check the coil pairs read about 34 ohm
   - follow the power-on order
+- **Battery monitor (Fri Dec 4):** new `src/battery.*` reads the LiPo on BATT_MONITOR (GPIO 35, divide by 2) every 2 s, smoothed. Below about 3.55 V the NeoPixel adds a red double blink every 5 s; it clears above 3.70 V. No battery, or a jumpy or out-of-range reading, never shows low. The per-fetch serial line now ends in `, batt 3.92 V 71%` or `, batt none`. Builds clean and the logic passes a laptop test; not yet run on the board.
 - TODO (Wed Dec 2, Cassius): wire it, set Vref, run `motortest`, then record real step rates, whether the motor stalls at FAST, and what the serial log says. Add a wiring photo and a clip.
 
 ### Data source (W7 E1, DECISIONS 010)

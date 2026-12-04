@@ -5,7 +5,7 @@
 // The net / data / display structure and the HTTP fetch pattern are a port of Roopa Ramanujam's
 // ESP32 web API tutorial (github.com/roopa-ramanujam/ESP32-web-api-example), split into net
 // (Wi-Fi, clock, HTTPS), data (parse, map to 0..1 and to a speed tier), display (NeoPixel) and
-// motion (stepper).
+// motion (stepper). battery watches the LiPo that powers the board and adds a low-battery blink.
 // The wave runs at the slow tier from boot until the first good fetch (the human's choice, so it
 // never sits still); stale data keeps the last tier running.
 #include <Arduino.h>
@@ -14,6 +14,7 @@
 #include "data.h"
 #include "display.h"
 #include "motion.h"
+#include "battery.h"
 
 namespace {
 // Loop watchdog: restart the board if loop() stops running for this long. The stepper keeps
@@ -40,9 +41,11 @@ void startLoopWatchdog() {
 // the tier the new rate maps to, if it changed.
 void updateWaveSpeed() {
   SpeedTier tier = dataTierFor(dataRatePerMin());
-  Serial.printf("[AD] iNat: %.1f obs/min (%lu in %.0f min) -> %s, heap %lu\n", dataRatePerMin(),
+  char batt[32];
+  batteryDescribe(batt, sizeof(batt));
+  Serial.printf("[AD] iNat: %.1f obs/min (%lu in %.0f min) -> %s, heap %lu, %s\n", dataRatePerMin(),
                 (unsigned long)dataTotal(), kRateWindowMin, tierName(tier),
-                (unsigned long)ESP.getFreeHeap());
+                (unsigned long)ESP.getFreeHeap(), batt);
   if (motorStarted && tier == motorTier) return;
   motorTier = tier;
   motorStarted = true;
@@ -58,6 +61,7 @@ void setup() {
   // loop), 5 = interrupt watchdog, 9 = brownout.
   Serial.printf("[AD] reset reason %d\n", (int)esp_reset_reason());
   displayBegin();  // light comes up first, in the waiting state
+  batteryBegin();
   netBegin();
   // Human's choice (option A): run slow from boot until the first good fetch, so the wave never
   // freezes while Wi-Fi joins (CLAUDE.md: never freeze or go dark). The first data tier then
@@ -81,5 +85,6 @@ void loop() {
   }
 
   motionUpdate();
-  displayUpdate(now, dataHasValue(), motorTier, dataRate01(), dataIsStale(now));
+  batteryUpdate(now);
+  displayUpdate(now, dataHasValue(), motorTier, dataRate01(), dataIsStale(now), batteryLow());
 }

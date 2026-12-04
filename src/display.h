@@ -7,6 +7,9 @@
 //                          nudged slightly by the rate within the tier; the breath quickens with
 //                          the tier, mirroring the wave speed
 //   stale data:            same colour, washed out and dimmer, slow breath
+//   battery low:           on top of any of these looks, a brief red double blink every 5 s
+//                          (red 120 ms, dark 120 ms, red 120 ms), then straight back to the
+//                          normal colour and breath, which carries on underneath
 // Each change between these looks, and between tiers, eases over about 2 s instead of snapping.
 // All timing is on millis(); nothing here blocks.
 #pragma once
@@ -16,4 +19,6 @@
 void displayBegin();
 
 // Call every loop. tier and rate01 (0..1, from dataRate01()) are ignored until hasValue is true.
-void displayUpdate(uint32_t nowMs, bool hasValue, SpeedTier tier, float rate01, bool stale);
+// lowBattery (from batteryLow()) adds the red double blink.
+void displayUpdate(uint32_t nowMs, bool hasValue, SpeedTier tier, float rate01, bool stale,
+                   bool lowBattery);

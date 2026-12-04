@@ -24,6 +24,8 @@ For Wed Dec 2, with the parts in hand. Read the whole guide once, then follow th
 | USB-C data cable, long enough to reach the box's port, plus a USB wall charger (5 V) | 1 each | Powers the Feather in the box and at the showcase. |
 | Adafruit LiPo 3.7 V 2000 mAh (optional, Feather only) | 1 | Plugs into the Feather's BAT socket (JST-PH, polarity matches Adafruit boards). The Feather charges it over USB-C at about 200 mA (up to about 10 h from empty; the CHG LED is on while charging). It runs the board, Wi-Fi and LED for roughly 12 to 20 h, **not the motor**. **Never connect 12 V to BAT.** Unplug USB-C before plugging or unplugging the battery, and pull the plug, never the wires. |
 
+Low battery: when the LiPo runs low (below about 3.55 V), the NeoPixel blinks red twice every few seconds over its normal colour. Charge it over USB-C (the CHG LED is on while charging).
+
 ## Step 1: Find the motor's coil pairs (no power)
 
 1. Set the multimeter to resistance (ohms).

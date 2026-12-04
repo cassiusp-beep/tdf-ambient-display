@@ -44,12 +44,22 @@ const float kStaleBreathMs = 8000.0f;
 // this long instead of snapping, so the light never jumps.
 const float kMixMs = 2000.0f;
 
+// Battery low: a red double blink every kLowCycleMs over whatever look is showing. The first
+// blink comes as soon as the battery goes low. Outside the blinks the normal look shows untouched.
+const float kLowColor[3] = {255, 0, 0};
+const float kLowLevel = 1.0f;          // full peak (kMaxLevel), so it reads over any tier colour
+const uint32_t kLowCycleMs = 5000;     // one double blink this often
+const uint32_t kLowFlashMs = 120;      // each red flash
+const uint32_t kLowGapMs = 120;        // dark between the two flashes, so they read as two
+
 float phase = 0.0f;  // breath phase in cycles; advanced by elapsed time so speed changes stay smooth
 uint32_t lastFrameMs = 0;
 float dataMix = 0.0f;   // 0 = waiting look, 1 = data look; moves linearly toward its target
 float staleMix = 0.0f;  // 0 = fresh look, 1 = stale look; moves linearly toward its target
 float shownPos = 0.0f;  // tier position shown, 0 (slow) to 2 (FAST); eases toward each new target
 bool posSet = false;    // the first value is taken as is (dataMix already eases it in)
+bool lowShown = false;  // battery-low overlay active
+uint32_t lowSinceMs = 0;  // when it started, so the blink cycle begins with a blink
 
 // Move a value toward its target by at most step.
 void approach(float& v, float target, float step) {
@@ -85,6 +95,15 @@ float breath(float floorLevel) {
   return floorLevel + (1.0f - floorLevel) * wave;
 }
 
+// Battery-low overlay at this moment: 1 = red flash, -1 = dark gap, 0 = normal look.
+int lowOverlay(uint32_t nowMs) {
+  uint32_t t = (nowMs - lowSinceMs) % kLowCycleMs;
+  if (t < kLowFlashMs) return 1;
+  if (t < kLowFlashMs + kLowGapMs) return -1;
+  if (t < 2 * kLowFlashMs + kLowGapMs) return 1;
+  return 0;
+}
+
 void show(const float rgb[3], float level) {
   float s = level * kMaxLevel;
   pixel.setPixelColor(0, pixel.Color((uint8_t)(rgb[0] * s), (uint8_t)(rgb[1] * s), (uint8_t)(rgb[2] * s)));
@@ -102,7 +121,8 @@ void displayBegin() {
   lastFrameMs = millis();  // so the first frame's dt does not jump the breath phase
 }
 
-void displayUpdate(uint32_t nowMs, bool hasValue, SpeedTier tier, float rate01, bool stale) {
+void displayUpdate(uint32_t nowMs, bool hasValue, SpeedTier tier, float rate01, bool stale,
+                   bool lowBattery) {
   uint32_t dt = nowMs - lastFrameMs;
   if (dt < kFrameMs) return;
   lastFrameMs = nowMs;
@@ -135,5 +155,13 @@ void displayUpdate(uint32_t nowMs, bool hasValue, SpeedTier tier, float rate01, 
 
   phase += dt / periodMs;
   phase -= floorf(phase);
-  show(rgb, level * breath(kBreathFloor));
+
+  // Battery low: the blink replaces the output for a moment; the look and breath above keep
+  // running underneath, so the light picks up exactly where it would have been.
+  if (lowBattery && !lowShown) lowSinceMs = nowMs;
+  lowShown = lowBattery;
+  int overlay = lowBattery ? lowOverlay(nowMs) : 0;
+  if (overlay > 0) show(kLowColor, kLowLevel);
+  else if (overlay < 0) show(kLowColor, 0.0f);
+  else show(rgb, level * breath(kBreathFloor));
 }
