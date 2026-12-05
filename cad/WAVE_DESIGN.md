@@ -306,7 +306,7 @@ Bought Nov 27 from the Jacobs store (DECISIONS 007): NEMA-17 stepper, A4988 driv
 - **Torque check (from the CAD volumes, Nov 27):** pin 24.6 cm3, bars 4.5 / 14.4 / 24.4 / 34.4 cm3 (lines 0 and 6 / 1 and 5 / 2 and 4 / 3). At PLA 1.24 g/cm3 and about 30% effective fill, the lines weigh 10.8, 23.7, 36.6, 49.4, 36.6, 23.7, 10.8 g. The worst net gravity torque is 0.80 N cm at the shaft (camshaft at 116 deg), so 0.40 N cm at the motor. Even printed solid (1.24 g/cm3) it is 2.66 N cm at the shaft, 1.33 N cm at the motor, against about 20 N cm holding torque: 15x to 50x margin before friction. The 7 equal cams cancel exactly. Friction and binding, not motor torque, are the real risk.
 - **Speed tiers at the shaft** (one revolution = one full wave pass). Start here and tune by eye on the module rig; the motor can go much faster:
   - slow: 2 rpm (a wave every 30 s)
-  - okay: 6 rpm (every 10 s)
+  - okay: 12 rpm (every 5 s). Changed Dec 4 on the bench: 6 and 8 rpm sat on the motor's resonance and it twitched back and forth.
   - FAST: 20 rpm (every 3 s)
 - **Power:** the 12 V adapter feeds only the A4988; the Feather stays on USB-C. Ground shared.
 

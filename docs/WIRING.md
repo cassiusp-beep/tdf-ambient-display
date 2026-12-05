@@ -28,6 +28,8 @@ Low battery: when the LiPo runs low (below about 3.55 V), the NeoPixel blinks re
 
 ## Step 1: Find the motor's coil pairs (no power)
 
+**No multimeter?** Hold two motor wires' bare tips together and spin the shaft by hand. If it suddenly feels bumpy and harder to turn, those two are one coil. The other two are the second coil. (On the bench, Dec 4: red and yellow, then green and grey.)
+
 1. Set the multimeter to resistance (ohms).
 2. Touch the probes to each pair of motor wires.
 3. About **34 ohm** across a pair means that pair is one coil. No reading between pairs.
@@ -69,6 +71,8 @@ Low battery: when the LiPo runs low (below about 3.55 V), the NeoPixel blinks re
    - **about 0.28 V** if they are marked **R100**
 5. Unplug the 12 V adapter.
 
+**No multimeter?** This motor (12 V, about 34 ohm per coil) cannot draw more than about 0.35 A from 12 V, so it cannot be overdriven. The risk is the opposite: a pot turned too low makes the motor buzz or wiggle in place. Start with the 12 V unplugged, turn the pot a quarter turn clockwise at a time, test, and stop at 3 quarter turns in total. On the bench (Dec 4) the motor went from wiggling to turning after the pot was turned up; the driver stayed only slightly warm.
+
 ## Step 5: Connect the motor
 
 1. Confirm the 12 V adapter is unplugged.
@@ -96,13 +100,13 @@ Low battery: when the LiPo runs low (below about 3.55 V), the NeoPixel blinks re
 | Tier | NeoPixel colour | Target steps/s |
 |---|---|---|
 | Slow | Blue | 213 |
-| Okay | Green | 640 |
+| Okay | Green | 1280 |
 | FAST | Orange | 2133 |
 
 Serial prints a line like `[AD] motortest: <tier>, target X steps/s, actual Y steps/s`.
 
 **Watch for:**
-- **Buzzing at FAST.** This is the mid-band resonance of a NEMA-17. If it happens, nudge the rpm in `src/tier.h`.
+- **Twitching or buzzing at one tier.** This is the resonance of a NEMA-17. If it happens, move that tier's rpm in `src/tier.h`. On the bench (Dec 4), okay twitched at 6 and 8 rpm and ran smoothly at 12 rpm (a short twitch while it speeds up is normal).
 - **Skipped steps.** The actual steps/s falls well below the target, or the motor stalls.
 - **A hot driver.** Warm is fine at 0.35 A. No heatsink is needed.
 

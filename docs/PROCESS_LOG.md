@@ -61,7 +61,7 @@ A geometry check found that 44 mm square pins in square holes would rack, and th
 Written Nov 27. **Nothing has run on hardware yet.** The builds compile (3 configurations, 0 warnings), and that is all I can claim.
 
 - **Driver code:** NEMA-17 through the A4988 with FastAccelStepper 0.33.14. It makes the step pulses with the ESP32's RMT hardware, so Wi-Fi cannot stall them.
-- **Three tiers:** camshaft 2, 6 and 20 rpm, which is 213, 640 and 2133 steps/s at 1/16 microstepping through the 2:1 gears, ramped at 800 steps/s2.
+- **Three tiers:** camshaft 2, 6 and 20 rpm, which is 213, 640 and 2133 steps/s at 1/16 microstepping through the 2:1 gears, ramped at 800 steps/s2. (Dec 4: okay moved to 12 rpm, 1280 steps/s, after it twitched on the bench at 6 and 8.)
 - **Hysteresis:** the tier thresholds are 0.33 and 0.67, plus or minus 0.03, so the wave does not flicker between tiers.
 - **Boot:** I chose for it to run slow from boot until the first data arrives.
 - **Stand-in data:** weather temperature drove the tiers at first; replaced the same day by iNaturalist (next section).

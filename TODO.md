@@ -45,7 +45,7 @@ ESP32 + web API, displayed through light, water or movement, museum quality. Wor
   - [x] Firmware done (Nov 27, reviewed PASS), flashed Nov 28: NTP time, https count over the last 30 min ending 2 min ago, tiers slow < 100, okay 100 to 120, FAST > 120 per minute (hysteresis 2). NeoPixel previews the tiers: slow blue-teal, okay green, FAST orange (255, 45, 0); breath periods 6 s, 3 s, 1 s
   - [x] Home Wi-Fi test (Nov 28): fetched HTTP 200 and read 158 obs/min, so FAST
   - [x] Firmware showcase fixes from the Nov 27 review: hung-fetch watchdog, softer stale transition, pin dependency versions
-- [x] Motor firmware (Nov 27, reviewed PASS): A4988 STEP/DIR speed tiers (slow 2 rpm, okay 6 rpm, FAST 20 rpm at the shaft), non-blocking; current limit to about 0.35 A first
+- [x] Motor firmware (Nov 27, reviewed PASS): A4988 STEP/DIR speed tiers (slow 2 rpm, okay 12 rpm since Dec 4, FAST 20 rpm at the shaft), non-blocking; current limit to about 0.35 A first
 
 ### Open
 

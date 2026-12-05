@@ -6,7 +6,7 @@ enum SpeedTier { TIER_SLOW = 0, TIER_OKAY = 1, TIER_FAST = 2 };
 
 const float kTierCamRpm[] = {
     2.0f,   // slow: a wave every 30 s
-    6.0f,   // okay: a wave every 10 s
+    12.0f,  // okay: a wave every 5 s (6 and 8 rpm twitched on the bench, Dec 4: motor resonance)
     20.0f,  // FAST: a wave every 3 s
 };
 
