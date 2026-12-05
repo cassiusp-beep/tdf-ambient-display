@@ -4,6 +4,17 @@ Everything to print is in this folder, already in print pose: lay each file flat
 
 **Laser-cut ply (Nov 28, DECISIONS 011):** the top plate (now a lid that sits on top, located by the column pegs) and the shell are now cut from 1/8 in plywood (`cad/laser/`), so `top_plate_x1` and the `shell_*` files are no longer printed. They stay here as an optional printed alternative (plates in `3_plates/optional_printed_alternative/`). New: `ply_dowel_x6.stl` (laminate alignment pins). Active plates: 11 (`3_plates/PLATES.md`).
 
+**Base posts replace the walls (Dec 5, DECISIONS 012):** the printed walls warped and the printed guide plates are replaced by laser-cut ply (`cad/laser/`, sheets 4 to 6). Print **P19_base_posts** (4 posts) instead of P07, P08, P13, P14 (walls) and P09, P10 (guide plates). Those files stay here as a fallback.
+
+| File | Copies | Orientation | Settings | Time |
+|---|---|---|---|---|
+| `base_post_x3.stl` | 3 (N, S, W) | lying on a side face, as exported (the diamond peg prints with 45 deg faces) | 0.28 mm, 3 walls, 15% gyroid, no supports, no brim needed | about 3.5 to 4.5 h for all 4 (one plate, P19) |
+| `base_post_E_x1.stl` | 1 (E) | lying on its north face, as exported: the wire tunnel at the foot opens upward | same | |
+
+- Each post is about 52 cm3 of envelope (157.4 x 18.4 x 24 in print pose), so the plate uses about 100 to 120 g of PLA. Bambu Studio gives the exact time when you slice.
+- Check after printing: the diamond peg should drop into a D3.2 hole on the laser test strip (`col 3.2`). If it is tight, scrape its corners with a knife: it only locates.
+- Made by `cad/tools/post_gen.py` (needs numpy, trimesh, manifold3d), not yet from Fusion (Fusion did not respond on Dec 5).
+
 **Simulation status: PASSED (Nov 28).**
 - Full 0 to 345 deg sweep through the joints, every part including the ply shell, the ply lid and the electronics. No interference; measured cam heights equal expected (`cad/sim/sweep_lid.csv`).
 - Gear mesh: tooth gap 0.117 per side.

@@ -2,6 +2,25 @@
 
 What to cut, on what, with which settings, in which order. The **shell** is 4 finger-jointed ply walls that slide down over the printed box. The **lid** (the top plate with the 16 windows) is two laminated ply layers that sit on top, located by the 4 printed column pegs. In file names, "hood" means the shell. The step-by-step build with pictures is **[LASER_ASSEMBLY.md](LASER_ASSEMBLY.md)**. Design: `cad/WAVE_DESIGN.md` (ply section) and DECISIONS 011.
 
+## New Dec 5: wood guide plates (DECISIONS 012)
+
+The two guide plates (the plates the pin stems slide through) are now cut from 1/8 in ply too, because the printed ones warp. Each plate is **2 identical layers glued with PVA**. Assembly with pictures: [LASER_ASSEMBLY.md](LASER_ASSEMBLY.md), section "Guide plates".
+
+| Order | File | Board | Cuts | Engraves | Laser time (rough) |
+|---|---|---|---|---|---|
+| 1 | `sheet6_STEM_TEST_cut_first` | the sheet-4 board, top-right corner (x 469 to 554 mm) | a small strip: round holes R 0.15 / R 0.25 / R 0.35, double-D holes D 0.15 / D 0.25 / D 0.35, column holes D3.2 and D3.4 | labels | 2 min |
+| 2 | `sheet4_guide_lower_L1_L2_D0.25` (or `_D0.15`, `_D0.35`) | same board, without moving it | lower plate layers L1 and L2, 219.6 square, 16 double-D holes, 4 column holes D3.2 | "LOWER GUIDE  L1" / "L2", the fit ("D 0.25"), N | 6 min |
+| 3 | `sheet5_guide_upper_U1_U2_R0.25` (or `_R0.15`, `_R0.35`) | a new board | upper plate layers U1 and U2, 16 round holes, 4 column holes D3.2 | "UPPER GUIDE  U1" / "U2", the fit ("R 0.25"), N | 6 min |
+
+- **You need 2 more sheets of 12 x 24 in** (one per plate). The test strip shares the sheet-4 board.
+- **Pick the fit on the test strip.** Push a real printed pin's stem through each hole. Choose the **smallest round hole** the stem slides through under its own weight without rattling: that number picks the sheet-5 file (`_R0.15`, `_R0.25` or `_R0.35`). Do the same with the double-D holes (turn the stem so its flats match) for sheet 4 (`_D...`). The two numbers can differ.
+- **Kerf:** use the same folder as the rest (`cad/laser/`, `kerf_0.10/` or `kerf_0.20/`). Cut the test strip from that same folder, so the number on the strip is the number of the file.
+- **Column holes:** a printed column peg (Ø3) and the base post's diamond peg (3.11 across the corners) should both drop into `col 3.2`. If they only fit `col 3.4`, ream the plate holes with a 3.4 mm (or #29) drill bit by hand after gluing; don't recut.
+- The second layer of each plate is turned 90 deg on the board, so the grains cross and the laminate stays flat. The hole pattern is the same either way.
+- **Laminating:** PVA wood glue, a thin film, with **real pins pushed through the stem holes as the alignment** (no dowels needed). Details in LASER_ASSEMBLY.md.
+- Previews: `img/preview_sheet4_*.png`, `img/preview_sheet5_*.png`, `img/preview_sheet6_STEM_TEST_cut_first.png`.
+- Regenerate (for example with a measured ply thickness or another kerf): `python3 tools/laser_gen.py laser/custom --kerf 0.15` from `cad/`. The stem fits on the test strip are set by `FITS` in `laser_gen.py`.
+
 ## Material
 
 - **1/8 in plywood** (3.175 mm nominal; the real thickness is usually 2.9 to 3.2). Baltic birch or another laser-grade ply. MDF-core "craft ply" also cuts, but it engraves darker and its glue lines can stop the laser.

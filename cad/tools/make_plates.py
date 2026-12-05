@@ -20,6 +20,7 @@ PLATES = [
  ("P10_guide_upper",       "L3 test: upper guide plate. 0.2 mm.", [("2_box/guide_plate_upper_x1.stl",1)]),
  ("P13_wall_E_port",       "Full box: E wall with USB-C / 12 V port and vents. 0.28 mm.", [("2_box/box_wall_e_port_x1.stl",1)]),
  ("P14_wall_W",            "Full box: W wall. 0.28 mm.", [("2_box/box_wall_w_x1.stl",1)]),
+ ("P19_base_posts",        "DECISIONS 012: 4 base posts (N, S, W + E with wire tunnel), lying on the side. 0.28 mm.", [("2_box/base_post_x3.stl",3),("2_box/base_post_E_x1.stl",1)]),
 ]
 # Optional printed alternative to the laser-cut ply (DECISIONS 011); not in the active list, build with --optional
 OPTIONAL = [
@@ -117,6 +118,9 @@ def write_svg(path, title, rects):
         out.append(f'<text x="{X+3:.1f}" y="{Y+13:.1f}">{name}</text>')
     out.append("</svg>"); open(path, "w").write("\n".join(out))
 
+if "--only" in sys.argv:   # rebuild just one plate, keep the others and the summary as they are
+    ONLY = sys.argv[sys.argv.index("--only") + 1]
+    PLATES = [p for p in PLATES + OPTIONAL if p[0] == ONLY]
 os.makedirs(OUT, exist_ok=True)
 summary = []
 for name, purpose, items in PLATES:
@@ -166,4 +170,8 @@ for name, purpose, items in PLATES:
     write_svg(os.path.join(OUT, name + "_layout.svg"), name, rects)
     summary.append((name, purpose, len(objs), maxx, maxy, zmax, ", ".join(sorted({o["name"].rsplit("_",1)[0] if o["name"][-1].isdigit() and "_" in o["name"] else o["name"] for o in objs}))))
 for s in summary: print(f"{s[0]:18s} parts={s[2]:2d} footprint={s[3]:6.1f}x{s[4]:6.1f} height={s[5]:6.1f} | {s[6]}")
-import json; json.dump(summary, open(os.path.join(OUT, "_summary.json"), "w"))
+import json
+if "--only" in sys.argv:
+    old = json.load(open(os.path.join(OUT, "_summary.json")))
+    summary = [o for o in old if o[0] != ONLY] + [list(x) for x in summary]
+json.dump(summary, open(os.path.join(OUT, "_summary.json"), "w"))

@@ -134,3 +134,21 @@ Settled choices. Do not reopen one without new evidence. Each entry: what, alter
   - The shell only rests on the table, so carry the box by the base.
   - The printed P11 and P15 to P18 stay as an optional fallback (`cad/print/3_plates/optional_printed_alternative/`).
 - **Familiar or new:** new for this project (ply shell and laminated lid; cut files generated from code with kerf compensation).
+
+## 012 Wood guide plates and printed base posts replace the warped walls (Dec 5, 2026)
+
+- **Decided** (approved by Cassius Dec 5; spec `docs/superpowers/specs/2026-12-05-wood-guide-plates-posts-design.md`):
+  - **4 printed base posts** (`Base_Post_N/S/E/W`, 24 x 14, 153 tall) at the middle of each edge carry the lower guide plate. A small diamond peg on top goes into the plate's column hole from below; a lip at the foot drops into the old wall step, so the 4 posts centre the plate. The feet are glued to the base with CA. The E post has a tunnel over the motor-wire groove.
+  - **Both guide plates are laser-cut** from 1/8 in ply, 2 identical layers glued with PVA. Lower: 16 double-D holes. Upper: 16 round holes. Both: 4 column holes D3.2. The stem fit is picked on the day from a test strip (0.15, 0.25 or 0.35 per side).
+  - **The printed walls** (P07, P08, P13, P14) **and printed guide plates** (P09, P10) are retired; they stay hidden in Fusion and their files stay in `cad/print/`.
+  - **The motor mount is glued** (CA or epoxy) on its old slots after the mesh gauge sets the gear centre distance; its snap tabs broke.
+- **Alternatives:** reprint the walls (about 20 h, and they may warp again); printed guide plates again (large flat PLA plates warp too); wooden posts or dowels (would need drilling and jigs on the day).
+- **Why:**
+  - The walls had one structural job, carrying the lower plate. 4 small posts do it with about 4 h of printing.
+  - Laser-cut holes are truer than printed ones, and ply stays flat.
+  - The assembly jigs itself: posts pegged into the plate and lowered so the lips drop into the step.
+- **Cost:**
+  - Gluing time on the build day.
+  - The lid now rests only on the 4 upper columns, at z 112 + 2T for a laminate of thickness T (124.7 at nominal ply), 0.7 higher than before. The shell top (123.6) stays below it, so the lid never sits on the shell; the shell's top tabs end about 0.7 below the lid top.
+  - The Fusion model of these parts is still to do (Fusion did not respond on Dec 5); the print and cut files were made from code with the measured numbers.
+- **Familiar or new:** new.

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Wave Box laser sheets: 4-panel finger-jointed ply hood and the two-layer ply lid (top plate).
+"""Wave Box laser sheets: 4-panel finger-jointed ply hood, the two-layer ply lid (top plate), and (Dec 5, DECISIONS 012)
+the two-layer ply guide plates (sheets 4 and 5, one file per stem fit) with the stem-fit test strip (sheet 6).
 
 Usage:  python3 laser_gen.py OUT_DIR [--kerf 0.15] [--t 3.0] [--sheet 609.6x304.8]
 Needs text_outlines.json next to this script (Arial Bold outlines, made by fontgen.py with fontTools).
@@ -322,6 +323,79 @@ for j, kv in enumerate((0.10, 0.15, 0.20)):  # D3.0 dowel hole + D3.2 lid hole f
     s0.txt('D3.0', ox + 7, y - 16, 2.2, align='center')
     s0.txt('D3.2', ox + 19, y - 16, 2.2, align='center')
 report.append(s0.write())
+
+
+# ---------------- guide plates (DECISIONS 012): 2-layer ply laminates that replace the printed guide plates
+# Plate frame: centre origin, +v = N, +u = E (same as the lid). 219.6 square, 16 stem holes on the 50 pitch, 4 column holes
+# D3.2 at r 101.6 mid-edge. Lower plate: double-D holes (flats facing E and W, as on the printed P09 plate: flats at
+# u = +-(stem_d/2 - dflat_depth + fit)). Upper plate: round holes. One stem fit per file (picked from sheet 6).
+GP = 219.6                    # guide plate outline (Guide_Plate_Lower / _Upper)
+STEM_D, DFLAT = 12.0, 1.0     # stem_d, dflat_depth (WAVE_DESIGN)
+FITS = (0.15, 0.25, 0.35)     # stem clearance per side tried on the test strip; the printed plates used fit_pin 0.4
+
+
+def stem_hole(cx, cy, fit, dd, k=None, n=96):
+    """round (dd False) or double-D (dd True) stem hole, kerf-compensated: every edge moves in by kerf/2"""
+    kk = (K if k is None else k) / 2
+    R = STEM_D / 2 + fit - kk
+    if not dd:
+        return circle(cx, cy, R, n)
+    xf_ = STEM_D / 2 - DFLAT + fit - kk          # flat distance from the centre
+    a0 = math.acos(xf_ / R)
+    pts = []
+    for side in (0, 1):                          # arc on +y between the flats, then arc on -y
+        a_start = a0 + side * math.pi
+        a_end = math.pi - a0 + side * math.pi
+        m = max(8, int(n * (a_end - a_start) / (2 * math.pi)))
+        pts += [(cx + R * math.cos(a_start + (a_end - a_start) * i / m), cy + R * math.sin(a_start + (a_end - a_start) * i / m)) for i in range(m + 1)]
+    return pts
+
+
+def guide_layer(sh, cx, cy, rot, dd, fit, label, fit_label):
+    sh.outline(xf(rect(-GP / 2, -GP / 2, GP / 2, GP / 2), cx, cy, rot))
+    for r in range(4):
+        for c in range(4):
+            u, v = (c - 1.5) * PITCH, (1.5 - r) * PITCH
+            sh.inner.append(xf(stem_hole(u, v, fit, dd), cx, cy, rot))
+    for (u, v) in ((0, COL_R), (0, -COL_R), (COL_R, 0), (-COL_R, 0)):
+        (x, y), = xf([(u, v)], cx, cy, rot)
+        sh.chole(x, y, COL_HOLE / 2)
+    for s_, u, v, h in ((label, -50.0, -101.0, 4.0), (fit_label, 55.0, -101.0, 3.5), ('N', 0.0, 86.0, 6.0)):
+        loops, w = text(s_, u, v, h, align='center')
+        sh.fills += [xf(l, cx, cy, rot) for l in loops]
+
+
+PW = GP + K + 8               # pitch of the two layers on the board
+for fit in FITS:
+    # ---------------- sheet 4: lower guide plate L1 + L2 (double-D), L2 turned 90 deg for cross grain
+    s4 = Sheet('sheet4_guide_lower_L1_L2_D%.2f' % fit, 'Sheet 4: lower guide plate L1 and L2, double-D stem holes, fit %.2f per side' % fit)
+    for i, lab in enumerate(('LOWER GUIDE  L1', 'LOWER GUIDE  L2')):
+        guide_layer(s4, M + GP / 2 + i * PW, M + GP / 2, 90 * i, True, fit, lab, 'D %.2f' % fit)
+    report.append(s4.write())
+    # ---------------- sheet 5: upper guide plate U1 + U2 (round)
+    s5 = Sheet('sheet5_guide_upper_U1_U2_R%.2f' % fit, 'Sheet 5: upper guide plate U1 and U2, round stem holes, fit %.2f per side' % fit)
+    for i, lab in enumerate(('UPPER GUIDE  U1', 'UPPER GUIDE  U2')):
+        guide_layer(s5, M + GP / 2 + i * PW, M + GP / 2, 90 * i, False, fit, lab, 'R %.2f' % fit)
+    report.append(s5.write())
+
+# ---------------- sheet 6: stem-fit test strip, in the free end of the sheet-4 board (cut it first, like sheet 0)
+s6 = Sheet('sheet6_STEM_TEST_cut_first', 'Stem-fit test strip: round and double-D stem holes at 3 clearances, column holes D3.2 and D3.4 (on the sheet-4 board)')
+X6 = M + 2 * PW + 4           # right of the two lower-plate layers
+SW6, SH6 = 84.0, 74.0
+y6 = SH - M - SH6
+s6.outline(rect(X6, y6, X6 + SW6, y6 + SH6))
+s6.txt('STEM TEST: cut first', X6 + SW6 / 2, y6 + SH6 - 7, 3.0, align='center')
+for j, fit in enumerate(FITS):
+    hx = X6 + 14 + j * 28
+    s6.inner.append(stem_hole(hx, y6 + 47, fit, False))
+    s6.txt('R %.2f' % fit, hx, y6 + 37, 2.6, align='center')
+    s6.inner.append(stem_hole(hx, y6 + 25, fit, True))
+    s6.txt('D %.2f' % fit, hx, y6 + 15, 2.6, align='center')
+for j, dh in enumerate((3.2, 3.4)):
+    hx = X6 + 14 + j * 28
+    s6.chole(hx, y6 + 6.5, dh / 2)
+    s6.txt('col %.1f' % dh, hx + 10, y6 + 5.5, 2.4, align='center')
+report.append(s6.write())
 print('kerf %.2f  ply %.3f  sheet %.1f x %.1f' % (K, T, SW, SH))
 for r in report:
     print(r)

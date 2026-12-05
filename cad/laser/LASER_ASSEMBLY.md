@@ -2,11 +2,11 @@
 
 One action per step. Pictures are in `img/`. Part names match what is engraved on the parts. Laser settings, files and kerf choices: [LASER_NOTES.md](LASER_NOTES.md). The rest of the box: [docs/ASSEMBLY.md](../../docs/ASSEMBLY.md) (its step 11 points back here, to steps 22 to 24).
 
-How it fits together: the **shell** (4 ply walls) slides down over the printed box and stands on the table. The **lid** (the top plate with the 16 windows, two ply layers) sits on top, dropped onto the 4 printed column pegs. To open the box, lift the lid, then the shell. See `../renders/lid_shell_exploded.png` and `../renders/lid_shell_section_detail.png`.
+How it fits together: the **shell** (4 ply walls) slides down over the mechanism and stands on the table around the printed base (since Dec 5 there are no printed walls: 4 posts carry the plates). The **lid** (the top plate with the 16 windows, two ply layers) sits on top, dropped onto the 4 printed column pegs. To open the box, lift the lid, then the shell. See `../renders/lid_shell_exploded.png` and `../renders/lid_shell_section_detail.png`.
 
 ![lift-off order](../renders/lid_shell_exploded.png)
 
-Time: about 40 min at the laser, 30 min gluing, 10 min waiting.
+Time: about 40 min at the laser, 30 min gluing, 10 min waiting. The guide plates (section "Guide plates", added Dec 5) add about 20 min at the laser and 30 min of gluing.
 
 ## Parts checklist
 
@@ -74,7 +74,7 @@ Optional inside labels: before step 5 or 6, flip that board left to right, run i
 **10. Dry fit L2 on top**, k numbers up. Turn L2 until **all its slots sit over L1's slots** (4 small hook slots, 8 long tab slots) and the N on L2 is over the N on L1. It must drop over the 4 dowels and lie flat. Don't glue yet.
 ![L2 on L1](img/laminate_L2_on.png)
 
-**11. Dry fit the pair on the box** (walls and upper columns in, no shell): the 4 column pegs drop into the edge holes and the hooks pass through the slots. Every cap should sit centred in its window. Lift it off.
+**11. Dry fit the pair on the box** (posts, plates and upper columns in, no shell): the 4 column pegs drop into the edge holes. Every cap should sit centred in its window. Lift it off.
 ![onto the pegs](img/lid_onto_pegs.png)
 
 **12. Lift L2 off and spread glue on L1.** Recommended: a thin, even film of PVA wood glue over the whole frame and webs, kept 2 mm back from every window, slot and hole. (CA option: gel or slow-set CA in the dots shown, one half of the frame at a time: 50-odd dots take longer than CA's open time.)
@@ -94,7 +94,7 @@ Optional inside labels: before step 5 or 6, flip that board left to right, run i
 **16. Tape each outside corner** with 2 or 3 strips of masking tape across the joint. The tape holds the dry fit and also masks the show faces.
 ![all four panels](img/hood_step3_all.png)
 
-**17. Test the dry shell on the box**: lower it straight down over the walls (port slot over the E wall) and lift it off. It should slide without forcing. If it binds, sand the inside of the tightest spot before any glue.
+**17. Test the dry shell on the box**: lower it straight down over the mechanism (port slot on the E side) until it stands on the table around the base, and lift it off. It should slide without forcing. If it binds, sand the inside of the tightest spot before any glue.
 ![hood lift](img/hood_lift_off.png)
 
 **18. Glue the first corner (N and E) from the inside.** Shell standing on the table, tape outside. Run 3 or 4 small dots of gel CA down the inside of the corner, into the joint line. Press the corner closed, check it with the square, and hold 60 s.
@@ -112,10 +112,10 @@ Optional inside labels: before step 5 or 6, flip that board left to right, run i
 
 ## On the box
 
-**22. Shell on** (ASSEMBLY.md step 11): port slot over the E wall, lower it straight down until it stands on the table.
+**22. Shell on** (ASSEMBLY.md step 11): port slot on the E side, lower it straight down until it stands on the table around the base.
 ![shell on, port side](img/hood_on_port_side.png)
 
-**23. Lid on:** k numbers up, the N toward the N wall. Lower it flat: the shell's 8 top tabs come up through the 8 long slots and end flush with the lid top (on thin ply they may stand up to about 0.5 mm proud: sand flush, see LASER_NOTES), the 4 column pegs drop into the small edge holes, and the hooks pass through their slots. The slots are 1 mm loose around the tabs on purpose: the pegs locate the lid, the tabs are only for looks. Nothing clicks; there is a thin shadow line between the shell's top edge and the lid.
+**23. Lid on:** k numbers up, the N toward the N wall. Lower it flat: the shell's 8 top tabs come up through the 8 long slots and end flush with the lid top, or since Dec 5 about 0.7 mm below it, because the lid now sits on the thicker ply guide plates (on thin ply they may stand up to about 0.5 mm proud: sand flush, see LASER_NOTES), and the 4 column pegs drop into the small edge holes. (The 4 small hook slots are left over from the old walls; nothing goes through them now.) The slots are 1 mm loose around the tabs on purpose: the pegs locate the lid, the tabs are only for looks. Nothing clicks; there is a thin shadow line between the shell's top edge and the lid.
 ![corner close-up](../renders/lid_shell_corner_closeup.png)
 ![lid onto the pegs](img/lid_onto_pegs.png)
 ![closed](../renders/lid_shell_closed.png)
@@ -125,11 +125,59 @@ Optional inside labels: before step 5 or 6, flip that board left to right, run i
 
 ---
 
+## Guide plates (new Dec 5, DECISIONS 012)
+
+The two guide plates are the flat squares with 16 round holes that the pin stems slide through. They are now ply, 2 layers glued into one plate. The **lower** plate has double-D holes (two flat sides) and its layers are **L1** and **L2**. The **upper** plate has round holes and its layers are **U1** and **U2**. Files and the fit choice: [LASER_NOTES.md](LASER_NOTES.md), "New Dec 5".
+
+You need: 2 boards of 1/8 in ply (12 x 24 in), PVA wood glue, a scrap card to spread it, 4 printed pins, a flat surface, weights (books), paper towel and a damp cloth.
+
+**G1. Cut the stem test strip.** Put a new board in the laser, top-left corner at home, and run `sheet6_STEM_TEST_cut_first` (from the same kerf folder as your other files).
+![stem test strip](img/preview_sheet6_STEM_TEST_cut_first.png)
+
+**G2. Try the round holes.** Push one printed pin's stem into R 0.15, R 0.25 and R 0.35. Pick the smallest one the stem slides through under its own weight, without rattling. Write the number down.
+
+**G3. Try the double-D holes.** Turn the stem so its two flats line up with the hole's flats. Try D 0.15, D 0.25 and D 0.35 the same way. Write that number down too.
+
+**G4. Try the column holes.** Drop a printed column peg and a base post's diamond peg into `col 3.2`. Both should go in with no force. (If only `col 3.4` works, you will drill the plate holes out with a 3.4 mm bit later.)
+
+**G5. Cut sheet 4 on the same board**, without moving it: the `sheet4_guide_lower_L1_L2_D...` file with the D number from G3. This gives L1 and L2.
+![sheet 4](img/preview_sheet4_guide_lower_L1_L2_D0.25.png)
+
+**G6. Cut sheet 5 on a new board:** the `sheet5_guide_upper_U1_U2_R...` file with the R number from G2. This gives U1 and U2.
+![sheet 5](img/preview_sheet5_guide_upper_U1_U2_R0.25.png)
+
+**G7. Wipe the smoke off** all 4 layers with a barely damp cloth and let them dry for 5 minutes.
+
+**G8. Dry fit the lower plate.** Lay L1 flat, engraving up. Lay L2 on top, engraving up, with both N marks on the same edge. All the holes must line up.
+
+**G9. Push 4 pins down through the corner stem holes** of both layers, flats matching the double-D holes. The pins hold the layers in line. Check that it lies flat.
+
+**G10. Pull the pins out and lift L2 off.**
+
+**G11. Spread a thin film of PVA on L1's top face.** Keep the glue 2 mm back from every hole, so it can't squeeze into a hole.
+
+**G12. Lay L2 back on**, N over N.
+
+**G13. Push the 4 corner pins back through both layers.** Turn each pin a little to check it still slides.
+
+**G14. Put weights on the plate**, around the pins, for 30 minutes.
+
+**G15. Pull the pins out after 10 minutes and wipe them.** Push each one back in and out once, so no glue sets in the holes. Then leave the weights on for the rest of the 30 minutes.
+
+**G16. Check every hole.** Look through each one. Wipe any glue out with a damp toothpick. The 4 small column holes (middle of each edge) must be clear.
+
+**G17. Do the same for the upper plate** (U1 and U2, steps G8 to G16). Its holes are round, so the pins can sit at any angle.
+
+**G18. Let both plates dry for 1 hour before you build** (overnight is better). Then continue with [docs/ASSEMBLY.md](../../docs/ASSEMBLY.md) step 6 (posts and plates).
+
+---
+
 ## Hold times
 
 | Joint | Hand pressure | Gentle handling | Full strength |
 |---|---|---|---|
 | Laminate (PVA film, recommended) | 30 min under weights | 1 h | overnight |
+| Guide plate laminate (PVA film, pins as alignment) | 30 min under weights | 1 h | overnight |
 | Laminate (gel or slow CA, one half at a time) | 60 s per half under a weight | 10 min | a few hours |
 | Shell corner (gel CA) | 60 s | 10 min | a few hours |
 | With accelerator | 10 s | 2 min | a few hours |
@@ -138,7 +186,7 @@ Optional inside labels: before step 5 or 6, flip that board left to right, run i
 
 - **Glued out of square, still wet (under 30 s):** twist it square and hold again.
 - **Glued wrong and already set:** brush acetone or CA debonder into the joint, wait 1 to 2 minutes, and work it apart gently. Sand off the old glue before regluing.
-- **L2 glued turned 90 deg** (slots don't line up): the hooks won't pass through. Separate the layers with debonder (above), or cut a new L2 (sheet 3 again, about 15 min).
+- **L2 glued turned 90 deg** (slots don't line up): the shell tabs won't pass through. Separate the layers with debonder (above), or cut a new L2 (sheet 3 again, about 15 min).
 - **White haze (CA fog) on a face:** sand lightly with 220, or wipe with a little acetone on a cloth (test on a scrap first).
 - **A finger stands proud, or the corner shows a step:** sand flush with 150 grit on a block, then 220.
 - **Shell too tight on the box:** sand the inside face where it rubs (usually a glue bead in a corner).

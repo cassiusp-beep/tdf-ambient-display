@@ -4,6 +4,15 @@
 
 Settings: see `../PRINT_NOTES.md` (Bambu Studio section). No part uses supports. Layer heights are never mixed on one plate.
 
+## Dec 5 update (DECISIONS 012): P19 replaces the walls and printed guide plates
+
+| Plate | Parts (copies) | Layer | Footprint (mm) | Time (rough) |
+|---|---|---|---|---|
+| **P19_base_posts** | base_post x3 (N, S, W), base_post_E (wire tunnel) | 0.28, 3 walls, 15% | 181 x 157, 24 tall | 3.5 to 4.5 h |
+
+- **Retired:** P07, P08, P13, P14 (walls, warped) and P09, P10 (printed guide plates; the guide plates are now laser-cut ply, `cad/laser/` sheets 4 to 6). Their files stay as a fallback.
+- Rebuild only this plate with `python3 cad/tools/make_plates.py cad/print --only P19_base_posts`.
+
 ## Plate list (L3 = needed for the line-3 test on Dec 2)
 
 | # | Plate | Parts (copies) | Layer | Footprint (mm) | Time (rough) |
@@ -41,7 +50,7 @@ The laser-cut ply shell and lid replace these. The files stay in `optional_print
 
 | Fit | Plates |
 |---|---|
-| `fit_pin` / `fit_dflat` | P09 + P10 |
+| `fit_pin` / `fit_dflat` | P09 + P10 (now laser-cut: recut sheets 4 and 5 with another fit) |
 | `fit_bore` / `dog_backlash` | P03 |
 | `fit_peg` | P04 |
 | `fit_bearing` | P02 (blocks only: reprint `bearing_block_x2` from `../2_box/`) and the end caps on P03 |

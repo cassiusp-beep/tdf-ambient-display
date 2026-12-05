@@ -2,7 +2,9 @@
 
 This guide is for the bench on Wed Dec 2. Work through it in order, and tell the Claude chat after each numbered section (and right away if anything binds or doesn't fit). Electronics are in [WIRING.md](WIRING.md); this guide only sends you there at step 10.
 
-**Laser-cut ply (DECISIONS 011):** the lid (the top plate with the 16 windows) and the shell are now cut from 1/8 in plywood on Dec 2, not printed. Cutting and gluing them is in **[cad/laser/LASER_ASSEMBLY.md](../cad/laser/LASER_ASSEMBLY.md)** (its steps 1 to 21; this guide's step 11 is its steps 22 to 24). The lid just sits on top, located by the 4 column pegs; the shell slides down over the walls. Lift the lid off, then the shell, and everything is open. The printed top plate and shell (P11, P15 to P18) remain as an optional fallback.
+**Laser-cut ply (DECISIONS 011):** the lid (the top plate with the 16 windows) and the shell are now cut from 1/8 in plywood on Dec 2, not printed. Cutting and gluing them is in **[cad/laser/LASER_ASSEMBLY.md](../cad/laser/LASER_ASSEMBLY.md)** (its steps 1 to 21; this guide's step 11 is its steps 22 to 24). The lid just sits on top, located by the 4 column pegs; the shell slides down over the mechanism and stands around the base. Lift the lid off, then the shell, and everything is open. The printed top plate and shell (P11, P15 to P18) remain as an optional fallback.
+
+**New Dec 5 (DECISIONS 012): no printed walls, wood guide plates.** The printed walls warped, so **4 printed base posts** (P19) now carry the lower guide plate, and **both guide plates are laser-cut ply** (2 layers each, glued in [LASER_ASSEMBLY.md](../cad/laser/LASER_ASSEMBLY.md) steps G1 to G18). The motor mount's snap tabs broke, so it is **glued** after the mesh gauge sets the gear distance (step 5). Step 6 is new. Drawing of a post: `cad/renders/base_post_section.png`.
 
 **What's different now (DECISIONS 009):** no heat-set inserts, no set screws, no collars, no magnets, no screws in the frame. Parts click, slide or drop together. The cams phase themselves: each one only seats on its neighbour at the right angle. The only screws are the 4 x M3 x 8 that hold the motor.
 
@@ -56,9 +58,9 @@ Colours: cam k, bar k and the pins of line k (row + column = k) share a colour. 
 | Bearing blocks (2 snap tabs underneath), motor mount (2 snap tabs) and the mesh gauge | 2 + 1 + 1 | P02 |
 | Ply laminate dowels (2.85 x 5, 4 + 2 spare) | 6 | P02 |
 | Box base | 1 | P06 |
-| Long N/S walls (2 hooks on top of each) | 2 | P07, P08 |
-| Short walls: E (port and vents) and W | 1 + 1 | P13, P14 |
-| Guide plate lower (D-holes) and upper (round holes) | 1 + 1 | P09, P10 |
+| Base posts: 3 plain (N, S, W) and 1 with a notch at its foot (E, the wire tunnel) | 3 + 1 | P19 |
+| Guide plate lower (double-D holes, layers L1 + L2) and upper (round holes, U1 + U2), ply laminates | 1 + 1 | laser sheets 4 and 5 (glued in LASER_ASSEMBLY.md G1 to G18) |
+| (retired Dec 5) printed walls and printed guide plates | | P07, P08, P13, P14; P09, P10 |
 | Laser lid: L1 (bottom) + L2 (top), glued into one 6.35 laminate | 1 | laser sheet 3 |
 | Laser shell: N, S, E (port slot, labels), W, glued into one sleeve | 1 | laser sheets 1 and 2 |
 | (optional fallback) printed top plate; printed shell panels | 1; 4 | P11; P15 to P18 (`3_plates/optional_printed_alternative/`) |
@@ -144,7 +146,7 @@ Photograph the stack laid out in order before step 3 (like `shaft_stack_exploded
 ## 4. Motor and mount (no pinion yet)
 
 1. Bolt the NEMA-17 to the mount plate with the 4 x M3 x 8 through the **slots**, loosely, with the motor at the **bottom** of its slots. **Leave the pinion off** for now: once it's on, it covers the screw heads.
-2. Click the mount's two snap tabs into their slots SE of centre, motor body pointing SE. Both tabs must click.
+2. Set the mount on its slots SE of centre, motor body pointing SE. Its snap tabs broke, so it just sits there for now (if stubs of the tabs remain, let them drop into the slots). **Don't glue it yet**: step 5 glues it once the gears are set.
 
 ## 5. Stack onto the base, then set the gear centre distance with the mesh gauge
 
@@ -157,28 +159,45 @@ Photograph the stack laid out in order before step 3 (like `shaft_stack_exploded
    - Slide the gauge out. It sets the gears 0.3 mm further apart than nominal, so they can't jam even with every part at its worst.
 3. Press the **30T pinion** onto the motor shaft: the D in its bore matches the shaft's flat, hub toward the motor. It's a light press fit with no set screw. Turn the stack until a pinion tooth slips into a gap, and push the pinion along the shaft until its teeth line up with the 60T teeth.
 4. Turn through 2 full stack turns: smooth, with a little free play you can feel. If it binds anywhere, take the pinion off and repeat step 2.
-5. **To remove a block or the mount later:** squeeze its two barbs toward each other from under the base (through the recesses) and lift.
+5. **Glue the motor mount** (new Dec 5). Don't move the mount or the motor.
+   - Put 4 or 5 dots of gel CA (or a thin line of 5-minute epoxy) along the bottom edge of the mount where it meets the base, on both long sides.
+   - Hold the mount down with a finger for 60 s (CA) or 5 minutes (epoxy). Keep glue away from the pinion and the gear.
+   - Wait 10 minutes, then turn the stack 2 more turns to check that the mesh is still smooth.
+   - If the mesh changed: loosen the 4 motor screws, redo the gauge (step 2) and tighten them. The motor slots move ±1.5 mm, so the glued mount never needs to come off.
+6. **To remove a block later:** squeeze its two barbs toward each other from under the base (through the recesses) and lift.
 
-## 6. Walls (all four, before the plates)
+## 6. Base posts and the lower plate (new Dec 5: replaces the walls)
 
-1. Drop the **E** (port) and **W** walls into the base rabbet, ledges facing in.
-2. Lower the **N** and **S** walls into the rabbet so their inner end grooves slide down over the E/W walls' tongues. The four walls hold each other up; the N/S walls fall outward without E/W in. The lower ledges on all four walls carry the lower guide plate.
+The 4 posts stand at the middle of each edge of the base and hold up the lower guide plate. The plate positions them: you peg the posts into the plate, and the plate shows you where to glue. You need the glued lower plate (L1 + L2), the 4 posts, gel CA, a pencil and gloves.
+
+1. Lay the 4 motor wires flat in the groove in the base, from behind the motor to the NE corner. They must lie in the groove where it bends near the middle of the E edge.
+2. Find the **E post**: it is the one with a notch cut into its foot.
+3. Stand each post on the base at the middle of its edge, peg up, its foot lip outward. The lip drops into the step along the base edge (where the walls used to sit).
+4. Put the E post at the middle of the E edge with its notch **over the wires**. Check that no wire is pinched under the foot.
+5. Lower the lower guide plate (N mark toward N) onto the 4 posts so each post's small peg goes up into a small hole in the middle of a plate edge. Wiggle the posts until all 4 pegs are in and the plate lies flat.
+6. Turn the gear by hand for one full stack turn. Nothing may touch the posts.
+7. Draw a pencil line on the base around each post's foot.
+8. Lift the plate off.
+9. Tip the **N** post over, put 3 small dots of gel CA on the bottom of its foot, and stand it back on its pencil marks.
+10. Put the plate straight back on all 4 pegs and press the N post down for 60 s. The plate holds it in line while the glue sets.
+11. Repeat steps 8 to 10 for the **S**, **W** and **E** posts, one at a time. On the E post, keep the glue on the solid part of the foot, away from the notch and the wires.
+12. Wait 10 minutes. Lift the plate off: the posts stay. Set the plate aside for step 8.
 
 ## 7. Electronics tray (before the plates)
 
 1. Drop the breadboard tray onto its 4 pegs in the NE corner. Its wire notch faces the motor.
-2. Lay the 4 motor wires in the groove in the base, from behind the motor to the tray notch. **Keep them in the groove, clear of the gear and pinion.**
+2. Check the 4 motor wires are still in the groove (step 6.1) and run from behind the motor, under the E post's notch, to the tray notch. **Keep them in the groove, clear of the gear and pinion.**
 3. Plug the Feather in with its **USB-C facing the service port**. The 12 V inline jack lead passes through the port next to it.
    - Optional LiPo (about 60 x 36 x 7, Feather only): lay it flat on the base beside the tray, held with Velcro or tape, clear of the gears and cams, with its lead routed so nothing pinches it. Plug it into the Feather's BAT socket with USB-C unplugged.
 4. **Safety:** the USB-C cable powers the board (the "USB-C BOARD" label). The barrel jack is **12 V for the motor driver only** ("12V MOTOR"). Never plug a 12 V brick into anything on the board side, and keep the kit's 5 V barrel adapter out of this box.
 5. **Rewiring the breadboard later means lifting off the lid and the shell, then removing all 16 pins and both guide plates** (they cover the bay). **Tip: do all the wiring and test the firmware on the bench (step 12's motor test) before the plates go in.**
 
-## 8. Line-3 test (cam 3, bar 3, the 4 green pins), walls in
+## 8. Line-3 test (cam 3, bar 3, the 4 green pins), posts glued
 
 1. Grease the rim of cam 3 lightly. Wipe PTFE on the 4 green stems.
 2. Turn the gear until cam 3's high point is up. Lay **Bar_3** across the stack on top of cam 3, peg holes up, along the green diagonal. Its one **round** hole (the snug one) goes under **Pin_1_2**; the others are slots.
-3. Drop the **lower guide plate** (double-D holes) onto the lower ledges.
-4. Set a **lower column** on each of the 4 peg holes in the lower plate (middle of each edge). Lower the **upper guide plate** onto the columns' top pegs (it rests only on the columns now; the walls have no upper ledges), then set an **upper column** on each.
+3. Lower the **lower guide plate** (double-D holes, N mark toward N) onto the 4 posts, each post's peg into a small edge hole. It just rests there.
+4. Set a **lower column** on each of the 4 peg holes in the lower plate (middle of each edge, right above the posts). Lower the **upper guide plate** (round holes, N mark toward N) onto the columns' top pegs, then set an **upper column** on each.
 5. Feed **Pin_1_2** down through the upper plate, then the lower plate. **Turn the pin so its two stem flats match the double-D hole** in the lower plate (all 16 sit the same way). Lower it onto the bar and let go: the peg's cone tip lands in the hole's entry chamfer, and the pin's weight slides the bar into line until the peg drops in. Wiggle the pin gently if it hangs. Then drop the other three green pins; their pegs fall into the slots (±0.6 float). **Fallback:** if a peg won't find its hole, shine a light down an empty stem hole to see the bar, and nudge the bar with a 2.5 mm hex key through that hole.
 6. Turn the gear by hand:
    - **Pass:** smooth for **10 minutes**, all 4 pins rising and falling together over 25 mm, and **no hesitation on the down stroke** (gravity returns them).
@@ -211,12 +230,12 @@ Film this: one slow turn from the side.
 
 ## 11. Shell, then lid (LASER_ASSEMBLY.md steps 22 to 24 have pictures)
 
-1. **Shell on:** hold the glued shell by two opposite sides, port slot (USB-C BOARD / 12V MOTOR) over the E wall. Lower it straight down over the box until it stands on the table. The walls guide it; nothing clips.
-2. **Lid on:** k numbers up, the small engraved N toward the N wall. Lower it flat so the 4 column pegs drop into its 4 small edge holes and the 4 wall hooks pass through its slots. It rests on the wall and column tops; nothing clicks. Its edge lines up with the shell's outside, with a thin shadow line between them (0.4 mm, so the lid sits on the frame, not on the shell). Each cap should sit centred in its window.
+1. **Shell on:** hold the glued shell by two opposite sides, port slot (USB-C BOARD / 12V MOTOR) on the E side. Lower it straight down over the mechanism until it stands on the table around the base. Go slowly: with no walls, the shell is guided only by the base at the bottom, so keep it clear of the pins and plates.
+2. **Lid on:** k numbers up, the small engraved N toward the N side. Lower it flat so the 4 column pegs drop into its 4 small edge holes. It rests on the 4 upper columns; nothing clicks. (The 4 small hook slots in the lid are left over from the old walls and stay empty.) Its edge lines up with the shell's outside, with a thin shadow line between them (about 1 mm since the plates became ply, so the lid sits on the columns, not on the shell). Each cap should sit centred in its window.
 3. **To open the box:** lift the lid straight up, then lift the shell straight up with both hands. The open-bottom slot slides past plugged-in cables. (The shell can't come off with the lid on: the lid covers its top edge.)
 4. Carry the box with both hands under the base: the shell only rests on the table.
 5. You don't need to open the box to reflash: USB-C reaches the Feather through the slot.
-6. Fallback only: the printed top plate (P11) snaps onto the wall hooks, and the printed shell panels (P15 to P18) snap into the wall pockets.
+6. Fallback only (needs the old printed walls): the printed top plate (P11) snaps onto the wall hooks, and the printed shell panels (P15 to P18) snap into the wall pockets.
 
 ## 12. First run
 
@@ -235,8 +254,9 @@ Film this: one slow turn from the side.
 | The stack clicks once per turn | A dog joint not flush, or an end cap rubbing | Re-seat it; check the end play |
 | Gear clicks or grinds | Mesh too tight | Pinion off, redo the gauge (step 5.2) |
 | Gear skips | Mesh too loose | Same; push the motor up until the gauge is pinched |
-| A block or mount tab won't click | Elephant's foot on the tab, or the wrong undercut | Trim the barb edge lightly; check `snap_undercut` on the coupon |
-| Lid rocks or sits high at a corner | A column peg not in its hole, or a hook catching its slot | Lift it and lower it again, flat; check the N mark faces N |
+| Posts or plates wobble | A post peg out of its hole, or a post foot not glued | Re-seat the pegs; reglue the foot with the plate on (step 6.9) |
+| A block tab won't click | Elephant's foot on the tab, or the wrong undercut | Trim the barb edge lightly; check `snap_undercut` on the coupon |
+| Lid rocks or sits high at a corner | A column peg not in its hole, or a post peg not in its hole under the lower plate | Lift it and lower it again, flat; check the N mark faces N |
 | A cap rubs its window | Lid on the wrong way round (k numbers not over their lines), or a pin issue | Turn the lid so the N mark faces N; then see the first row |
 | Shell scrapes going on | Glue squeeze-out or a proud finger inside | Sand it flush (LASER_ASSEMBLY.md, fixing mistakes) |
 | Motor buzzes but doesn't turn | Wiring or current limit | WIRING.md Steps 1 and 4 |

@@ -27,6 +27,14 @@ From class 23 [C23, slides 17 and 19].
 
 ESP32 + web API, displayed through light, water or movement, museum quality. Work sessions Tue Dec 1 and Thu Dec 3 [C25].
 
+### Before the showcase (Tue Dec 8): wood guide plates and base posts (DECISIONS 012)
+
+- [ ] Print P19_base_posts (4 posts, about 4 h, no supports)
+- [ ] Laser: stem test strip (`sheet6_STEM_TEST_cut_first`) first, then sheet 4 (lower plate) and sheet 5 (upper plate) with the fit picked on the strip
+- [ ] Glue the two laminates (PVA, real pins as alignment), then build per `docs/ASSEMBLY.md` steps 4 to 9
+- [ ] Glue the motor mount after the mesh gauge sets the centre distance
+- [ ] Fusion: model `Base_Post_*` and `Laser_Guide_Plate_Lower/Upper`, hide the walls and printed plates, rerun the interference sweep, screenshot (Fusion did not respond on Dec 5)
+
 ### Decided and done
 
 - [x] Full brief pasted into `PROJECT_BRIEF.md` (Nov 27)
