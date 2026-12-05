@@ -61,6 +61,9 @@ const WifiNet kNets[] = {
 #ifdef WIFI_SSID_2
   {WIFI_SSID_2, WIFI_PASS_2},
 #endif
+#ifdef WIFI_SSID_3
+  {WIFI_SSID_3, WIFI_PASS_3},
+#endif
 };
 const size_t kNetCount = sizeof(kNets) / sizeof(kNets[0]);
 size_t netIndex = 0;  // network currently being tried
