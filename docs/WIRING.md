@@ -26,6 +26,8 @@ For Wed Dec 2, with the parts in hand. Read the whole guide once, then follow th
 
 Low battery: when the LiPo runs low (below about 3.55 V), the NeoPixel blinks red twice every few seconds over its normal colour. Charge it over USB-C (the CHG LED is on while charging).
 
+On USB-C with **no** LiPo plugged in, the serial log may show `batt 4.2 V 100%`: that is the charger's output, not a battery. It is harmless (it can never trigger or hide the low-battery blink). Bench, Dec 4: no LiPo read 4.22 V; the real LiPo read 4.05 V while charging.
+
 ## Step 1: Find the motor's coil pairs (no power)
 
 **No multimeter?** Hold two motor wires' bare tips together and spin the shaft by hand. If it suddenly feels bumpy and harder to turn, those two are one coil. The other two are the second coil. (On the bench, Dec 4: red and yellow, then green and grey.)
