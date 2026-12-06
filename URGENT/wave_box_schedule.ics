@@ -1,0 +1,29 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//wave-box//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:wavebox-20261206-0@local
+DTSTAMP:20261205T120000Z
+DTSTART;VALUE=DATE:20261206
+DTEND;VALUE=DATE:20261207
+SUMMARY:Wave box: laser cut guide plates + glue layers
+DESCRIPTION:Cut URGENT/2_LASER_CUT_THESE_2: CUT_1_lower_plate.ai and CUT_2_upper_plate.ai (2 sheets 12x24 in\, 1/8 in ply). Glue L1+L2 and U1+U2 with PVA the same day\, 30 min under weights\, dry overnight. Bring: 2 ply sheets\, USB with the files\, PVA\, scrap card\, weights\, 2 or 3 pins for alignment. Steps: cad/laser/LASER_ASSEMBLY.md G1 to G18.
+END:VEVENT
+BEGIN:VEVENT
+UID:wavebox-20261207-1@local
+DTSTAMP:20261205T120000Z
+DTSTART;VALUE=DATE:20261207
+DTEND;VALUE=DATE:20261208
+SUMMARY:Wave box: assemble posts + plates, full test run
+DESCRIPTION:P19 base posts must be printed by now. Peg the 4 posts into the lower plate\, set on the base (lips in the wall step)\, check the shaft turns freely\, CA the feet one at a time. Glue the motor mount after the mesh gauge sets the gear distance. Stack columns\, upper plate\, lid. Full test run. Steps: docs/ASSEMBLY.md step 6 and 5.5.
+END:VEVENT
+BEGIN:VEVENT
+UID:wavebox-20261208-2@local
+DTSTAMP:20261205T120000Z
+DTSTART;VALUE=DATE:20261208
+DTEND;VALUE=DATE:20261209
+SUMMARY:Jacobs Design Showcase: Ambient Display (wave box)
+DESCRIPTION:Before: keep only the showcase Wi-Fi in include/secrets.h and check it connects at Jacobs.
+END:VEVENT
+END:VCALENDAR
