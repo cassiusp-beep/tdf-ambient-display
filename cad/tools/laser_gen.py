@@ -396,6 +396,76 @@ for j, dh in enumerate((3.2, 3.4)):
     s6.chole(hx, y6 + 6.5, dh / 2)
     s6.txt('col %.1f' % dh, hx + 10, y6 + 5.5, 2.4, align='center')
 report.append(s6.write())
+# ---------------- sheet 7: laser cross posts (DECISIONS 012 addendum), cut into the spare ply of the CUT_2 board
+# Backup to the printed P19 posts. Each post = fin A (radial) + fin B (tangential) slotted into a "+", standing in a
+# glued foot pad. Post frame: r out from the box centre, t along the edge, z up (base top -98, lower plate underside 55).
+SLOT = 3.6                    # cross-slot width before kerf (ply 3.175)
+ZMID = -21.5                  # fin A slot (from the top) and fin B slot (from the bottom) meet here
+RS = 102.6                    # fin B sits at this radius
+
+
+def fin_a(e):
+    """(r, z): body r 95.6..110.1 up to z 55, fence r 110.1..113.1 up to 61.0 (hugs the plate edge at r 109.8),
+    lip r 110.3..113.1 down to -99.9 in the old wall step. e = E post: 5 high wire notch r 95.6..108.5."""
+    a, b = RS - SLOT / 2, RS + SLOT / 2
+    foot = [(95.6, -93.0), (108.5, -93.0), (108.5, -98.0)] if e else [(95.6, -98.0)]
+    return foot + [(110.3, -98.0), (110.3, -99.9), (113.1, -99.9), (113.1, 61.0), (110.1, 61.0), (110.1, 55.0),
+                   (b, 55.0), (b, ZMID), (a, ZMID), (a, 55.0), (95.6, 55.0)]
+
+
+def fin_b(e):
+    """(t, z): t -12..12, z -98..55, slot from the bottom at t 0. e = E post: notch t -12..8, 5 high (over the groove)."""
+    h = SLOT / 2
+    if e:
+        return [(-12.0, -93.0), (-h, -93.0), (-h, ZMID), (h, ZMID), (h, -93.0), (8.0, -93.0), (8.0, -98.0),
+                (12.0, -98.0), (12.0, 55.0), (-12.0, 55.0)]
+    return [(-12.0, -98.0), (-h, -98.0), (-h, ZMID), (h, ZMID), (h, -98.0), (12.0, -98.0), (12.0, 55.0), (-12.0, 55.0)]
+
+
+def pad(e):
+    """(r, t): r 88..110, t -15..15, open "+" slot for the fins. e = E pad: open cut-out r 95..110, t -12..8 over the groove."""
+    a, b, h, w = RS - SLOT / 2, RS + SLOT / 2, SLOT / 2, 12.0 + 0.3
+    if e:
+        return [(88, -15), (110, -15), (110, -12), (95, -12), (95, 8), (a, 8), (a, w), (b, w), (b, 8), (110, 8), (110, 15), (88, 15)]
+    return [(88, -15), (110, -15), (110, -h), (b, -h), (b, -w), (a, -w), (a, -h), (95.3, -h), (95.3, h), (a, h), (a, w),
+            (b, w), (b, h), (110, h), (110, 15), (88, 15)]
+
+
+def arrow(sh, x, y, L, rot):
+    for p in ([(0, 0), (L, 0)], [(L - 4, -3), (L, 0), (L - 4, 3)]):
+        sh.scores.append(xf(p, x, y, rot))
+
+
+s7 = Sheet('sheet7_laser_posts', 'Sheet 7: laser cross posts (fin A, fin B, foot pad x 4), in the spare ply of the CUT_2 board')
+SIDES = 'NSEW'
+boxes = []
+for i, sd in enumerate(SIDES):          # fin A upright in the right block, z up the page
+    x0, y0 = 466.0 + i * 21.0, 12.0
+    s7.outline(xf(fin_a(sd == 'E'), x0 - 95.6, y0 + 99.9))
+    boxes.append((x0, y0, x0 + 17.5, y0 + 160.9))
+    s7.txt(sd + ' A', x0 + 102.85 - 95.6, y0 + 99.9 - 60.0, 3.5, align='center')
+    s7.txt('UP', x0 + 102.85 - 95.6, y0 + 99.9 - 80.0, 3.0, align='center')
+    arrow(s7, x0 + 102.85 - 95.6, y0 + 99.9 - 52.0, 18.0, 90)
+for i, sd in enumerate(SIDES):          # fin B flat in the bottom strip, z along +x
+    x0, yc = 12.0 + (i % 2) * 158.0, 250.0 + (i // 2) * 27.0
+    s7.outline(xf(fin_b(sd == 'E'), x0 + 98.0, yc, -90))
+    boxes.append((x0, yc - 12, x0 + 153.0, yc + 12))
+    s7.txt(sd + ' B', x0 + 98.0 - 4.0, yc - 1.75, 3.5, align='center')    # above the slot top (z -21.5)
+    s7.txt('UP', x0 + 98.0 + 12.0, yc - 1.5, 3.0, align='center')
+    arrow(s7, x0 + 98.0 + 20.0, yc, 20.0, 0)
+for j, sd in enumerate(SIDES):          # pads stacked right of the fins, r up the page
+    xc, y0 = 567.0, 12.0 + j * 25.0
+    s7.outline(xf(pad(sd == 'E'), xc, y0 - 88.0, 90))   # (r, t) -> (-t, r): pad turned so the r 88 strip is at the bottom
+    boxes.append((xc - 15, y0, xc + 15, y0 + 22))
+    s7.txt('PAD ' + sd, xc, y0 + 2.3, 3.0, align='center')
+# layout checks: 3 mm between parts, clear of the CUT_2 guide layers (x <= M + PW + GP, y <= M + GP) by 5 mm, 5 mm to the edge
+g = K + 0.01
+for i, a in enumerate(boxes):
+    assert a[0] >= 5 and a[1] >= 5 and a[2] <= SW - 5 and a[3] <= SH - 5, a
+    assert not (a[0] < M + PW + GP + 5 and a[1] < M + GP + 5), ('overlaps CUT_2', a)
+    for b in boxes[i + 1:]:
+        assert a[2] + 3 - g <= b[0] or b[2] + 3 - g <= a[0] or a[3] + 3 - g <= b[1] or b[3] + 3 - g <= a[1], (a, b)
+report.append(s7.write())
 print('kerf %.2f  ply %.3f  sheet %.1f x %.1f' % (K, T, SW, SH))
 for r in report:
     print(r)

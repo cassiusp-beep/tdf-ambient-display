@@ -18,3 +18,14 @@ These are the middle stem-hole size (0.25 mm of clearance) at the default kerf (
 - Posts and motor mount: `docs/ASSEMBLY.md`, step 6 and step 5.5.
 
 Each cut file has a `_preview.png` next to it.
+
+## CUT_3_laser_posts (Dec 6): laser backup to the printed P19 posts
+
+Cut it on the **same board as CUT_2, right after CUT_2, without moving the board.** The parts sit only in the spare ply (right block and the strip above the plates), 5 mm or more clear of the plates. If the board has moved, drag the parts onto any scrap in Illustrator.
+
+Per side (N, S, E, W): fin A (radial, with the fence and lip), fin B (tangential) and a foot pad. The E pieces have the wire notch and cut-out.
+
+1. Slide fin A (slot from the top) and fin B (slot from the bottom) together into a "+". Arrows point UP.
+2. Drop the "+" into its PAD, PAD label side up and on the inside (box centre side).
+3. Stand all 4 on the base, mid-edge, with fin A's lip in the old wall step and the fence on the outside.
+4. Lower the lower plate in: the 4 fences hug its edges. Then glue the pads to the base and the fins to the pads.
