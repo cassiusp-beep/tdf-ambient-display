@@ -28,7 +28,7 @@ lip_top = -88.0          # top of the lip block
 peg_a = 2.2              # square peg side (diagonal 3.11, into the D3.2 column hole)
 peg_h = 2.5              # peg height (column peg 3 from above + 2.5 = 5.5, under any laminate 5.8 to 6.4)
 col_r = 101.6            # column hole radius from the box centre
-tun_r1, tun_u0, tun_u1, tun_h = 106.0, -12.0, 6.0, 5.0   # E post wire tunnel: r 95.6..106, u -12..6, 5 high
+tun_r1, tun_u0, tun_u1, tun_h = 108.5, -12.0, 6.0, 5.0   # E post wire tunnel: r 95.6..108.5 (the groove reaches r 107.55), u -12..6, 5 high
 
 profile = [(post_r0, z_base_top), (lip_r0, z_base_top), (lip_r0, lip_z0), (lip_r1, lip_z0), (lip_r1, lip_top),
            (post_r1, lip_top), (post_r1, z_guide_lo), (post_r0, z_guide_lo)]

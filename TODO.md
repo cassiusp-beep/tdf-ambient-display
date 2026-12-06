@@ -33,7 +33,7 @@ ESP32 + web API, displayed through light, water or movement, museum quality. Wor
 - [ ] Laser: stem test strip (`sheet6_STEM_TEST_cut_first`) first, then sheet 4 (lower plate) and sheet 5 (upper plate) with the fit picked on the strip
 - [ ] Glue the two laminates (PVA, real pins as alignment), then build per `docs/ASSEMBLY.md` steps 4 to 9
 - [ ] Glue the motor mount after the mesh gauge sets the centre distance
-- [ ] Fusion: model `Base_Post_*` and `Laser_Guide_Plate_Lower/Upper`, hide the walls and printed plates, rerun the interference sweep, screenshot (Fusion did not respond on Dec 5)
+- [x] Fusion: `Base_Post_*` and `Laser_Guide_Plate_Lower/Upper` modelled, walls and printed plates hidden, interference sweep 0 overlap, screenshot `cad/renders/guide_posts_fusion.png`, saved (Dec 5 evening)
 
 ### Decided and done
 

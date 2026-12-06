@@ -13,7 +13,7 @@ Everything to print is in this folder, already in print pose: lay each file flat
 
 - Each post is about 52 cm3 of envelope (157.4 x 18.4 x 24 in print pose), so the plate uses about 100 to 120 g of PLA. Bambu Studio gives the exact time when you slice.
 - Check after printing: the diamond peg should drop into a D3.2 hole on the laser test strip (`col 3.2`). If it is tight, scrape its corners with a knife: it only locates.
-- Made by `cad/tools/post_gen.py` (needs numpy, trimesh, manifold3d), not yet from Fusion (Fusion did not respond on Dec 5).
+- Made by `cad/tools/post_gen.py` (needs numpy, trimesh, manifold3d). The Fusion components `Base_Post_N/S/E/W` have the same volumes (checked Dec 5). The E tunnel reaches r 108.5, past the groove's outer edge (r 107.55).
 
 **Simulation status: PASSED (Nov 28).**
 - Full 0 to 345 deg sweep through the joints, every part including the ply shell, the ply lid and the electronics. No interference; measured cam heights equal expected (`cad/sim/sweep_lid.csv`).

@@ -150,5 +150,5 @@ Settled choices. Do not reopen one without new evidence. Each entry: what, alter
 - **Cost:**
   - Gluing time on the build day.
   - The lid now rests only on the 4 upper columns, at z 112 + 2T for a laminate of thickness T (124.7 at nominal ply), 0.7 higher than before. The shell top (123.6) stays below it, so the lid never sits on the shell; the shell's top tabs end about 0.7 below the lid top.
-  - The Fusion model of these parts is still to do (Fusion did not respond on Dec 5); the print and cut files were made from code with the measured numbers.
+  - The `Plate_Columns` occurrence was not moved in Fusion, so the model shows the columns overlapping the thicker ply plates by 0.35 (lower) and 0.7 (upper); the real columns just rest on the plates.
 - **Familiar or new:** new.
