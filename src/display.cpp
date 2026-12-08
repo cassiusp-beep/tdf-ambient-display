@@ -86,7 +86,8 @@ void tierLook(float pos, float rgb[3], float& periodMs) {
 float targetPos(SpeedTier tier, float rate01) {
   float t = (float)tier;
   float offset = constrain(rate01 - (t / 3.0f + 1.0f / 6.0f), -1.0f / 6.0f, 1.0f / 6.0f);
-  return constrain(t + offset * 6.0f * kRateNudge, 0.0f, (float)TIER_FAST);
+  // floor at okay (green): the slow tier and its blue were dropped Dec 7
+  return constrain(t + offset * 6.0f * kRateNudge, (float)TIER_OKAY, (float)TIER_FAST);
 }
 
 // 0..1 breath, smooth at both ends.

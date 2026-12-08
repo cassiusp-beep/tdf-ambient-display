@@ -152,3 +152,12 @@ Settled choices. Do not reopen one without new evidence. Each entry: what, alter
   - The lid now rests only on the 4 upper columns, at z 112 + 2T for a laminate of thickness T (124.7 at nominal ply), 0.7 higher than before. The shell top (123.6) stays below it, so the lid never sits on the shell; the shell's top tabs end about 0.7 below the lid top.
   - The `Plate_Columns` occurrence was not moved in Fusion, so the model shows the columns overlapping the thicker ply plates by 0.35 (lower) and 0.7 (upper); the real columns just rest on the plates.
 - **Familiar or new:** new.
+
+## 013 Laser cross posts as a backup to the printed posts; two speed tiers (Dec 6 to 7, 2026)
+
+- **Decided:**
+  - **Laser cross posts** (`cad/laser/sheet7_laser_posts`, URGENT `CUT_3_laser_posts`), cut Dec 6 into the spare ply of the CUT_2 board. Per side: fin A (radial) and fin B (tangential) slot into a "+", standing in a glued foot pad. They locate the lower plate by its edge (a fence on fin A, 0.3 clear of the plate), not by the column hole, because CUT_1 was already cut with no tab slots. They are a backup to the printed P19 posts; either set carries the plate. Renders: `cad/renders/laser_posts_axon.png`, `cad/renders/printed_posts_axon.png`.
+  - **Two speed tiers only (Cassius, Dec 7):** slow (2 rpm, blue) jittered on the assembled box, while okay and FAST ran clean in the motor test and the step pulses were on target at all three speeds. Slow is dropped: below 120 per minute the wave runs okay (12 rpm, green), from 120 up FAST (20 rpm, orange). `data.cpp` never picks slow, the board boots at okay, and the NeoPixel never tints below green. The 2 rpm value stays in `tier.h`, marked unused.
+- **Alternatives:** retune slow to 3 or 4 rpm (untested, and 6 and 8 rpm twitched on Dec 4); raise the driver current.
+- **Cost:** the data shows one change of speed instead of two. The S face engraving still reads "slow < 100".
+- **Familiar or new:** new.

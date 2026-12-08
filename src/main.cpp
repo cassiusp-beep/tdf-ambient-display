@@ -22,7 +22,7 @@ namespace {
 const uint32_t kLoopWdtMs = 10000;
 
 bool motorStarted = false;
-SpeedTier motorTier = TIER_SLOW;
+SpeedTier motorTier = TIER_OKAY;
 
 // Subscribe the loop task to the ESP32 task watchdog. The Arduino core already runs the
 // watchdog (5 s, idle task on core 0); this lengthens it to kLoopWdtMs and adds the loop task,
@@ -63,12 +63,12 @@ void setup() {
   displayBegin();  // light comes up first, in the waiting state
   batteryBegin();
   netBegin();
-  // Human's choice (option A): run slow from boot until the first good fetch, so the wave never
+  // Human's choice (option A): run from boot (okay since Dec 7) until the first good fetch, so the wave never
   // freezes while Wi-Fi joins (CLAUDE.md: never freeze or go dark). The first data tier then
   // ramps from slow, because motorStarted is already true.
-  motorTier = TIER_SLOW;
+  motorTier = TIER_OKAY;  // slow (blue) dropped Dec 7, two tiers only: okay and FAST
   motorStarted = true;
-  motionSetTier(TIER_SLOW);
+  motionSetTier(TIER_OKAY);
   startLoopWatchdog();  // last, so a slow setup() never trips it
 }
 

@@ -1,6 +1,6 @@
 # Wave box: mechanism design (source of truth for CAD)
 
-A 9 x 9 in box with a 4 x 4 grid of square pins that rise and fall in a **diagonal sine wave**. One stepper motor turns **one camshaft**; the data sets only the **speed** (three tiers: slow, okay, FAST). Approved Nov 27, 2026 (DECISIONS 003 to 005).
+A 9 x 9 in box with a 4 x 4 grid of square pins that rise and fall in a **diagonal sine wave**. One stepper motor turns **one camshaft**; the data sets only the **speed** (three tiers: slow, okay, FAST; since Dec 7 only okay and FAST run, DECISIONS 013). Approved Nov 27, 2026 (DECISIONS 003 to 005).
 
 Anyone modelling this in Fusion (the human by hand, or Claude through the Fusion MCP) builds from this file. If a value changes in Fusion, change it here too.
 
@@ -333,7 +333,7 @@ Bought Nov 27 from the Jacobs store (DECISIONS 007): NEMA-17 stepper, A4988 driv
 - **Cams lock to the shaft** with an M3 heat-set insert in each cam hub and an M3 x 6 set screw onto the rod. The shaft is located axially by **two printed collars** (`collar_d` 20 x `collar_w` 8, bore 8 + 2 x `fit_bore`, radial M3 insert and set screw, Ø11 x 1 raised face that presses only the bearing's inner race), one outboard of each 608. The seats open outboard and the Ø14 lip is inboard, so each collar pushes its bearing onto the lip. Cam phase is set by eye at assembly (k x `phase_step`); print a phasing jig if that proves fiddly. Use the insert size from coupon 1.
 - **Torque check (from the CAD volumes, Nov 27):** pin 24.6 cm3, bars 4.5 / 14.4 / 24.4 / 34.4 cm3 (lines 0 and 6 / 1 and 5 / 2 and 4 / 3). At PLA 1.24 g/cm3 and about 30% effective fill, the lines weigh 10.8, 23.7, 36.6, 49.4, 36.6, 23.7, 10.8 g. The worst net gravity torque is 0.80 N cm at the shaft (camshaft at 116 deg), so 0.40 N cm at the motor. Even printed solid (1.24 g/cm3) it is 2.66 N cm at the shaft, 1.33 N cm at the motor, against about 20 N cm holding torque: 15x to 50x margin before friction. The 7 equal cams cancel exactly. Friction and binding, not motor torque, are the real risk.
 - **Speed tiers at the shaft** (one revolution = one full wave pass). Start here and tune by eye on the module rig; the motor can go much faster:
-  - slow: 2 rpm (a wave every 30 s)
+  - slow: 2 rpm (a wave every 30 s). UNUSED since Dec 7: it jittered on the assembled box (DECISIONS 013)
   - okay: 12 rpm (every 5 s). Changed Dec 4 on the bench: 6 and 8 rpm sat on the motor's resonance and it twitched back and forth.
   - FAST: 20 rpm (every 3 s)
 - **Power:** the 12 V adapter feeds only the A4988; the Feather stays on USB-C. Ground shared.

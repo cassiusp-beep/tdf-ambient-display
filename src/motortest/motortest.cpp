@@ -12,7 +12,7 @@ namespace {
 const uint32_t kTierMs = 10000;   // time spent in each tier
 const uint32_t kPrintMs = 1000;   // how often to print the step rate
 
-const SpeedTier kOrder[] = {TIER_SLOW, TIER_OKAY, TIER_FAST};
+const SpeedTier kOrder[] = {TIER_OKAY, TIER_FAST};  // slow dropped Dec 7
 const int kOrderCount = sizeof(kOrder) / sizeof(kOrder[0]);
 const uint32_t kTierColor[] = {0x0000FF, 0x00FF00, 0xFF5000};
 
@@ -38,7 +38,7 @@ void setup() {
   digitalWrite(NEOPIXEL_I2C_POWER, HIGH);
   pixel.begin();
   pixel.setBrightness(30);
-  Serial.println("\n[AD] motortest: slow, okay, FAST for 10 s each");
+  Serial.println("\n[AD] motortest: okay, FAST for 10 s each");
   startTier(millis());
 }
 

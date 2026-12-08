@@ -19,7 +19,7 @@ const float kRateHighPerMin = 140.0f;
 
 const uint32_t kStaleAfterMs = 180000;  // about 3 missed refreshes; one failed fetch is not stale
 
-SpeedTier currentTier = TIER_SLOW;
+SpeedTier currentTier = TIER_OKAY;  // slow (blue) dropped Dec 7: it jittered on the box, see tier.h
 bool tierSet = false;  // the first value maps with plain thresholds, no hysteresis
 
 bool hasValue = false;
@@ -78,7 +78,7 @@ SpeedTier dataTierFor(float rate) {
   int t = currentTier;
   // Step up while the rate is clearly above the next boundary, down while clearly below this one.
   while (t < TIER_FAST && rate >= upAt[t] + h) t++;
-  while (t > TIER_SLOW && rate < upAt[t - 1] - h) t--;
+  while (t > TIER_OKAY && rate < upAt[t - 1] - h) t--;  // never below okay: two tiers only
   currentTier = (SpeedTier)t;
   tierSet = true;
   return currentTier;
