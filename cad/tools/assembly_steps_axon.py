@@ -77,6 +77,17 @@ def draw(ax, v, layers):
 
 
 G, S, TT = 109.8, 114.35, 2 * T
+PRINTED = '--printed' in sys.argv     # draw the printed P19 posts instead of the laser posts
+PROFILE = [(95.6, -98.0), (110.3, -98.0), (110.3, -99.9), (114.0, -99.9), (114.0, -88.0), (109.6, -88.0), (109.6, 55.0), (95.6, 55.0)]
+TUNNEL = [(95.6, -93.0), (108.5, -93.0), (108.5, -98.0)] + PROFILE[1:]
+PLA, PEGC = '#9cccf2', '#1f4fa0'
+
+def ppost(e):
+    m = lambda r, z, w: (w, r, z)
+    parts = [(prism(TUNNEL, m, -12, 6), PLA), (prism(PROFILE, m, 6, 12), PLA)] if e else [(prism(PROFILE, m, -12, 12), PLA)]
+    d = 2.2 / math.sqrt(2)
+    parts.append((prism([(0, 101.6 - d), (d, 101.6), (0, 101.6 + d), (-d, 101.6)], lambda t, r, w: (t, r, w), 55, 57.5), PEGC))
+    return parts
 STEMS = [((c - 1.5) * 50, (1.5 - r) * 50) for r in range(4) for c in range(4)]
 MIDS = [(0, 'N'), (-90, 'E'), (180, 'S'), (90, 'W')]
 WOOD1, WOOD2, COL, PEG, GREY = '#f1dcae', '#e2c58e', '#f2a65a', '#1f4fa0', '#dcdcdc'
@@ -106,14 +117,14 @@ def columns(z0, h):
 def posts():
     out = []
     for d, sd in MIDS:
-        for faces, c in post(sd == 'E'):
+        for faces, c in (ppost(sd == 'E') if PRINTED else post(sd == 'E')):
             out.append((rot(faces, d), c, 1.0))
     return out
 
 v = View(-40, 26)
 fig, axs = plt.subplots(2, 3, figsize=(21, 14))
 plt.subplots_adjust(left=0.01, right=0.99, top=0.93, bottom=0.02, wspace=0.02, hspace=0.12)
-fig.suptitle('Wave Box: guide frame assembly (motor, cams, shaft and pins left out of the drawing)', fontsize=17)
+fig.suptitle('Wave Box: guide frame assembly with %s posts (motor, cams, shaft and pins left out)' % ('PRINTED' if PRINTED else 'LASER'), fontsize=17)
 
 def room(ax, frac=0.62):
     x0, x1 = ax.get_xlim(); y0, y1 = ax.get_ylim()
@@ -131,18 +142,30 @@ panel(axs[0, 0], 1, 'Glue each plate: 2 layers into 1',
       'L2 onto L1 with PVA (U2 onto U1 the same way).\nEngraved N marks on the same edge.\nPush a pin stem through 2 holes to line them up,\nthen clamp flat or weigh down until dry.')
 # 2 build posts
 ax = axs[0, 1]
-draw(ax, View(-72, 16), [[(f, c, 1.0) for f, c in post(False, (-45, 0, 175))]]); room(ax, 0.42)
-ax.set_title('2. Build 4 laser posts', fontsize=14, fontweight='bold', loc='left')
-ax.text(0.02, 0.02, 'Slide fin B (slot at the bottom) DOWN onto fin A\n(slot at the top) to make a "+".\nThen stand the "+" in its PAD.\nMatch the letters: N A + N B + PAD N, and so on.\nE pieces have the wire notch.',
-        transform=ax.transAxes, fontsize=11.5, va='bottom', linespacing=1.4, bbox=dict(fc='white', ec='#bbb', boxstyle='round,pad=0.4'))
+if PRINTED:
+    draw(ax, View(-40, 20), [[(f, c, 1.0) for f, c in ppost(True)]]); room(ax, 0.42)
+    ax.set_title('2. The 4 printed posts (P19)', fontsize=14, fontweight='bold', loc='left')
+    note2 = ('Print P19_base_posts.3mf: 3 plain posts + 1 E post.\nNothing to assemble: each post is one piece.\n'
+             'Blue peg on top, lip at the foot on the OUTSIDE.\nThe E post has a tunnel at its foot for the motor wires.')
+else:
+    draw(ax, View(-72, 16), [[(f, c, 1.0) for f, c in post(False, (-45, 0, 175))]]); room(ax, 0.42)
+    ax.set_title('2. Build 4 laser posts', fontsize=14, fontweight='bold', loc='left')
+    note2 = ('Slide fin B (slot at the bottom) DOWN onto fin A\n(slot at the top) to make a "+".\nThen stand the "+" in its PAD.\n'
+             'Match the letters: N A + N B + PAD N, and so on.\nE pieces have the wire notch.')
+ax.text(0.02, 0.02, note2, transform=ax.transAxes, fontsize=11.5, va='bottom', linespacing=1.4, bbox=dict(fc='white', ec='#bbb', boxstyle='round,pad=0.4'))
 # 3 posts on base
 base = [[(sq(S, -104, -98), GREY, 1.0)]]
 panel(axs[0, 2], 3, 'Stand the posts on the base',
       base + [posts()],
-      'One at the middle of each edge.\nFence and lip face OUT (toward the shell).\nLip sits in the old wall step.\nE post goes over the motor-wire groove.\nGlue each PAD to the base.\n\nPRINTED POSTS? They go in these SAME 4 spots\ninstead (peg on top, lip out). Use one set, not both.')
+      ('One at the middle of each edge.\nLip faces OUT (toward the shell), in the old wall step.\nE post (tunnel) goes over the motor-wire groove.\n'
+       'Dry fit with the plate first (step 4), then glue\nthe feet to the base with CA.\n\nLASER POSTS instead? Same 4 spots. Use one set, not both.')
+       if PRINTED else
+      ('One at the middle of each edge.\nFence and lip face OUT (toward the shell).\nLip sits in the old wall step.\nE post goes over the motor-wire groove.\nGlue each PAD to the base.\n\n'
+       'PRINTED POSTS? They go in these SAME 4 spots\ninstead (peg on top, lip out). Use one set, not both.'))
 # 4 lower plate
 panel(axs[1, 0], 4, 'Lower plate onto the posts',
       base + [posts()] + layer(55, WOOD1),
+      ('Double-D holes = lower plate. N edge to N.\nLower it so each blue post peg goes UP into\nthe small hole at the middle of each edge.\nIt should sit flat and not slide.') if PRINTED else
       'Double-D holes = lower plate. N edge to N.\nLower it straight down: the 4 fences hug its edges.\nIt should sit flat and not slide.')
 # 5 lower columns
 panel(axs[1, 1], 5, '3D-printed lower columns',
