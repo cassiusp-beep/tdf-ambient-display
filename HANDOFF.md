@@ -10,12 +10,12 @@
   - Remove the extra Wi-Fi networks from `include/secrets.h` if the box runs again.
 - **Lessons from this week:** `LESSONS.md`, last section.
 
-## Photoreal studio renders (Sun Dec 13, evening; v07 done, reviews next)
+## Photoreal studio renders (Sun Dec 13, evening; v07 approved as final)
 
 - **Goal (Cassius):** photoreal exterior renders in the style of his Turntable Dragon set (`../../Expressive Mechanics Submission/Nov 9/renders/`): **white studio background** (decided Dec 13), real wood and **PLA plastic texture**, box off (frozen) and on at different times. Rhino only.
 - **v07 is the current set (rendered Dec 13, 21:03):** `cad/renders/studio/v07_{hero,closeup,side,high_3q,elevation_wave_trail,on_four_moments}.png` (all six checked with `ls`). Cassius looked at the raw hero and closeup and said "looks good to me". Built by `cad/tools/rhino_bridge/final5.sh` (needs Rhino open with rhinomcp listening on port 1999), which renders and then runs `compose_studio.py v07`. Raw renders, frames and textures are gitignored and rebuilt by the scripts.
-- **Next step:** run design-critic, antislop and good-quality on the v07 set. None has run yet. Then fix what they find.
-- **Open gaps (seen at 100%, not yet fixed):** pin tops are mostly flat green, with only the front pin showing print texture; the tab end grain in the lid slots is a flat colour; there is no extra scorch at the finger joints.
+- **Approved (Dec 13):** Cassius approved v07 as the final set ("looks good!") and said the reviewers are not needed for it. The reviews were skipped by his call, for this set only. The open gaps below are optional polish.
+- **Optional polish (seen at 100%, not fixed):** pin tops are mostly flat green, with only the front pin showing print texture; the tab end grain in the lid slots is a flat colour; there is no extra scorch at the finger joints.
 - **Pipeline:** `render_textures.py` (VER `_v13`: maple veneer scan colour, no wood bump, PLA print lines, 4 top tints, edge char) → `rhino_exterior.py` (scene; placeholders `__TEX__`, `__THETA__`, `__MODE__` all/pins) → `rhino_studio_env.py` (studio HDRI for skylight and reflections) → `rhino_studio_shots.py` via `rhino_bridge/shot.sh SHOT OUT SIZE SAMPLES TRANSP SETTLE KEY FILL RIM` (lights 0.6 0.15 0.5, `SKY=True`) → `photo_finish.py` (grain, vignette, slight fringing) → `compose_studio.py`.
 - **Band edges** are a deliberate soft gradient (Cassius: "colorful gradient pins").
 - **Also done this session:** photo cut-outs from IMG_4873 (`../Ambient Display Submission/indesign_pack/images/cutouts/`), the 40 s demo video (`../Ambient Display Submission/demo_video/`), and a LinkedIn post draft (in chat only).

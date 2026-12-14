@@ -8,4 +8,4 @@ Newest first. Earlier sessions are in `docs/PROCESS_LOG.md` and git history.
 - **Files:** `cad/renders/hifi/`, `cad/renders/studio/vNN_*.png`. Raw renders, animation frames and generated textures are local only (gitignored; rebuilt by `final5.sh` and `render_textures.py`).
 - **Git:** the render images went up in 20 pushes of 18 MB or less each, because large single pushes have failed before.
 - **Mistakes:** three, all logged in `docs/MISTAKES.md` (HDR frame colours, renders that still looked CG, lighting with no bounce).
-- **Next:** run design-critic, antislop and good-quality on the v07 set. Fix what they find, then show Cassius.
+- **Next:** Cassius approved v07 as final and waived the reviews for this set. The renders are done. Next is the documentation due Tue Dec 15 (see Current state in HANDOFF.md).
