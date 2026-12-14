@@ -1,0 +1,5 @@
+Wave Box exterior renders, Rhino 8 Raytraced (Cycles), Dec 13 2026. Built by cad/tools/rhino_exterior.py, rhino_render_setup.py, render_textures.py.
+Final set (v01 files and the v02 Detail_Corner / High_3Q_W are superseded):
+v02_Hero_3Q.png  v02_Low_Wave.png  v02_Top_Grid.png  v02_Front_N.png  v02_Eye_Level.png  v02_Detail_Pins.png
+v03_Detail_Corner.png  v03_High_3Q_W.png
+time/v02_hero_theta000.png .. theta270.png  (camshaft at 0, 90, 180, 270 deg = 0, 0.75, 1.5, 2.25 s into one FAST wave)
