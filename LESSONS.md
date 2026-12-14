@@ -15,3 +15,10 @@ Read before designing. Add new lessons at the bottom as they happen.
 ## From Music Sampling Shoes (TUI, Nov 2026)
 
 - **Keep a clear parts table and per-device settings** (for example `FOOT = L` or `R`) in the README so anyone can flash the right code.
+
+## From the Ambient Display wave box (Dec 2026)
+
+- **A fault that comes and goes after the box moves is a connection.** Wiggle every jumper one at a time while the motor runs, including the logic power (3V and GND) to the driver, before changing software or settings. On Dec 7 a loose 3V wire on the breadboard rail made the motor stop and jitter, and the slow tier was dropped on that wrong diagnosis.
+- **"The board sends the right pulses" only clears the software.** The serial log reports what the board commands, not what the motor does; after that, the fault is in the wiring or the mechanism.
+- **Breadboard jumpers are not showcase wiring.** Use fresh jumpers, unused rail holes, and tape or hot glue over the ends (not super glue, which can coat the contact) so a bump can't pull them.
+- **Cut a backup while you are at the laser.** Nesting the laser cross posts into the spare ply of a board already in the machine cost nothing; it meant the plate could be carried even if the printed posts failed.

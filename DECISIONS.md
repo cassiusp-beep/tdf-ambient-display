@@ -161,3 +161,4 @@ Settled choices. Do not reopen one without new evidence. Each entry: what, alter
 - **Alternatives:** retune slow to 3 or 4 rpm (untested, and 6 and 8 rpm twitched on Dec 4); raise the driver current.
 - **Cost:** the data shows one change of speed instead of two. The S face engraving still reads "slow < 100".
 - **Familiar or new:** new.
+- **Addendum (Dec 13):** the slow tier's Dec 7 jitter was most likely the loose 3V wire to the breadboard's + rail (found later that day), not the speed, so slow may run fine again; untested since. The showcase (Dec 8) ran on two tiers with the **printed P19 posts**; the laser cross posts were not used.

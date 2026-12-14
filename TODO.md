@@ -27,12 +27,12 @@ From class 23 [C23, slides 17 and 19].
 
 ESP32 + web API, displayed through light, water or movement, museum quality. Work sessions Tue Dec 1 and Thu Dec 3 [C25].
 
-### Before the showcase (Tue Dec 8): wood guide plates and base posts (DECISIONS 012)
+### Showcase build: wood guide plates and base posts (DECISIONS 012, 013). Done, the box ran all day at the Dec 8 showcase
 
-- [ ] Print P19_base_posts (4 posts, about 4 h, no supports)
-- [ ] Laser: stem test strip (`sheet6_STEM_TEST_cut_first`) first, then sheet 4 (lower plate) and sheet 5 (upper plate) with the fit picked on the strip
-- [ ] Glue the two laminates (PVA, real pins as alignment), then build per `docs/ASSEMBLY.md` steps 4 to 9
-- [ ] Glue the motor mount after the mesh gauge sets the centre distance
+- [x] Print P19_base_posts (the printed posts are the ones in the final box)
+- [x] Laser (Sun Dec 6): CUT_1 lower plate (D0.25) and CUT_2 upper plate (R0.25), no test strip; then CUT_3 laser cross posts in the spare ply as a backup (not used)
+- [x] Glue the two laminates, then build per `docs/ASSEMBLY.md` steps 4 to 9
+- [x] Glue the motor mount after the mesh gauge sets the centre distance
 - [x] Fusion: `Base_Post_*` and `Laser_Guide_Plate_Lower/Upper` modelled, walls and printed plates hidden, interference sweep 0 overlap, screenshot `cad/renders/guide_posts_fusion.png`, saved (Dec 5 evening)
 
 ### Decided and done
@@ -59,20 +59,21 @@ ESP32 + web API, displayed through light, water or movement, museum quality. Wor
 
 - [x] **Soak test PASSED (Nov 28, 6 pm to 9 pm, home Wi-Fi): 180 of 180 fetches HTTP 200, no Wi-Fi drops, restarts or parse failures; free heap steady about 191 KB, low-water settled at about 127 KB after the first hour; stack left 8.2 KB; fetch median 1.2 s (2 slow at about 10 s, still OK); 142 to 183 obs/min, FAST**
 - [ ] Berkeley-IoT check (Wed Dec 2): https and NTP are not yet confirmed there (see the Dec 2 checklist)
-- [ ] Print the 11 plates (about 47 h, one printer). Coupon P01 first (was printing Nov 28); then P02, which is 17 h, so start it overnight
-- [ ] Fabrication: fit coupon 1, assemble the wave box, laser-cut ply shell and lid (DECISIONS 011), museum-quality finish. No heat-set inserts (DECISIONS 009)
+- [x] Print the 11 plates (about 47 h, one printer). Coupon P01 first (was printing Nov 28); then P02, which is 17 h, so start it overnight
+- [x] Fabrication: fit coupon 1, assemble the wave box, laser-cut ply shell and lid (DECISIONS 011), museum-quality finish. No heat-set inserts (DECISIONS 009)
 - [ ] Lube: PTFE dry lube or white lithium grease. Check Jacobs on Dec 2 (any hardware store or bike shop also has it). Light coat on cam rims, bar undersides and pin stems
 - [x] Journal W6 E1 (Tue Nov 24, Othermill PCB milling demo [C25]): say what you did that session, add media (merged, PR #1)
-- [ ] Journal W7 E1 draft (Tue Dec 1, class night): fill it in from `docs/PROCESS_LOG.md`
-- [ ] Weekly journal entries, week 7 (W7 E2 on Thu Dec 3, created Thu night)
+- [x] Journal W7 E1 and W7 E2 (merged, PR #2, Dec 6)
+- [ ] Journal W8 E1 (Tue Dec 8, electronics) and W8 E2 (Thu Dec 10, fabrication): drafts in progress Dec 13, waiting on showcase photos and video in `../showcase_media/`
 - [ ] Diagrammatic analysis (system diagram or schematic, NOT Fritzing) [B-AD; C17, slide 7]
 - [ ] Demo video 30 to 90 s, neutral background, **with proof the API calls work** (e.g. serial monitor or the API value on screen as the speed changes) [B-AD]
 - [ ] Portfolio pages PDF: concept and context, process and iteration, final prototype and reflections, hero shot on a neutral background [B-AD]
 - [ ] Project files for bCourses: code (`src/`) and CAD and print files (`cad/`) [B-AD]
 - [ ] Solo or a group of two (the brief allows two). Not answered yet
-- [ ] **Thu Dec 3: working prototype demo** (deadline for a working prototype; it does not have to be perfect) [C24]
-- [ ] Before Tue Dec 8: remove `WIFI_SSID_2` / `WIFI_PASS_2` from `include/secrets.h` and reflash (one network recovers faster)
-- [ ] **Tue Dec 8: critique and Jacobs Design Showcase**, Jacobs 310, 12:00 to 3:30 pm, **arrive 11:00 to set up**, bring everything. Ambient Display mandatory, Expressive Mechanics optional [C25]
+- [x] **Thu Dec 3: working prototype demo** (deadline for a working prototype; it does not have to be perfect) [C24]
+- [ ] Remove the extra Wi-Fi networks (`WIFI_SSID_2`, `WIFI_SSID_3` and their passwords) from `include/secrets.h` and reflash, if the box runs again. Not done before the showcase
+- [ ] Optional: bring the slow tier back (2 rpm, or 3 to 4 rpm). Its Dec 7 jitter was most likely the loose 3V wire, not the speed (DECISIONS 013); check it with the motor test first
+- [x] **Tue Dec 8: critique and Jacobs Design Showcase** (ran all day on live data, no issues), Jacobs 310, 12:00 to 3:30 pm, **arrive 11:00 to set up**, bring everything. Ambient Display mandatory, Expressive Mechanics optional [C25]
 - [ ] **Tue Dec 15: Ambient Display documentation due on bCourses** (export `project-2` from the journal repo) [C24, C25]
 
 ## Wed Dec 2: build day checklist

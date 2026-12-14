@@ -214,6 +214,36 @@ I order after reviewing the CAD:
 
 ---
 
+## Week 8: laser cut, the loose 3V wire, and the showcase (Dec 6 to 8)
+
+Feeds W8 E1 (electronics, Tue Dec 8) and W8 E2 (fabrication, Thu Dec 10).
+
+### Laser cut (Sun Dec 6, W8 E2)
+
+- Cut CUT_1 (lower guide plate, 2 layers, double-D holes at fit 0.25) and CUT_2 (upper guide plate, 2 layers, round holes at fit 0.25) from 1/8 in ply, kerf 0.15. No test strip.
+- While at the laser, added CUT_3 (`cad/laser/sheet7_laser_posts`): laser cross posts as a backup to the printed P19 posts, nested in the spare ply of the CUT_2 board and cut right after it without moving the board. Per side, fin A (radial, with a fence that hugs the plate edge and a lip for the old wall step) and fin B (tangential) slot into a "+" that stands in a glued foot pad. They locate the plate by its edge because CUT_1 was already cut with no tab slots (DECISIONS 013).
+- Renders: `cad/renders/laser_posts_axon.png`, `printed_posts_axon.png`, `assembly_steps.png` (laser posts) and `assembly_steps_printed.png` (printed posts).
+- **The final box used the printed P19 posts.** The laser posts were not needed.
+
+### The motor that kept stopping (Dec 7, W8 E1)
+
+1. After the box was moved, the motor went quiet. The serial log showed the firmware fine, in the slow tier (2 rpm at the camshaft) while Wi-Fi joined.
+2. The slow tier then jittered. The motor test (`pio run -e motortest`) showed the step rate on target at all three speeds (213, 1280 and 2133 steps/s), and okay and FAST moved, so the slow tier was dropped: two tiers only, okay (green, 12 rpm) below 120 per minute and FAST (orange, 20 rpm) from 120 (DECISIONS 013).
+3. Then green and orange stopped and jittered too. The step pulses were still on target, so the fault was after the board. Wiggling the wires one at a time found it: **the 3V wire into the breadboard's + rail**, which powers the A4988's logic. When it flickered, the driver reset and the motor stopped or rocked. A fresh connection fixed it.
+4. Looking back, the slow tier's jitter was most likely the same loose wire, so it was dropped on a wrong diagnosis. It stays off for now (untested since).
+
+### Sleep and wake (Dec 7 to 8, W8 E1)
+
+- New `pio run -e sleep`: holds the A4988 EN pin HIGH (driver off) through deep sleep, turns the NeoPixel and its power rail off, then deep-sleeps with no wake source. Flashing the main firmware wakes it.
+- Showcase morning: flashed the main firmware. It joined Wi-Fi, read 127.7 obs/min and went straight to FAST. The log showed `batt none`: no LiPo was connected, so the box ran on USB-C and 12 V.
+
+### Showcase (Tue Dec 8)
+
+- The wave box ran all day at the Jacobs Design Showcase on live iNaturalist data, with no issues (Cassius).
+- TODO (Cassius): photos and video in `../showcase_media/`; any critique feedback worth recording.
+
+---
+
 ## Media to capture (TODO for Cassius)
 
 - [ ] Photo of the printed coupon 1 with calipers, showing the measured fit

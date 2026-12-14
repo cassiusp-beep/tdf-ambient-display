@@ -1,4 +1,15 @@
-# Handoff: wave box (Sat Nov 28, 2026, evening)
+# Handoff: wave box (Sun Dec 13, 2026)
+
+## Current state (read this first; the Nov 28 notes below are history)
+
+- **The showcase is done.** The wave box ran all day at the Jacobs Design Showcase (Tue Dec 8) on live iNaturalist data, with no issues.
+- **Final build:** printed P19 base posts, laser-cut 2-layer ply guide plates (CUT_1 lower, CUT_2 upper, fit 0.25), the laser-cut shell and lid. The laser cross posts (CUT_3) were cut as a backup and not used. Assembly sheets: `cad/renders/assembly_steps_printed.png` (as built) and `assembly_steps.png` (laser posts).
+- **Firmware:** two speed tiers since Dec 7, okay (green, 12 rpm) below 120 obs/min and FAST (orange, 20 rpm) from 120 (DECISIONS 013). The slow tier is off; its jitter was most likely a loose 3V wire on the breadboard rail, since fixed. Envs: `feather_v2` (main), `motortest` (okay and FAST, 10 s each), `sleep` (driver off, deep sleep; flash main to wake). No LiPo is connected (`batt none`).
+- **Still to do:**
+  - Documentation due **Tue Dec 15** on bCourses: the W8 E1 and E2 journal entries (drafts in progress, waiting on showcase media in `../showcase_media/`), then export `project-2`. Also the demo video with API proof, portfolio PDF, project files and diagrammatic analysis (`TODO.md`).
+  - Remove the extra Wi-Fi networks from `include/secrets.h` if the box runs again.
+- **Lessons from this week:** `LESSONS.md`, last section.
+
 
 For a fresh Claude Code session picking up this project. The next session is most likely the **hardware build on Wed Dec 2** (a walkthrough chat), or a follow-up on CAD or firmware. Read this, then `CLAUDE.md`, `TODO.md` and `cad/WAVE_DESIGN.md`.
 
