@@ -1,0 +1,9 @@
+Wave Box studio renders, Dec 13 2026 (Rhino 8 Render / Cycles, Filmic, white studio, 85 mm). Final set:
+  v07_hero.png               3000x3000  3/4 view, f/22, also the "off" (frozen) state
+  v07_closeup.png            3000x3000  front posts, PLA layer lines, f/22 shallow focus
+  v07_side.png               3000x3000  lower 3/4, whole box, engraving
+  v07_high_3q.png            3000x2350  high 3/4 showing the wave across the grid
+  v07_elevation_wave_trail.png 2400x790 view along the wave fronts, faded earlier frames, arrow = crest travel
+  v07_on_four_moments.png    "on" at camshaft 0/90/180/270
+Scripts: cad/tools/render_textures.py (VER _v13), rhino_exterior.py, rhino_studio_shots.py. Older vNN files are superseded.
+v07 (Dec 13, the current set): studio HDRI skylight and bounce, maple veneer colour, PLA print lines on post sides. v06: print texture on post tops, uneven edge char, panel tone variation, photographic finish (tools/photo_finish.py). raw_vNN_* (local only, gitignored) are the unfinished renders.
